@@ -6,3 +6,14 @@ import StationaryHorizon
 #print axioms StationaryHorizon.limit_maximizer
 #print axioms StationaryHorizon.extremal_maximizers
 #print axioms StationaryHorizon.laplace_Iic
+#print axioms StationaryHorizon.past_bdd
+#print axioms StationaryHorizon.pastMax_mono
+#print axioms StationaryHorizon.pastMax_continuous
+#print axioms StationaryHorizon.workload_eq
+#print axioms StationaryHorizon.departure_increment
+#print axioms StationaryHorizon.workload_continuous
+#print axioms StationaryHorizon.workload_limit
+#print axioms StationaryHorizon.queue_output_limit
+#print axioms StationaryHorizon.queue_tail
+#print axioms StationaryHorizon.graph_limit
+#print axioms PathLaws.Queues.queue_integrals_of_domain

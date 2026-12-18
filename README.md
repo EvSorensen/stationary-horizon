@@ -29,3 +29,5 @@ In dissertation Theorem 2.2.2 the second input is Z and the past residual should
 ## Half-line Laplace argument
 
 For a continuous exponent f with finite supremum M on the past half-line, write Z(b) for the integral of exp(b f). For b ≥ 1 the bound Z(b) ≤ exp((b − 1) M) Z(1) handles the entire noncompact tail. For each c < M, continuity gives a left interval of positive length L on which f ≥ c, so Z(b) ≥ L exp(b c). Taking logarithms and dividing by b proves the limit. This uses the integral guards already present in the KPZ queue definitions.
+
+The deterministic queue module uses the order Z, B in the dissertation. The upstream input order is B, Z. The graph limit uses the KPZ theorem PathLaws.Queues.queue_integrals_of_domain to discharge every exponential-integrability condition from the input slopes. It gives convergence in the product topology, sufficient for finite evaluations. The stochastic law and independence are separate results.

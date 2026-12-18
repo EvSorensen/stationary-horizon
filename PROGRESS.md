@@ -78,3 +78,5 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Dissertation 2.2.2, joint Brownian output law and cut independence | Open | — |
 | Dissertation 3.3.2, multi-type BLPP invariance | Open | — |
 | Dissertation 3.4.1, exit localization | Open | — |
+| Running supremum continuity and departure increment order | Verified | StationaryHorizon.pastMax_continuous, StationaryHorizon.departure_increment |
+| Dissertation (2.2)–(2.4), convergence of the three positive-temperature graphs along any diverging sequence | Verified | StationaryHorizon.graph_limit |
