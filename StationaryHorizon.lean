@@ -6,3 +6,5 @@ import StationaryHorizon.Transfer
 import StationaryHorizon.Cut
 import StationaryHorizon.Normalize
 import StationaryHorizon.Positive
+import StationaryHorizon.Order
+import StationaryHorizon.Marginal

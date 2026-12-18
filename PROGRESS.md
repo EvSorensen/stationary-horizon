@@ -84,3 +84,6 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Cut independence transfer for the full past and future, given the positive-temperature cut laws | Verified | StationaryHorizon.transfer_cut |
 | Combining separate finite-temperature law and cut realizations by uniqueness | Verified | StationaryHorizon.burke_of_positive |
 | Reduction from arbitrary common positive variance rate to rate one | Verified | StationaryHorizon.burke_of_unit |
+| Measurable pinned queue and left slope preservation | Verified | StationaryHorizon.measurable_queue, StationaryHorizon.queue_slopes |
+| Definition D.1, finite-dimensional transform and ordered increments | Verified | StationaryHorizon.queue_phi, StationaryHorizon.measurable_horizon, StationaryHorizon.horizon_order |
+| Marginal law reduction to pairwise Burke for independent inputs | Verified | StationaryHorizon.horizon_marginal |
