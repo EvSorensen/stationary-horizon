@@ -143,3 +143,9 @@ import StationaryHorizon
 #print axioms StationaryHorizon.SheetApproximation.passage_formula
 #print axioms StationaryHorizon.SheetApproximation.increment_limit
 #print axioms StationaryHorizon.SheetApproximation.exit_tight
+#print axioms StationaryHorizon.maxWithin_tight
+#print axioms StationaryHorizon.variational_limit
+#print axioms StationaryHorizon.finite_convergence
+#print axioms StationaryHorizon.difference_law_limit
+#print axioms StationaryHorizon.SheetApproximation.height_limit
+#print axioms StationaryHorizon.SheetApproximation.stationary_increments

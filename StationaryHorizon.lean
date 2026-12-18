@@ -34,3 +34,7 @@ import StationaryHorizon.SheetTail
 import StationaryHorizon.Coupling
 import StationaryHorizon.DOVClock
 import StationaryHorizon.SheetApproximation
+import StationaryHorizon.Window
+import StationaryHorizon.FiniteLimit
+import StationaryHorizon.SheetLimit
+import StationaryHorizon.SheetStationarity
