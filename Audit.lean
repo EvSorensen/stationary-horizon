@@ -167,3 +167,12 @@ import StationaryHorizon
 #print axioms StationaryHorizon.measurable_rescaleSheet
 #print axioms StationaryHorizon.OrderedSheet.rescale
 #print axioms StationaryHorizon.SheetApproximation.stationary_scaled
+#print axioms StationaryHorizon.sheet_increment_order
+#print axioms StationaryHorizon.sheet_between
+#print axioms StationaryHorizon.sheetHeight_tendsto
+#print axioms StationaryHorizon.HasSheetMax.continuous
+#print axioms StationaryHorizon.HasSheetMax.evolve_apply
+#print axioms StationaryHorizon.sheet_limit_between
+#print axioms StationaryHorizon.OrderedFamily.attained
+#print axioms StationaryHorizon.OrderedFamily.output_mono
+#print axioms StationaryHorizon.OrderedFamily.output_limit

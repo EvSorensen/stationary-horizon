@@ -47,3 +47,5 @@ import StationaryHorizon.SheetTransfer
 import StationaryHorizon.SheetLaw
 import StationaryHorizon.SheetScaling
 import StationaryHorizon.TimeSlice
+import StationaryHorizon.SheetOrder
+import StationaryHorizon.SheetDirection

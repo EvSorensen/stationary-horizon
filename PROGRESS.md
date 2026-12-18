@@ -7,7 +7,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem 2.1 | thm:invariance_of_SH | Partial. Joint invariance of continuous paths for finite sets of directions at every variance-preserving scale, conditional on the sheet hypotheses | StationaryHorizon.SheetApproximation.stationary_scaled |
 | theorem 2.5 | thm:DLSIG_main | Open | — |
 | theorem 2.10 | thm:Split_pts | Open | — |
-| lemma 3.1 | lem:KPZ_preserve_Y | Open | — |
+| lemma 3.1 | lem:KPZ_preserve_Y | Partial. Deterministic order and direction limits under attainment at integer directions | StationaryHorizon.OrderedFamily.output_mono, StationaryHorizon.OrderedFamily.output_limit |
 | lemma 3.2 | goal46 | Open | — |
 | theorem 4.1 | thm:RV-SIG-thm | Open | — |
 | theorem 4.3 | thm:RV-Buse | Open | — |
@@ -88,6 +88,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Full path law for finitely many directions with an independent horizon | Verified under sheet coupling and quadrangle hypotheses | StationaryHorizon.joint_path_law, StationaryHorizon.SheetApproximation.stationary_paths |
 | Transfer to any probability space with the same input law, including the almost sure attainment statement | Verified | StationaryHorizon.measurable_attainment, StationaryHorizon.measurable_variational_value, StationaryHorizon.SheetStationary.transfer, StationaryHorizon.SheetApproximation.stationary_of_law |
 | Scaling of the stationary variational problem, including construction of the variance-two input laws | Verified | StationaryHorizon.SheetStationary.scale, StationaryHorizon.variance_two_law, StationaryHorizon.SheetApproximation.stationary_scaled |
+| Increment order, localization between bounding profiles, and continuity of one-point variational values on such families | Verified | StationaryHorizon.sheet_increment_order, StationaryHorizon.sheet_between, StationaryHorizon.sheetHeight_tendsto |
+| Simultaneous attainment for every real direction from attainment at integer directions | Verified with ordered inputs | StationaryHorizon.OrderedFamily.attained |
 | Crossing and parabolic growth imply tightness for a stationary height with converging comparison increments | Verified | StationaryHorizon.exit_tight_of_comparison, StationaryHorizon.parabolic_increment, StationaryHorizon.scaled_exit_tight |
 | Finite horizon scaling, joint stationarity of increments and drift shifts | Verified | StationaryHorizon.affine_horizon, StationaryHorizon.affine_brownian, StationaryHorizon.profile_scaling |
 | Transform variance-two boundaries to the DOV input law and the resulting profiles back to variance two | Verified | StationaryHorizon.dov_boundary_scaling, StationaryHorizon.dov_profile_scaling, StationaryHorizon.scaled_variational, StationaryHorizon.scaled_blpp_law |
