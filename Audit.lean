@@ -27,3 +27,15 @@ import StationaryHorizon
 #print axioms StationaryHorizon.independent_limit
 #print axioms StationaryHorizon.independent_process_limit
 #print axioms StationaryHorizon.transfer_cut
+#print axioms StationaryHorizon.scale_apply
+#print axioms StationaryHorizon.measurable_scale
+#print axioms StationaryHorizon.scale_domain
+#print axioms StationaryHorizon.scale_workload
+#print axioms StationaryHorizon.scale_departure
+#print axioms StationaryHorizon.scale_residual
+#print axioms StationaryHorizon.Burke.scale_by
+#print axioms StationaryHorizon.brownian_unit_variance
+#print axioms StationaryHorizon.scale_unscale
+#print axioms StationaryHorizon.burke_of_unit
+#print axioms StationaryHorizon.burke_of_positive
+#print axioms PathLaws.Queues.queue_outputs_exists_unique_provider

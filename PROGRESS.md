@@ -82,3 +82,5 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Dissertation (2.2)–(2.4), convergence of the three positive-temperature graphs along any diverging sequence | Verified | StationaryHorizon.graph_limit |
 | Joint path-law transfer given positive-temperature realizations and product laws | Verified | StationaryHorizon.transfer_product_law |
 | Cut independence transfer for the full past and future, given the positive-temperature cut laws | Verified | StationaryHorizon.transfer_cut |
+| Combining separate finite-temperature law and cut realizations by uniqueness | Verified | StationaryHorizon.burke_of_positive |
+| Reduction from arbitrary common positive variance rate to rate one | Verified | StationaryHorizon.burke_of_unit |
