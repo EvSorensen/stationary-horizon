@@ -8,8 +8,9 @@ The stationary horizon couples two-sided Brownian profiles indexed by drift. The
 
 ## Building and verification
 
-Use elan with the checked-in lean-toolchain (Lean 4.35.0-rc2). Run these commands from the project root.
+Use Git and elan with the checked-in lean-toolchain (Lean 4.35.0-rc2). Run these commands from the project root, including the submodule step when updating an older checkout.
 
+    git submodule update --init --depth 1
     lake exe cache get
     lake build
     lake env lean Audit.lean
@@ -20,7 +21,9 @@ The last command reports transitive axioms for project results. Only propext, Cl
 
 * [KPZ](https://github.com/cjanjigi/KPZ/tree/a53033792dac607210b2eeed332135701c603dbc) pins mathlib at 065356127b1dc0016f66b7283ce0ce2c4055aa55. In PathLaws.Frozen.KH.StationaryOCYBurke, blpp_burke concerns down-right paths. The positive-temperature queue_product_law_of_full gives a joint law at unit diffusion. Neither statement by itself gives dissertation Theorem 2.2.2. The proof uses KPZHorizon.burke_product_law_provider and KPZHorizon.BurkeCut.cut_independence. Both pass the axiom audit.
 * [LPP](https://github.com/cjanjigi/LPP/tree/aed266c9cd28dde9f8b1744603dd37621472c0f7) concerns discrete models. Its lattice geodesic results have different hypotheses.
-* [DirectedLandscapeDOV](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV) is a candidate for the Airy sheet coupling. A full space-time scaling argument still needs checking. Avoid using stationary horizon invariance as an input to its own proof through Dauvergne–Zhang.
+* [DirectedLandscapeDOV](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV) supplies the Airy-sheet error definition. Its coupling theorem and one-point bound are the intended inputs for the limit. This route avoids using stationary horizon invariance as an input to its own proof through Dauvergne–Zhang.
+
+The two Git submodules pin the source trees. Both upstreams use the same Lean and mathlib revisions and share many module names. [Upstream/lakefile.lean](Upstream/lakefile.lean) lists the modules of the DOV snapshot with Git and uses those sources for overlapping names. Other imports resolve to the KPZ checkout. This keeps the upstream source files unchanged. When changing either pin, use `lake -R build` to re-elaborate the Lake configuration.
 
 ## Notation checks
 
@@ -73,10 +76,14 @@ If a maximizing path to y starts to the left of z, the reverse inequality holds.
 
 For a right exit let z tend to positive infinity in scaled coordinates. The limiting point-to-point increment tends to positive infinity if the error from the parabola is sublinear at both endpoints. For a left exit reverse the increment and take z to negative infinity. Theorem parabolic_increment proves both calculations. Theorem exit_tight_of_comparison bounds the exit probability by splitting at a large fixed threshold for the stationary increment, then using convergence in probability of the comparison increment for each fixed z. The argument needs no independence between those increments.
 
-The application still requires matching the Brownian scaling and the Airy-sheet coupling to these hypotheses. The target here is tightness in the order of limits used for KPZ invariance. The exponential rate of dissertation Theorem 3.4.1 remains open.
+The target here is tightness in the order of limits used for KPZ invariance. The exponential rate of dissertation Theorem 3.4.1 remains open.
 
 ## Comparison with the Airy-sheet coupling
 
 [Passage.lean](StationaryHorizon/Passage.lean) proves that the attainable weights of n + 1 horizontal segments coincide with the range of PathLaws.DL.pathLength on the weak jump simplex with n jumps. Splitting and gluing at the last jump uses the upstream adjacent-row identity. Taking the supremum gives equality with PathLaws.DL.lastPassage for every ordered pair of endpoints.
 
 [SheetError.lean](StationaryHorizon/SheetError.lean) converts an exponential error moment converging to one into convergence in probability in the supremum distance on each compact set. It applies Markov's inequality to the weight minus one, which is nonnegative and has expectation tending to zero. The same bound controls two-point increments on that set.
+
+The affine transform of a pinned path f at x is c times the increment from b to rx + b, plus dx. It transports variance rate v to c²rv and drift m to crm + d. [ProfileScaling.lean](StationaryHorizon/ProfileScaling.lean) proves the joint law for the finite horizon. For N Brownian rows, write s = N^(1/6). Take r = 2/s², c = s, d = −2s² and input drift s(ξ + s²). Recenter at 0 on the boundary and 1 at the output. Both scaled profiles have variance rate 2 and drift 2ξ. The construction in [Environment.lean](StationaryHorizon/Environment.lean) adjoins an independent horizon to the entire given sequence of coupled environments. It only needs independence of rows within each fixed size.
+
+[SheetApproximation.lean](StationaryHorizon/SheetApproximation.lean) collects the precise hypotheses on the coupled sheets. Given these hypotheses, the error estimate controls increments at fixed endpoints. The one-point tail applied at threshold (m/a)^(2/3) gives a summable bound C exp(−m), so Borel–Cantelli supplies the sublinear error along each sequence of integer starting points. Together with the rescaled stationary law and crossing, this proves tightness of both exit tails. Instantiating these hypotheses with the upstream Airy sheet and passing the variational formula to the limit are separate steps.

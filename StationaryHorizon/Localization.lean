@@ -34,7 +34,7 @@ increment from a start m units away, with both signs reversed for left exits.
 The bad events need no measurability assumption. -/
 theorem exit_tight_of_comparison {H : ℕ → Ω → ℝ} {A : Ω → ℝ}
     {X : ℕ → ℕ → Ω → ℝ} {L : ℕ → Ω → ℝ} {bad : ℕ → ℕ → Set Ω}
-    (hH : ∀ n, IdentDistrib (H n) A P P)
+    (hH : ∀ᶠ n in atTop, IdentDistrib (H n) A P P)
     (hm : ∀ m, AEMeasurable (L m) P)
     (hc : ∀ m, TendstoInMeasure P (X m) atTop (L m))
     (hl : ∀ᵐ ω ∂P, Tendsto (fun m => L m ω) atTop atTop)
@@ -43,7 +43,8 @@ theorem exit_tight_of_comparison {H : ℕ → Ω → ℝ} {A : Ω → ℝ}
     ∀ᶠ m in atTop, ∀ᶠ n in atTop, P (bad m n) < ε := by
   have hp := ENNReal.half_pos hε.ne'
   have ht : ∀ᶠ k : ℕ in atTop, P (A ⁻¹' Ici (k : ℝ)) < ε / 2 := by
-    refine rare (fun k => (hH 0).aemeasurable_snd.nullMeasurableSet_preimage measurableSet_Ici) ?_
+    obtain ⟨_, hA⟩ := hH.exists
+    refine rare (fun k => hA.aemeasurable_snd.nullMeasurableSet_preimage measurableSet_Ici) ?_
     refine lt_of_eq_of_lt (ae_iff.mp ?_) hp
     filter_upwards with ω
     exact (tendsto_natCast_atTop_atTop.eventually
@@ -58,7 +59,7 @@ theorem exit_tight_of_comparison {H : ℕ → Ω → ℝ} {A : Ω → ℝ}
     exact (hω.eventually (eventually_gt_atTop ((k : ℝ) + 1))).mono fun m hmk => hmk.not_ge
   filter_upwards [hsmall] with m hm'
   have ht' := tendstoInMeasure_iff_dist.mp (hc m) 1 one_pos
-  filter_upwards [ht'.eventually (gt_mem_nhds hq), hb m] with n hn hbn
+  filter_upwards [ht'.eventually (gt_mem_nhds hq), hb m, hH] with n hn hbn hHn
   let d := {ω | 1 ≤ dist (X m n ω) (L m ω)}
   have hsub : bad m n ≤ᵐ[P] (e m ∪ d) ∪ H n ⁻¹' Ici (k : ℝ) := by
     filter_upwards [hbn] with ω hω
@@ -74,7 +75,7 @@ theorem exit_tight_of_comparison {H : ℕ → Ω → ℝ} {A : Ω → ℝ}
   have hn' : P (e m ∪ d) < ε / 2 :=
     (measure_union_le _ _).trans_lt ((ENNReal.add_lt_add hm' hn).trans_eq (ENNReal.add_halves _))
   refine (measure_mono_ae hsub).trans_lt ((measure_union_le _ _).trans_lt ?_)
-  rw [(hH n).measure_mem_eq measurableSet_Ici]
+  rw [hHn.measure_mem_eq measurableSet_Ici]
   exact (ENNReal.add_lt_add hn' hk).trans_eq (ENNReal.add_halves ε)
 
 end StationaryHorizon
