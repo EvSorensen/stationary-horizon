@@ -76,7 +76,11 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 |---|---|---|
 | Half-line Laplace limit for a continuous bounded-above exponent with finite positive exponential integrals | Verified | StationaryHorizon.laplace_Iic |
 | Dissertation 2.2.2, joint Brownian output law and cut independence | Verified | StationaryHorizon.brownian_burke |
-| Dissertation 3.3.2, multi-type BLPP invariance | Open | — |
+| Dissertation 3.3.2, multi-type BLPP invariance for every finite list on pinned product path space | Verified | StationaryHorizon.blpp_invariance |
+| Dissertation 3.3.1, variational recursion and attainment | Verified for positive left slope, general liminf case open | StationaryHorizon.blpp_recursion, StationaryHorizon.last_jump |
+| Joint profile law preserved by a fresh line and by independent iterations | Verified | StationaryHorizon.brownian_profile_preserving, StationaryHorizon.runLines_law |
+| Rightmost exit existence and monotonicity in endpoint under positive left slope | Verified | StationaryHorizon.score_iff, StationaryHorizon.right_exit |
+| Exit comparison under boundary increment order and height equality under agreement at both exits | Verified | StationaryHorizon.right_exit_compare, StationaryHorizon.height_eq_of_agree |
 | Dissertation 3.4.1, exit localization | Open | — |
 | Running supremum continuity and departure increment order | Verified | StationaryHorizon.pastMax_continuous, StationaryHorizon.departure_increment |
 | Dissertation (2.2)–(2.4), convergence of the three positive-temperature graphs along any diverging sequence | Verified | StationaryHorizon.graph_limit |
