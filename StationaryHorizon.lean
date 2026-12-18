@@ -10,3 +10,5 @@ import StationaryHorizon.Order
 import StationaryHorizon.Marginal
 import StationaryHorizon.Multiline
 import StationaryHorizon.Burke
+import StationaryHorizon.Brownian
+import StationaryHorizon.Product

@@ -88,4 +88,5 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Definition D.1, finite-dimensional transform and ordered increments | Verified | StationaryHorizon.queue_phi, StationaryHorizon.measurable_horizon, StationaryHorizon.horizon_order |
 | Marginal law reduction to pairwise Burke for independent inputs | Verified | StationaryHorizon.horizon_marginal |
 | Three-line interchange and deterministic intertwining for all finite tuples | Verified | StationaryHorizon.interchange, StationaryHorizon.intertwining |
-
+| Remark D.2, Brownian marginals of the finite-direction transform | Verified | StationaryHorizon.brownian_horizon_marginal |
+| Product law preservation by the multiline update | Verified | StationaryHorizon.Burke.preserving, StationaryHorizon.multiline_preserving |

@@ -64,3 +64,7 @@ import StationaryHorizon
 #print axioms KPZHorizon.burke_product_law_provider
 #print axioms KPZHorizon.BurkeCut.cut_independence
 #print axioms StationaryHorizon.brownian_burke
+#print axioms StationaryHorizon.pinned_brownian_measurable
+#print axioms StationaryHorizon.brownian_horizon_marginal
+#print axioms StationaryHorizon.Burke.preserving
+#print axioms StationaryHorizon.multiline_preserving
