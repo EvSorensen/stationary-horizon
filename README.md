@@ -18,7 +18,7 @@ The last command reports transitive axioms for project results. Only propext, Cl
 
 ## Dependency review
 
-* [KPZ](https://github.com/cjanjigi/KPZ/tree/a53033792dac607210b2eeed332135701c603dbc) pins mathlib at 065356127b1dc0016f66b7283ce0ce2c4055aa55. In PathLaws.Frozen.KH.StationaryOCYBurke, blpp_burke concerns down-right paths. The positive-temperature queue_product_law_of_full gives a joint law at unit diffusion. Neither statement by itself gives dissertation Theorem 2.2.2. Their proof dependencies require auditing.
+* [KPZ](https://github.com/cjanjigi/KPZ/tree/a53033792dac607210b2eeed332135701c603dbc) pins mathlib at 065356127b1dc0016f66b7283ce0ce2c4055aa55. In PathLaws.Frozen.KH.StationaryOCYBurke, blpp_burke concerns down-right paths. The positive-temperature queue_product_law_of_full gives a joint law at unit diffusion. Neither statement by itself gives dissertation Theorem 2.2.2. The proof uses KPZHorizon.burke_product_law_provider and KPZHorizon.BurkeCut.cut_independence. Both pass the axiom audit.
 * [LPP](https://github.com/cjanjigi/LPP/tree/aed266c9cd28dde9f8b1744603dd37621472c0f7) concerns discrete models. Its lattice geodesic results have different hypotheses.
 * [DirectedLandscapeDOV](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV) is a candidate for the Airy sheet coupling. A full space-time scaling argument still needs checking. Avoid using stationary horizon invariance as an input to its own proof through Dauvergne–Zhang.
 
@@ -30,7 +30,7 @@ In dissertation Theorem 2.2.2 the second input is Z and the past residual should
 
 For a continuous exponent f with finite supremum M on the past half-line, write Z(b) for the integral of exp(b f). For b ≥ 1 the bound Z(b) ≤ exp((b − 1) M) Z(1) handles the entire noncompact tail. For each c < M, continuity gives a left interval of positive length L on which f ≥ c, so Z(b) ≥ L exp(b c). Taking logarithms and dividing by b proves the limit. This uses the integral guards already present in the KPZ queue definitions.
 
-The deterministic queue module uses the order Z, B in the dissertation. The upstream input order is B, Z. The graph limit uses the KPZ theorem PathLaws.Queues.queue_integrals_of_domain to discharge every exponential-integrability condition from the input slopes. It gives convergence in the product topology, sufficient for finite evaluations. The stochastic law and independence are separate results.
+The deterministic queue module uses the order Z, B in the dissertation. The upstream input order is B, Z. The graph limit uses the KPZ theorem PathLaws.Queues.queue_integrals_of_domain to discharge every exponential-integrability condition from the input slopes. It gives convergence in the product topology, sufficient for finite evaluations. The stochastic law and independence are proved together in StationaryHorizon.brownian_burke.
 
 The law-transfer theorem first takes limits of finite evaluations, using uniqueness of weak limits. The KPZ finite-evaluation and measurable-path lemmas then recover equality of laws on continuous paths with values in ℝ × ℝ. Keeping both coordinates in this state space preserves their dependence structure.
 
@@ -41,3 +41,12 @@ The positive-temperature joint and cut laws can supply different representatives
 ## Finite lists of directions
 
 The function horizon n applies the transform Φⁿ in Appendix D to a tuple of pinned paths indexed by Fin n. It uses the order of increasing drift. The formula queue_phi identifies its one-step departure with the running supremum expression. Measurability follows by taking limits of the positive-temperature output maps on the admissible domain, then extending by zero. For strictly increasing left slopes, horizon_order shows the extension is never used and the profiles are ordered by increments. The marginal law proof uses independence of the first input from the entire remaining tuple at each induction step. This construction is for finite lists. Existence of a simultaneous càdlàg family is a further step.
+
+## Intertwining
+
+A multiline step feeds each queue residual into the next line. Applying the finite-direction transform afterwards gives exactly the same tuple as sending every transformed line through the common environment. The proof fixes the earlier jump time w. For f equal to the difference of the first two input paths and M its running maximum, the two energies f(x) and M(y) + M(w) + f(x) − 2M(x) have the same upper bounds over w ≤ x ≤ y. If the record stays constant the expressions agree pointwise. Otherwise the transformed energy attains M(y) at the first crossing of M(w). Comparing upper bounds avoids choosing simultaneous maximizers. Subtracting the values at zero gives the three-line identity. Induction then handles every prefix of the input tuple.
+
+
+## Brownian Burke theorem
+
+[Burke.lean](StationaryHorizon/Burke.lean) proves dissertation Theorem 2.2.2 for any two independent pinned two-sided Brownian motions with a common variance rate d > 0 and drifts a < b. The conclusion [Burke](StationaryHorizon/Scaling.lean) includes almost-sure admissibility, equality of the joint continuous-path laws of (R,D) and (B,Z), and independence of all past increments of (D,R) from the future workload at each deterministic cut. Burke.pinned_law recovers the product of the pinned path spaces for iteration. Use d = σ² in the dissertation conventions. The proof uses no directed landscape or stationary horizon invariance theorem.

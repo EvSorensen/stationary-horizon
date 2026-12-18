@@ -55,3 +55,12 @@ import StationaryHorizon
 #print axioms StationaryHorizon.horizon_order
 #print axioms StationaryHorizon.independent_tail
 #print axioms StationaryHorizon.horizon_marginal
+#print axioms StationaryHorizon.record_crossing
+#print axioms StationaryHorizon.interval_exchange
+#print axioms StationaryHorizon.queue_residual
+#print axioms StationaryHorizon.interchange
+#print axioms StationaryHorizon.measurable_multiline
+#print axioms StationaryHorizon.intertwining
+#print axioms KPZHorizon.burke_product_law_provider
+#print axioms KPZHorizon.BurkeCut.cut_independence
+#print axioms StationaryHorizon.brownian_burke

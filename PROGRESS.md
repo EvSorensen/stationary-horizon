@@ -75,7 +75,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Target | Status | Lean declaration |
 |---|---|---|
 | Half-line Laplace limit for a continuous bounded-above exponent with finite positive exponential integrals | Verified | StationaryHorizon.laplace_Iic |
-| Dissertation 2.2.2, joint Brownian output law and cut independence | Open | — |
+| Dissertation 2.2.2, joint Brownian output law and cut independence | Verified | StationaryHorizon.brownian_burke |
 | Dissertation 3.3.2, multi-type BLPP invariance | Open | — |
 | Dissertation 3.4.1, exit localization | Open | — |
 | Running supremum continuity and departure increment order | Verified | StationaryHorizon.pastMax_continuous, StationaryHorizon.departure_increment |
@@ -87,3 +87,5 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Measurable pinned queue and left slope preservation | Verified | StationaryHorizon.measurable_queue, StationaryHorizon.queue_slopes |
 | Definition D.1, finite-dimensional transform and ordered increments | Verified | StationaryHorizon.queue_phi, StationaryHorizon.measurable_horizon, StationaryHorizon.horizon_order |
 | Marginal law reduction to pairwise Burke for independent inputs | Verified | StationaryHorizon.horizon_marginal |
+| Three-line interchange and deterministic intertwining for all finite tuples | Verified | StationaryHorizon.interchange, StationaryHorizon.intertwining |
+
