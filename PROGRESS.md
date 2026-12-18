@@ -42,9 +42,9 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | corollary 8.11 | cor:SHHaus1/2 | Open | — |
 | theorem 8.13 | thm:indep_loc | Open | — |
 | lemma 8.15 | lem:rm_geod | Open | — |
-| lemma A.1 | lemma:max_monotonicity | Open | — |
-| lemma A.2 | lem:ext_mont | Open | — |
-| lemma A.3 | lemma:convergence of maximizers from converging functions | Open | — |
+| lemma A.1 | lemma:max_monotonicity | Verified | StationaryHorizon.extremal_maximizers, StationaryHorizon.maximizer_order |
+| lemma A.2 | lem:ext_mont | Verified | StationaryHorizon.increment_gap |
+| lemma A.3 | lemma:convergence of maximizers from converging functions | Verified | StationaryHorizon.limit_maximizer |
 | lemma B.1 | lm:landscape_symm | Open | — |
 | lemma B.2 | lem:Landscape_global_bound | Open | — |
 | lemma B.3 | lem:DL_erg_coup | Open | — |
