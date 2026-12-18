@@ -80,3 +80,4 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Dissertation 3.4.1, exit localization | Open | — |
 | Running supremum continuity and departure increment order | Verified | StationaryHorizon.pastMax_continuous, StationaryHorizon.departure_increment |
 | Dissertation (2.2)–(2.4), convergence of the three positive-temperature graphs along any diverging sequence | Verified | StationaryHorizon.graph_limit |
+| Joint path-law transfer given positive-temperature realizations and product laws | Verified | StationaryHorizon.transfer_product_law |
