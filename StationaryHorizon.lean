@@ -19,3 +19,6 @@ import StationaryHorizon.BLPPInvariance
 import StationaryHorizon.LastJump
 import StationaryHorizon.Exit
 import StationaryHorizon.ExitComparison
+import StationaryHorizon.Crossing
+import StationaryHorizon.Localization
+import StationaryHorizon.Parabolic

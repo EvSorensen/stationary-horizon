@@ -62,3 +62,15 @@ The first line has index 0 in Lean, corresponding to level m + 1 above the bound
 We represent a continuous vector process pinned at zero by one pinned continuous path per coordinate. The theorem supplies a realization with the original joint law that agrees almost surely with the recentered heights simultaneously at all spatial arguments. The input is a finite list of directions. No construction of a common process across all real directions is needed for this statement.
 
 Theorem right_exit constructs the largest maximizing start by tracing the largest maximizing last jump backwards. Monotonicity of each last jump gives monotonicity of the start in the endpoint. Evaluating a maximizing path under a second boundary gives right_exit_compare and height_eq_of_agree.
+
+## Localization by crossing
+
+The limit argument in Chapter 3 needs tightness of the rescaled exits. The following alternative can avoid the exponential moment identity. For endpoints x < y, write H for the height with a boundary and L for the point-to-point value. If a maximizing path to x starts to the right of z, exchanging tails with a path from z to y gives
+
+    L(z,y) − L(z,x) ≤ H(y) − H(x).
+
+If a maximizing path to y starts to the left of z, the reverse inequality holds. Both comparisons survive a common positive rescaling and subtraction of a common deterministic increment. See [Crossing.lean](StationaryHorizon/Crossing.lean).
+
+For a right exit let z tend to positive infinity in scaled coordinates. The limiting point-to-point increment tends to positive infinity if the error from the parabola is sublinear at both endpoints. For a left exit reverse the increment and take z to negative infinity. Theorem parabolic_increment proves both calculations. Theorem exit_tight_of_comparison bounds the exit probability by splitting at a large fixed threshold for the stationary increment, then using convergence in probability of the comparison increment for each fixed z. The argument needs no independence between those increments.
+
+The application still requires matching the Brownian scaling and the Airy-sheet coupling to these hypotheses. The target here is tightness in the order of limits used for KPZ invariance. The exponential rate of dissertation Theorem 3.4.1 remains open.

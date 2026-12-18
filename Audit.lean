@@ -88,3 +88,13 @@ import StationaryHorizon
 #print axioms StationaryHorizon.height_compare
 #print axioms StationaryHorizon.right_exit_compare
 #print axioms StationaryHorizon.height_eq_of_agree
+#print axioms StationaryHorizon.path_crossing
+#print axioms StationaryHorizon.path_exists
+#print axioms StationaryHorizon.path_order
+#print axioms StationaryHorizon.weight_le_height
+#print axioms StationaryHorizon.weight_le_passage
+#print axioms StationaryHorizon.passage_variational
+#print axioms StationaryHorizon.exit_right_bound
+#print axioms StationaryHorizon.exit_left_bound
+#print axioms StationaryHorizon.exit_tight_of_comparison
+#print axioms StationaryHorizon.parabolic_increment
