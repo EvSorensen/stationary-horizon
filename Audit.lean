@@ -5,3 +5,4 @@ import StationaryHorizon
 #print axioms StationaryHorizon.increment_gap
 #print axioms StationaryHorizon.limit_maximizer
 #print axioms StationaryHorizon.extremal_maximizers
+#print axioms StationaryHorizon.laplace_Iic

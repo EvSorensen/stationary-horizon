@@ -69,3 +69,12 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem D.4 | thm:conv_to_SH | Open | — |
 | theorem D.5 | thm:SH10 | Open | — |
 | corollary D.6 | cor:SH_reflect | Open | — |
+
+## Supporting results for the BLPP proof
+
+| Target | Status | Lean declaration |
+|---|---|---|
+| Half-line Laplace limit for a continuous bounded-above exponent with finite positive exponential integrals | Verified | StationaryHorizon.laplace_Iic |
+| Dissertation 2.2.2, joint Brownian output law and cut independence | Open | — |
+| Dissertation 3.3.2, multi-type BLPP invariance | Open | — |
+| Dissertation 3.4.1, exit localization | Open | — |

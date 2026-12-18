@@ -25,3 +25,7 @@ The last command reports transitive axioms for project results. Only propext, Cl
 ## Notation checks
 
 In dissertation Theorem 2.2.2 the second input is Z and the past residual should read R(Z,B). For standard Brownian inputs in the displayed normalization of the proof, the drift difference inside the standardized workload must be divided by σ before multiplying the workload by σ. The target retains arbitrary positive σ and includes independence from the future workload.
+
+## Half-line Laplace argument
+
+For a continuous exponent f with finite supremum M on the past half-line, write Z(b) for the integral of exp(b f). For b ≥ 1 the bound Z(b) ≤ exp((b − 1) M) Z(1) handles the entire noncompact tail. For each c < M, continuity gives a left interval of positive length L on which f ≥ c, so Z(b) ≥ L exp(b c). Taking logarithms and dividing by b proves the limit. This uses the integral guards already present in the KPZ queue definitions.
