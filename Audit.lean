@@ -176,3 +176,15 @@ import StationaryHorizon
 #print axioms StationaryHorizon.OrderedFamily.attained
 #print axioms StationaryHorizon.OrderedFamily.output_mono
 #print axioms StationaryHorizon.OrderedFamily.output_limit
+#print axioms StationaryHorizon.insertLowest_preserving
+#print axioms StationaryHorizon.tail_preserving
+#print axioms StationaryHorizon.unit_profile_consistency
+#print axioms StationaryHorizon.profile_consistency
+#print axioms StationaryHorizon.profileLaw_order
+#print axioms StationaryHorizon.HorizonLaws.pair_order
+#print axioms StationaryHorizon.HorizonLaws.order
+#print axioms StationaryHorizon.OrderedFamily.output_cadlag
+#print axioms StationaryHorizon.cadlag_law
+#print axioms StationaryHorizon.orderedFamily_ae
+#print axioms StationaryHorizon.cadlag_stationary
+#print axioms StationaryHorizon.SheetApproximation.stationary_cadlag
