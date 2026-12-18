@@ -1,0 +1,71 @@
+# Theorem correspondence
+
+The numbering follows arXiv 2203.13242, including shared counters for definitions and remarks. The second column uses source labels or a description for unlabeled results. Open includes quoted inputs and Appendix C even where the BLPP proof bypasses them.
+
+| Result | Source | Status | Lean declaration |
+|---|---|---|---|
+| theorem 2.1 | thm:invariance_of_SH | Open | — |
+| theorem 2.5 | thm:DLSIG_main | Open | — |
+| theorem 2.10 | thm:Split_pts | Open | — |
+| lemma 3.1 | lem:KPZ_preserve_Y | Open | — |
+| lemma 3.2 | goal46 | Open | — |
+| theorem 4.1 | thm:RV-SIG-thm | Open | — |
+| theorem 4.3 | thm:RV-Buse | Open | — |
+| theorem 5.1 | thm:DL_Buse_summ | Open | — |
+| theorem 5.3 | thm:Buse_dist_intro | Open | — |
+| theorem 5.5 | thm:DLBusedc_description | Open | — |
+| theorem 5.9 | thm:DL_SIG_cons_intro | Open | — |
+| lemma 5.12 | lem:DL_horiz_Buse | Open | — |
+| lemma 5.13 | lem:bounded_maxes | Open | — |
+| lemma 5.14 | lem:L_and_Buse_ineq | Open | — |
+| lemma 5.15 | lem:RM_geod_SIG | Open | — |
+| lemma 5.16 | Full probability of Ω₂ | Open | — |
+| theorem 6.1 | thm:DLNU | Open | — |
+| theorem 6.3 | thm:g_basic_prop | Open | — |
+| theorem 6.5 | thm:all_SIG_thm_intro | Open | — |
+| lemma 6.7 | lem:NU_line | Open | — |
+| theorem 7.1 | thm:DL_all_coal | Open | — |
+| theorem 7.3 | thm:DL_good_dir_classification | Open | — |
+| lemma 7.5 | lem:Buse_equality_coal | Open | — |
+| lemma 7.6 | lem:DL_LR_coal | Open | — |
+| theorem 7.8 | thm:DL_eq_Buse_cpt_paths | Open | — |
+| theorem 7.9 | thm:Buse_pm_equiv | Open | — |
+| theorem 8.1 | thm:BusePalm | Open | — |
+| theorem 8.2 | thm:random_supp | Open | — |
+| lemma 8.4 | lem:WBSM | Open | — |
+| corollary 8.5 | cor:discrete_restart | Open | — |
+| lemma 8.6 | lm:ac | Open | — |
+| lemma 8.7 | lm:SH5 | Open | — |
+| theorem 8.8 | thm:Lac | Open | — |
+| theorem 8.9 | thm:Lac5 | Open | — |
+| corollary 8.10 | cor:dcLR | Open | — |
+| corollary 8.11 | cor:SHHaus1/2 | Open | — |
+| theorem 8.13 | thm:indep_loc | Open | — |
+| lemma 8.15 | lem:rm_geod | Open | — |
+| lemma A.1 | lemma:max_monotonicity | Open | — |
+| lemma A.2 | lem:ext_mont | Open | — |
+| lemma A.3 | lemma:convergence of maximizers from converging functions | Open | — |
+| lemma B.1 | lm:landscape_symm | Open | — |
+| lemma B.2 | lem:Landscape_global_bound | Open | — |
+| lemma B.3 | lem:DL_erg_coup | Open | — |
+| lemma B.4 | lm:horiz_shift_mix | Open | — |
+| lemma B.5 | lem:DL_crossing_facts | Open | — |
+| lemma B.6 | lem:unq | Open | — |
+| lemma B.7 | lem:dFbd | Open | — |
+| lemma B.8 | lem:max_restrict | Open | — |
+| lemma B.9 | lem:KPZ_preserve_lim | Open | — |
+| lemma B.10 | lm:BGH_disj | Open | — |
+| lemma B.11 | lem:precompact | Open | — |
+| lemma B.12 | lem:overlap | Open | — |
+| lemma B.14 | lem:geod_pp | Open | — |
+| lemma C.1 | lem:output_of_queue | Open | — |
+| lemma C.2 | lem:D_and_LPP_bd | Open | — |
+| lemma C.3 | lemma:LPP_coupling | Open | — |
+| lemma C.4 | lemma:quad_exit_pt | Open | — |
+| lemma C.5 | lemma:line_exit_pt | Open | — |
+| theorem C.6 | thm:conv_to_DL | Open | — |
+| theorem C.7 | thm:mu_invariant | Open | — |
+| theorem C.8 | thm:exp_Buse_dist | Open | — |
+| theorem D.4 | thm:conv_to_SH | Open | — |
+| theorem D.5 | thm:SH10 | Open | — |
+| corollary D.6 | cor:SH_reflect | Open | — |

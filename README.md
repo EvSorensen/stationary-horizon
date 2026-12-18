@@ -1,0 +1,27 @@
+# Stationary horizon
+
+Lean 4 formalization in progress of [Busani, Seppäläinen and Sorensen](https://arxiv.org/abs/2203.13242). [PROGRESS.md](PROGRESS.md) tracks individual results, including the supporting appendices.
+
+## Proof route
+
+The stationary horizon couples two-sided Brownian profiles indexed by drift. The first main target is preservation of their joint law after KPZ evolution and recentering at zero. Following [Sorensen, Chapter 3](https://arxiv.org/abs/2306.09584), use Brownian queues, exact multi-type BLPP invariance, exit localization and convergence on compact sets. This avoids needing exponential initial-data convergence in the invariance argument. Later steps identify the global Busemann process and analyze the geodesics it determines.
+
+## Building and verification
+
+Use elan with the checked-in lean-toolchain (Lean 4.35.0-rc2). Run these commands from the project root.
+
+    lake exe cache get
+    lake build
+    lake env lean Audit.lean
+
+The last command reports transitive axioms for project results. Only propext, Classical.choice and Quot.sound are permitted. An upstream build alone cannot certify a theorem.
+
+## Dependency review
+
+* [KPZ](https://github.com/cjanjigi/KPZ/tree/a53033792dac607210b2eeed332135701c603dbc) pins mathlib at 065356127b1dc0016f66b7283ce0ce2c4055aa55. In PathLaws.Frozen.KH.StationaryOCYBurke, blpp_burke concerns down-right paths. The positive-temperature queue_product_law_of_full gives a joint law at unit diffusion. Neither statement by itself gives dissertation Theorem 2.2.2. Their proof dependencies require auditing.
+* [LPP](https://github.com/cjanjigi/LPP/tree/aed266c9cd28dde9f8b1744603dd37621472c0f7) concerns discrete models. Its lattice geodesic results have different hypotheses.
+* [DirectedLandscapeDOV](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV) is a candidate for the Airy sheet coupling. A full space-time scaling argument still needs checking. Avoid using stationary horizon invariance as an input to its own proof through Dauvergne–Zhang.
+
+## Notation checks
+
+In dissertation Theorem 2.2.2 the second input is Z and the past residual should read R(Z,B). For standard Brownian inputs in the displayed normalization of the proof, the drift difference inside the standardized workload must be divided by σ before multiplying the workload by σ. The target retains arbitrary positive σ and includes independence from the future workload.

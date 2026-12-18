@@ -1,0 +1,10 @@
+name = "stationary-horizon"
+defaultTargets = ["StationaryHorizon"]
+
+[[require]]
+name = "KPZBoundary"
+git = "https://github.com/cjanjigi/KPZ.git"
+rev = "a53033792dac607210b2eeed332135701c603dbc"
+
+[[lean_lib]]
+name = "StationaryHorizon"
