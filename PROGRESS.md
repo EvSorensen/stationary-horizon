@@ -111,6 +111,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Measurable pinned queue and left slope preservation | Verified | StationaryHorizon.measurable_queue, StationaryHorizon.queue_slopes |
 | Definition D.1, finite-dimensional transform and ordered increments | Verified | StationaryHorizon.queue_phi, StationaryHorizon.measurable_horizon, StationaryHorizon.horizon_order |
 | Existence of the stationary horizon with the prescribed finite-dimensional distributions | Verified via projective extension and càdlàg modification | StationaryHorizon.horizon_projective, StationaryHorizon.horizon_process_exists, StationaryHorizon.HorizonLaws.cadlag_modification, StationaryHorizon.cadlag_horizon_exists |
+| Uniqueness in law of the càdlàg realization, including on different probability spaces | Verified | StationaryHorizon.HorizonLaws.finite_unique, StationaryHorizon.HorizonLaws.unique |
 | Identification at every fixed direction of the rational right limit with the original profile | Verified | StationaryHorizon.HorizonLaws.right_law, StationaryHorizon.HorizonLaws.right_eq |
 | Marginal law reduction to pairwise Burke for independent inputs | Verified | StationaryHorizon.horizon_marginal |
 | Three-line interchange and deterministic intertwining for all finite tuples | Verified | StationaryHorizon.interchange, StationaryHorizon.intertwining |
@@ -121,6 +122,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 
 The first equality reduces the supremum of absolute differences of increments to an increment between the two endpoints. This follows from the order of increments. See `gapRange_sup` and `HorizonLaws.gap_event` in [Gap.lean](StationaryHorizon/Gap.lean).
 
+[GapRepresentation.lean](StationaryHorizon/GapRepresentation.lean) shifts the interval to [0,2x] and uses the two-direction queue law. For independent Brownian inputs B and Z with drift difference 2ξ and variance rate 2 each, write U = Z − B. The gap has the distribution of the positive part of the maximum of U on [0,2x] minus its supremum on the negative half-line. See `HorizonLaws.gap_representation`.
+
 The last exponential in [the paper, page 64](https://arxiv.org/pdf/2203.13242#page=64) has denominator 8√x. Set x = 1/16, ξ = 16 and z = 0. The printed expression becomes
 
 $$66\,\Phi(-4\sqrt 2)-\frac{8}{\sqrt\pi}e^{-8} < 0.$$
@@ -128,3 +131,11 @@ $$66\,\Phi(-4\sqrt 2)-\frac{8}{\sqrt\pi}e^{-8} < 0.$$
 The Gaussian Chernoff bound gives Φ(−4√2) ≤ exp(−16). The displayed strict inequality follows from π < 4 and exp(8) ≥ 25. The probability of any event is nonnegative. [D5Formula.lean](StationaryHorizon/D5Formula.lean) proves this contradiction in `printedIncrementCDF_negative` and `printedIncrementCDF_not_probability`.
 
 In [Seppäläinen–Sorensen, Theorem 3.11, equation (3.14)](https://arxiv.org/pdf/2112.10729#page=14), substituting t = 4x and λ = ξ gives the same expression with denominator **16x**. [Sorensen, Theorem 2.4.1](https://arxiv.org/pdf/2306.09584) uses t = σ²d, with σ = √2 and d = 2x here. The declarations `correctedIncrementCDF_eq` and `correctedIncrementCDF_dissertation` verify both substitutions. Proving the probability identity with this correction remains open.
+
+The analytic convolution is verified in [GaussianConvolution.lean](StationaryHorizon/GaussianConvolution.lean). Write H for the reflection formula for the maximum of a Brownian motion with variance rate 2 and drift ξ on [0,t], and F for the expression in (3.14). Using the Gaussian density identity in [GaussianPrimitive.lean](StationaryHorizon/GaussianPrimitive.lean), `weightedIncrement_deriv` gives
+
+$$\frac{d}{dz}\big(e^{-\xi z}F(z)\big)=-\xi e^{-\xi z}H(z).$$
+
+The Gaussian tail bound gives a zero limit at infinity. Integrating from z to infinity gives `incrementFormula_convolution` for all t, ξ > 0 and z ≥ 0. The Brownian reflection and past-maximum distribution inputs are separate from this analytic calculation.
+
+[ExponentialGap.lean](StationaryHorizon/ExponentialGap.lean) turns this integral into a probability. The theorem `independent_gap_cdf` assumes a variable M with the maximum distribution H and an independent rate-ξ exponential E. It proves that the positive part of M − E has distribution function F on the nonnegative half-line, including the atom at zero.

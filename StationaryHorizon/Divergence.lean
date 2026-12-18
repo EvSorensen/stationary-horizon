@@ -58,7 +58,7 @@ theorem HorizonLaws.centered_increment (h : HorizonLaws P G) (x y t : ℝ) :
   change affinePath 1 1 0 (-(2*t)) (G ω t) y -
     affinePath 1 1 0 (-(2*t)) (G ω t) x = G ω t y - G ω t x - t*(2*(y-x))
   rw [affinePath_apply, affinePath_apply, one_mul, one_mul, add_zero, add_zero]
-  ring
+  ring_nf
 
 theorem HorizonLaws.increment_limits (h : HorizonLaws P G)
     (hc : ∀ ω, IsCadlag (fun t => (G ω t).val)) {x y : ℝ} (hxy : x < y) :

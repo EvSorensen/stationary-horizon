@@ -47,10 +47,12 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
 
 /-- Cadlag path laws are determined by the finite lists of strictly
 increasing directions used in the Brownian queue definition. -/
-theorem cadlag_law {X Y : Ω → CadlagPath C(ℝ, ℝ)} (hx : Measurable X) (hy : Measurable Y)
+theorem cadlag_law {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure Ω'} [IsProbabilityMeasure Q]
+    {X : Ω → CadlagPath C(ℝ, ℝ)} {Y : Ω' → CadlagPath C(ℝ, ℝ)}
+    (hx : Measurable X) (hy : Measurable Y)
     (hf : ∀ (n : ℕ) (a : Fin n → ℝ), StrictMono a →
-      IdentDistrib (fun ω i => (X ω).val (a i)) (fun ω i => (Y ω).val (a i)) P P) :
-    IdentDistrib X Y P P := by
+      IdentDistrib (fun ω i => (X ω).val (a i)) (fun ω i => (Y ω).val (a i)) P Q) :
+    IdentDistrib X Y P Q := by
   refine ⟨hx.aemeasurable, hy.aemeasurable, ?_⟩
   apply eq_of_rationalFiniteEval_map_eq
   intro A
