@@ -24,3 +24,6 @@ import StationaryHorizon
 #print axioms StationaryHorizon.measurable_pairPath
 #print axioms StationaryHorizon.outputPath_apply
 #print axioms StationaryHorizon.transfer_product_law
+#print axioms StationaryHorizon.independent_limit
+#print axioms StationaryHorizon.independent_process_limit
+#print axioms StationaryHorizon.transfer_cut
