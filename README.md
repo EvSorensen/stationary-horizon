@@ -8,6 +8,8 @@ The stationary horizon couples two-sided Brownian profiles indexed by drift. The
 
 ## Building and verification
 
+**Source correction.** [Theorem D.5(iv), page 64](https://arxiv.org/pdf/2203.13242#page=64) gives a negative probability at x = 1/16, ξ = 16 and z = 0. See the [Lean counterexample and proposed correction](PROGRESS.md#theorem-d5iv). The cited formula gives 16x for the denominator of the final exponential.
+
 Use Git and elan with the checked-in lean-toolchain (Lean 4.35.0-rc2). Run these commands from the project root, including the submodule step when updating an older checkout.
 
     git submodule update --init --depth 1
@@ -43,7 +45,7 @@ The positive-temperature joint and cut laws can supply different representatives
 
 ## Finite lists of directions
 
-The function horizon n applies the transform Φⁿ in Appendix D to a tuple of pinned paths indexed by Fin n. It uses the order of increasing drift. The formula queue_phi identifies its one-step departure with the running supremum expression. Measurability follows by taking limits of the positive-temperature output maps on the admissible domain, then extending by zero. For strictly increasing left slopes, horizon_order shows the extension is never used and the profiles are ordered by increments. The marginal law proof uses independence of the first input from the entire remaining tuple at each induction step. This construction is for finite lists. Existence of a simultaneous càdlàg family is a further step.
+The function horizon n applies the transform Φⁿ in Appendix D to a tuple of pinned paths indexed by Fin n. It uses the order of increasing drift. The formula queue_phi identifies its one-step departure with the running supremum expression. Measurability follows by taking limits of the positive-temperature output maps on the admissible domain, then extending by zero. For strictly increasing left slopes, horizon_order shows the extension is never used and the profiles are ordered by increments. The marginal law proof uses independence of the first input from the entire remaining tuple at each induction step. The construction below extends these finite lists to a càdlàg family.
 
 ## Intertwining
 
@@ -113,3 +115,5 @@ The affine transform of a pinned path f at x is c times the increment from b to 
 [Projective.lean](StationaryHorizon/Projective.lean) sorts each finite set of directions, applies the Brownian queue prescription and restores the indexing. Consistency gives a projective family. The upstream Kolmogorov extension theorem applies because pinned paths form a standard Borel space. It gives a coordinate process with the required joint laws.
 
 [Construction.lean](StationaryHorizon/Construction.lean) restricts this process to its rational directions on one measurable event of full probability and uses the measurable càdlàg extension for monotone rational profiles. [RightLimit.lean](StationaryHorizon/RightLimit.lean) identifies its value at each deterministic direction. After correcting for drift, the approximating profiles share a common Brownian law. The correction tends to zero, so the limiting profile has the same law as the original coordinate. Increment order and pinning turn equality in law into almost sure equality at that direction. A finite intersection preserves every prescribed joint distribution. This construction does not prove the exponential LPP convergence in Theorem D.4.
+
+[FixedDirection.lean](StationaryHorizon/FixedDirection.lean) gives continuity almost surely at each fixed direction. [Symmetry.lean](StationaryHorizon/Symmetry.lean) proves scaling and spatial stationarity on the whole path space. [Divergence.lean](StationaryHorizon/Divergence.lean) uses the common law of centered increments to show that increments on each fixed interval diverge in both directions. Every open interval contains a rational subinterval, and increment order bounds the two leftover pieces by their values at direction zero. This gives divergence simultaneously for every interval of positive length.

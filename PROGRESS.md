@@ -67,7 +67,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem C.7 | thm:mu_invariant | Open | — |
 | theorem C.8 | thm:exp_Buse_dist | Open | — |
 | theorem D.4 | thm:conv_to_SH | Open | — |
-| theorem D.5 | thm:SH10 | Open | — |
+| theorem D.5 | thm:SH10 | Partial. Items (i)–(iii) proved. In (iv) the endpoint reduction holds and the printed CDF has a [typo](#theorem-d5iv). In (vii) monotonicity and divergence hold simultaneously for all x < y. The corrected probability identity, jump structure and remaining items are open | StationaryHorizon.HorizonLaws.fixed_direction, StationaryHorizon.HorizonLaws.scaling, StationaryHorizon.HorizonLaws.spatial_stationarity, StationaryHorizon.HorizonLaws.gap_event, StationaryHorizon.printedIncrementCDF_negative, StationaryHorizon.HorizonLaws.all_increment_limits |
 | corollary D.6 | cor:SH_reflect | Open | — |
 
 ## Supporting results for the BLPP proof
@@ -116,3 +116,15 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Three-line interchange and deterministic intertwining for all finite tuples | Verified | StationaryHorizon.interchange, StationaryHorizon.intertwining |
 | Remark D.2, Brownian marginals of the finite-direction transform | Verified | StationaryHorizon.brownian_horizon_marginal |
 | Product law preservation by the multiline update | Verified | StationaryHorizon.Burke.preserving, StationaryHorizon.multiline_preserving |
+
+## Theorem D.5(iv)
+
+The first equality reduces the supremum of absolute differences of increments to an increment between the two endpoints. This follows from the order of increments. See `gapRange_sup` and `HorizonLaws.gap_event` in [Gap.lean](StationaryHorizon/Gap.lean).
+
+The last exponential in [the paper, page 64](https://arxiv.org/pdf/2203.13242#page=64) has denominator 8√x. Set x = 1/16, ξ = 16 and z = 0. The printed expression becomes
+
+$$66\,\Phi(-4\sqrt 2)-\frac{8}{\sqrt\pi}e^{-8} < 0.$$
+
+The Gaussian Chernoff bound gives Φ(−4√2) ≤ exp(−16). The displayed strict inequality follows from π < 4 and exp(8) ≥ 25. The probability of any event is nonnegative. [D5Formula.lean](StationaryHorizon/D5Formula.lean) proves this contradiction in `printedIncrementCDF_negative` and `printedIncrementCDF_not_probability`.
+
+In [Seppäläinen–Sorensen, Theorem 3.11, equation (3.14)](https://arxiv.org/pdf/2112.10729#page=14), substituting t = 4x and λ = ξ gives the same expression with denominator **16x**. [Sorensen, Theorem 2.4.1](https://arxiv.org/pdf/2306.09584) uses t = σ²d, with σ = √2 and d = 2x here. The declarations `correctedIncrementCDF_eq` and `correctedIncrementCDF_dissertation` verify both substitutions. Proving the probability identity with this correction remains open.
