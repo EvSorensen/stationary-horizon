@@ -188,3 +188,14 @@ import StationaryHorizon
 #print axioms StationaryHorizon.orderedFamily_ae
 #print axioms StationaryHorizon.cadlag_stationary
 #print axioms StationaryHorizon.SheetApproximation.stationary_cadlag
+#print axioms StationaryHorizon.measurable_unsortPaths
+#print axioms StationaryHorizon.finiteHorizonLaw_projection
+#print axioms StationaryHorizon.horizon_projective
+#print axioms StationaryHorizon.horizonLaws_of_projective
+#print axioms StationaryHorizon.horizon_process_exists
+#print axioms StationaryHorizon.HorizonLaws.marginal
+#print axioms StationaryHorizon.HorizonLaws.right_law
+#print axioms StationaryHorizon.HorizonLaws.right_eq
+#print axioms StationaryHorizon.HorizonLaws.rational_version
+#print axioms StationaryHorizon.HorizonLaws.cadlag_modification
+#print axioms StationaryHorizon.cadlag_horizon_exists

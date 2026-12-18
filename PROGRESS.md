@@ -110,6 +110,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Reduction from arbitrary common positive variance rate to rate one | Verified | StationaryHorizon.burke_of_unit |
 | Measurable pinned queue and left slope preservation | Verified | StationaryHorizon.measurable_queue, StationaryHorizon.queue_slopes |
 | Definition D.1, finite-dimensional transform and ordered increments | Verified | StationaryHorizon.queue_phi, StationaryHorizon.measurable_horizon, StationaryHorizon.horizon_order |
+| Existence of the stationary horizon with the prescribed finite-dimensional distributions | Verified via projective extension and càdlàg modification | StationaryHorizon.horizon_projective, StationaryHorizon.horizon_process_exists, StationaryHorizon.HorizonLaws.cadlag_modification, StationaryHorizon.cadlag_horizon_exists |
+| Identification at every fixed direction of the rational right limit with the original profile | Verified | StationaryHorizon.HorizonLaws.right_law, StationaryHorizon.HorizonLaws.right_eq |
 | Marginal law reduction to pairwise Burke for independent inputs | Verified | StationaryHorizon.horizon_marginal |
 | Three-line interchange and deterministic intertwining for all finite tuples | Verified | StationaryHorizon.interchange, StationaryHorizon.intertwining |
 | Remark D.2, Brownian marginals of the finite-direction transform | Verified | StationaryHorizon.brownian_horizon_marginal |
