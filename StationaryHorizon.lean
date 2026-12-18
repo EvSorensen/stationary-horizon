@@ -38,3 +38,7 @@ import StationaryHorizon.Window
 import StationaryHorizon.FiniteLimit
 import StationaryHorizon.SheetLimit
 import StationaryHorizon.SheetStationarity
+import StationaryHorizon.JointPath
+import StationaryHorizon.Quadrangle
+import StationaryHorizon.SheetContinuity
+import StationaryHorizon.SheetPaths

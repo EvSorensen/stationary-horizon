@@ -149,3 +149,9 @@ import StationaryHorizon
 #print axioms StationaryHorizon.difference_law_limit
 #print axioms StationaryHorizon.SheetApproximation.height_limit
 #print axioms StationaryHorizon.SheetApproximation.stationary_increments
+#print axioms StationaryHorizon.joint_path_law
+#print axioms StationaryHorizon.coupled_quadrangle
+#print axioms StationaryHorizon.sheet_window
+#print axioms StationaryHorizon.sheetHeight_eq
+#print axioms StationaryHorizon.sheet_regular
+#print axioms StationaryHorizon.SheetApproximation.stationary_paths

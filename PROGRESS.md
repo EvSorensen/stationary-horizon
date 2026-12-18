@@ -4,7 +4,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 
 | Result | Source | Status | Lean declaration |
 |---|---|---|---|
-| theorem 2.1 | thm:invariance_of_SH | Partial. Joint invariance of finite increments under explicit unit-sheet hypotheses | StationaryHorizon.SheetApproximation.stationary_increments |
+| theorem 2.1 | thm:invariance_of_SH | Partial. Joint invariance of continuous paths under explicit unit-sheet hypotheses | StationaryHorizon.SheetApproximation.stationary_paths |
 | theorem 2.5 | thm:DLSIG_main | Open | — |
 | theorem 2.10 | thm:Split_pts | Open | — |
 | lemma 3.1 | lem:KPZ_preserve_Y | Open | — |
@@ -84,6 +84,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Dissertation 3.4.1, exit localization | Two-sided tightness verified under the sheet coupling hypotheses. DOV instantiation and the stronger exponential rate remain open | StationaryHorizon.SheetApproximation.exit_tight |
 | Attainment and convergence of variational maxima from tightness and compact approximation | Verified | StationaryHorizon.maxWithin_tight, StationaryHorizon.variational_limit |
 | Fixed-endpoint BLPP height convergence, then joint stationarity of all finite collections of increments | Verified under the sheet coupling hypotheses | StationaryHorizon.SheetApproximation.height_limit, StationaryHorizon.SheetApproximation.stationary_increments |
+| Simultaneous quadrangle inequalities in the limit, localization on intervals, continuity and existence of maximizers | Verified under the indicated hypotheses | StationaryHorizon.coupled_quadrangle, StationaryHorizon.sheet_window, StationaryHorizon.sheet_regular |
+| Full path law for finitely many directions with an independent horizon | Verified under sheet coupling and quadrangle hypotheses | StationaryHorizon.joint_path_law, StationaryHorizon.SheetApproximation.stationary_paths |
 | Crossing and parabolic growth imply tightness for a stationary height with converging comparison increments | Verified | StationaryHorizon.exit_tight_of_comparison, StationaryHorizon.parabolic_increment, StationaryHorizon.scaled_exit_tight |
 | Finite horizon scaling, joint stationarity of increments and drift shifts | Verified | StationaryHorizon.affine_horizon, StationaryHorizon.affine_brownian, StationaryHorizon.profile_scaling |
 | Transform variance-two boundaries to the DOV input law and the resulting profiles back to variance two | Verified | StationaryHorizon.dov_boundary_scaling, StationaryHorizon.dov_profile_scaling, StationaryHorizon.scaled_variational, StationaryHorizon.scaled_blpp_law |
