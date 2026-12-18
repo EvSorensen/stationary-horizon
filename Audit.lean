@@ -155,3 +155,15 @@ import StationaryHorizon
 #print axioms StationaryHorizon.sheetHeight_eq
 #print axioms StationaryHorizon.sheet_regular
 #print axioms StationaryHorizon.SheetApproximation.stationary_paths
+#print axioms StationaryHorizon.measurable_attainment
+#print axioms StationaryHorizon.measurable_variational_value
+#print axioms StationaryHorizon.measurableSet_orderedSheet
+#print axioms StationaryHorizon.sheet_competitor_continuous
+#print axioms StationaryHorizon.measurable_sheetHeight
+#print axioms StationaryHorizon.SheetStationary.transfer
+#print axioms StationaryHorizon.SheetApproximation.stationary_of_law
+#print axioms StationaryHorizon.SheetStationary.scale
+#print axioms StationaryHorizon.variance_two_law
+#print axioms StationaryHorizon.measurable_rescaleSheet
+#print axioms StationaryHorizon.OrderedSheet.rescale
+#print axioms StationaryHorizon.SheetApproximation.stationary_scaled
