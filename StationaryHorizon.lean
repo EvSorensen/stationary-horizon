@@ -22,3 +22,5 @@ import StationaryHorizon.ExitComparison
 import StationaryHorizon.Crossing
 import StationaryHorizon.Localization
 import StationaryHorizon.Parabolic
+import StationaryHorizon.Passage
+import StationaryHorizon.SheetError

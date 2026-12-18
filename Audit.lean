@@ -98,3 +98,8 @@ import StationaryHorizon
 #print axioms StationaryHorizon.exit_left_bound
 #print axioms StationaryHorizon.exit_tight_of_comparison
 #print axioms StationaryHorizon.parabolic_increment
+#print axioms StationaryHorizon.pathWeight_iff
+#print axioms StationaryHorizon.passage_eq_lastPassage
+#print axioms StationaryHorizon.convergence_of_error_weight
+#print axioms StationaryHorizon.sheet_convergence
+#print axioms StationaryHorizon.sheet_increment_convergence

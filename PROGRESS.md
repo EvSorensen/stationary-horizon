@@ -83,6 +83,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Exit comparison under boundary increment order and height equality under agreement at both exits | Verified | StationaryHorizon.right_exit_compare, StationaryHorizon.height_eq_of_agree |
 | Dissertation 3.4.1, exit localization | Alternative tightness criterion verified, application and exponential rate open | StationaryHorizon.exit_tight_of_comparison, StationaryHorizon.parabolic_increment |
 | Path crossing, point-to-point variational identity and both deterministic exit bounds | Verified | StationaryHorizon.path_crossing, StationaryHorizon.passage_variational, StationaryHorizon.exit_right_bound, StationaryHorizon.exit_left_bound |
+| DOV jump-simplex range and point-to-point value agree with the recursive model | Verified | StationaryHorizon.pathWeight_iff, StationaryHorizon.passage_eq_lastPassage |
+| DOV error moment implies uniform convergence in probability on compact sets and convergence of increments | Verified | StationaryHorizon.convergence_of_error_weight, StationaryHorizon.sheet_convergence, StationaryHorizon.sheet_increment_convergence |
 | Running supremum continuity and departure increment order | Verified | StationaryHorizon.pastMax_continuous, StationaryHorizon.departure_increment |
 | Dissertation (2.2)–(2.4), convergence of the three positive-temperature graphs along any diverging sequence | Verified | StationaryHorizon.graph_limit |
 | Joint path-law transfer given positive-temperature realizations and product laws | Verified | StationaryHorizon.transfer_product_law |

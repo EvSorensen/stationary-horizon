@@ -74,3 +74,9 @@ If a maximizing path to y starts to the left of z, the reverse inequality holds.
 For a right exit let z tend to positive infinity in scaled coordinates. The limiting point-to-point increment tends to positive infinity if the error from the parabola is sublinear at both endpoints. For a left exit reverse the increment and take z to negative infinity. Theorem parabolic_increment proves both calculations. Theorem exit_tight_of_comparison bounds the exit probability by splitting at a large fixed threshold for the stationary increment, then using convergence in probability of the comparison increment for each fixed z. The argument needs no independence between those increments.
 
 The application still requires matching the Brownian scaling and the Airy-sheet coupling to these hypotheses. The target here is tightness in the order of limits used for KPZ invariance. The exponential rate of dissertation Theorem 3.4.1 remains open.
+
+## Comparison with the Airy-sheet coupling
+
+[Passage.lean](StationaryHorizon/Passage.lean) proves that the attainable weights of n + 1 horizontal segments coincide with the range of PathLaws.DL.pathLength on the weak jump simplex with n jumps. Splitting and gluing at the last jump uses the upstream adjacent-row identity. Taking the supremum gives equality with PathLaws.DL.lastPassage for every ordered pair of endpoints.
+
+[SheetError.lean](StationaryHorizon/SheetError.lean) converts an exponential error moment converging to one into convergence in probability in the supremum distance on each compact set. It applies Markov's inequality to the weight minus one, which is nonnegative and has expectation tending to zero. The same bound controls two-point increments on that set.
