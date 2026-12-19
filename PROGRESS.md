@@ -11,8 +11,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma 3.2 | goal46 | Open | — |
 | theorem 4.1 | thm:RV-SIG-thm | Open | — |
 | theorem 4.3 | thm:RV-Buse | Open | — |
-| theorem 5.1 | thm:DL_Buse_summ | Partial. Parts (i)–(v) for the signed process on one event, including attainment in (iv). Exact cone stabilization for each fixed direction. Parts (vi)–(viii) in full generality remain open. | StationaryHorizon.landscape_stabilizes, measurable_busemann, busemann_event, BusemannEvent.continuous, BusemannEvent.add, BusemannEvent.compare, BusemannEvent.backward, RationalSteps.compact_stick |
-| theorem 5.3 | thm:Buse_dist_intro | Partial. At each deterministic time the fixed-direction spatial limits admit a measurable càdlàg version with the stationary horizon law. The identification with the global signed process remains open. | StationaryHorizon.reflected_ray_law, ray_horizon_laws, ray_horizon, ray_horizon_at |
+| theorem 5.1 | thm:DL_Buse_summ | Verified. One full-measure event works for all eight parts. The limits in (vi)–(vii) allow arbitrary filters. In (viii) the initial profile is fixed before the time threshold is chosen. | StationaryHorizon.measurable_busemann, busemann_event, BusemannEvent.continuous, BusemannEvent.add, BusemannEvent.compare, BusemannEvent.backward, RationalSteps.compact_stick, BusemannEvent.compact_limit, BusemannEvent.horizontal_limits, BusemannEvent.attraction |
+| theorem 5.3 | thm:Buse_dist_intro | Parts (i) and (iii) verified, including the joint independence for all future directions and the law on the càdlàg path space. Stationarity and mixing in (ii) remain open. | StationaryHorizon.independent_time_cut, busemann_independent, ray_horizon_at, busemann_line, busemann_line_law |
 | theorem 5.5 | thm:DLBusedc_description | Open | — |
 | theorem 5.9 | thm:DL_SIG_cons_intro | Open | — |
 | lemma 5.12 | lem:DL_horiz_Buse | Open | — |

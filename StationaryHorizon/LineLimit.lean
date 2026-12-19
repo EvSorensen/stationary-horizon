@@ -28,10 +28,6 @@ theorem cone_coordinate_change (a d : ℝ) {ε : ℝ} (he : 0 < ε) :
   constructor <;> linarith [mul_le_mul_of_nonneg_right h₂ he.le,
     mul_le_mul_of_nonneg_right h he.le]
 
-def IsLineLimit (L : ℝ → ℝ → ℝ → ℝ → ℝ) (s d : ℝ) (f : ℝ → ℝ) : Prop :=
-  ∀ a : ℝ, 0 < a → ∃ ε : ℝ, 0 < ε ∧ ∀ᶠ u : ℝ in atTop, ∀ v : ℝ, |v-d| ≤ ε →
-    ∀ x ∈ Icc (-a) a, L x s (u*v) u - L 0 s (u*v) u = f x
-
 variable {P : ProbabilityMeasure LandscapeField}
 
 theorem time_preserving (hp : IsDirectedLandscapeLaw P) (s : ℝ) :

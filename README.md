@@ -164,6 +164,10 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 [Busemann.lean](StationaryHorizon/Busemann.lean) defines the two signed processes by measurable limits along rational directions. [RationalSteps.lean](StationaryHorizon/RationalSteps.lean) combines the pullback through integer cuts with the horizon step property on compact spatial intervals. On the resulting single full-measure event each signed value agrees locally with every sufficiently close rational ray on that side. This gives [continuity, additivity and order](StationaryHorizon/SignedRegularity.lean), [backward KPZ evolution](StationaryHorizon/SignedEvolution.lean) and [local constancy on compact sets](StationaryHorizon/SignedSteps.lean).
 
+[SignedBracket.lean](StationaryHorizon/SignedBracket.lean) traps all nearby horizontal increments between the two signed values. [RegularDirections.lean](StationaryHorizon/RegularDirections.lean) identifies the nonexceptional directions with those having uniform cone stabilization. This proves exact agreement on compact sets, [bounds at exceptional directions](StationaryHorizon/HorizontalLimits.lean), and [attraction from every admissible profile](StationaryHorizon/GlobalAttraction.lean). These arguments construct the process directly from the landscape without first choosing semi-infinite geodesics.
+
+[BusemannLine.lean](StationaryHorizon/BusemannLine.lean) identifies both signs with the stationary horizon and its left limits at a fixed time, including random jump directions. [IndependentCut.lean](StationaryHorizon/IndependentCut.lean) uses the upstream finite reconstruction from adjacent slabs to prove independence across a deterministic time cut. [FutureBusemann.lean](StationaryHorizon/FutureBusemann.lean) reads the signed process above the cut from the future landscape alone.
+
 ### Landscape symmetries
 
 The [proofs for B.1](PROGRESS.md#lemma-b1) verify space-time shifts, skew stationarity, rescaling and simultaneous reversal of space and time as equalities of laws on the continuous function space. Separate spatial and temporal reflections remain open.
