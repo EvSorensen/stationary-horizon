@@ -138,9 +138,17 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 [HorizonGap.lean](StationaryHorizon/HorizonGap.lean) proves the corrected identity for the stationary horizon. The proof splits the difference of the independent inputs at the left endpoint of the spatial interval. After centering and a change of time, the resulting pair has product Wiener law.
 
+### Exponential queues
+
+For [Appendix C](PROGRESS.md#lattice-last-passage), [GridWeight.lean](StationaryHorizon/GridWeight.lean) defines paths one row at a time. [LatticeQueue.lean](StationaryHorizon/LatticeQueue.lean) proves that iterating the queue from boundary increments gives both types of passage increments.
+
+[GridExponential.lean](StationaryHorizon/GridExponential.lean) and [GridCell.lean](StationaryHorizon/GridCell.lean) adapt the exponential law, density and one-cell Burke proofs from [Janjigian, Rassoul-Agha and Seppäläinen’s LPP project](https://github.com/cjanjigi/LPP/tree/aed266c9cd28dde9f8b1744603dd37621472c0f7/Martin2004/Probability). These files retain their authors’ [Apache 2.0 license](LICENSE-LPP). The upstream toolchain differs, so these selected proofs are checked locally against this project’s mathlib. The normalized cell proof retains the minimum of the two incoming increments. [GridCellRates.lean](StationaryHorizon/GridCellRates.lean) scales it to arbitrary rates.
+
+[GridScan.lean](StationaryHorizon/GridScan.lean) visits finitely many sites ending at a fixed cut. Each visit preserves the joint product law on two entire rows and an independent sojourn time. The strong law in [GridMean.lean](StationaryHorizon/GridMean.lean) makes the initial contribution and all sufficiently distant candidates smaller than the final service time. This proves exact eventual agreement at every fixed site in [LatticeCut.lean](StationaryHorizon/LatticeCut.lean). [GridBurke.lean](StationaryHorizon/GridBurke.lean) passes to this limit, then moves the cut to the right to identify the full departure and residual service rows.
+
 ### Long-time exit points
 
-[MetricCrossing.lean](StationaryHorizon/MetricCrossing.lean) checks the missing hypothesis in [Lemma B.5(i)](PROGRESS.md#lemma-b5). [ExitOrder.lean](StationaryHorizon/ExitOrder.lean) uses the quadrangle inequality to compare increments and order the outputs of profiles with distinct asymptotic speeds.
+[MetricCrossing.lean](StationaryHorizon/MetricCrossing.lean) and [FoldedComparison.lean](StationaryHorizon/FoldedComparison.lean) check counterexamples to all three parts of [Lemma B.5](PROGRESS.md#lemma-b5). Continuous maximizing paths imply the quadrangle inequality. [ExitOrder.lean](StationaryHorizon/ExitOrder.lean) uses it to compare increments and order the outputs of profiles with distinct asymptotic speeds.
 
 [LinearExit.lean](StationaryHorizon/LinearExit.lean) proves confinement to the prescribed asymptotic speed in either time direction, on the global parabolic bound event of Lemma B.2. The argument covers upper semicontinuous initial data that can be minus infinity. The [proof notes](PROGRESS.md#lemmas-b6-and-b7) describe the two competing slopes and the separate derivative estimate.
 

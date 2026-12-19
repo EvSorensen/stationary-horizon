@@ -49,7 +49,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma B.2 | lem:Landscape_global_bound | Verified with a measurable random constant and the Euclidean norm in the paper. | StationaryHorizon.landscape_parabolic_bound, parabolic_coordinates, landscape_bound_ae |
 | lemma B.3 | lem:DL_erg_coup | Verified by a Brownian approximation with any finite number of independent copies. The time threshold is common to all windows. | StationaryHorizon.GlobalParabolicBound.window_barrier, scaledRows_comparison, joint_row_approximation, interpolantLaw_subseq, spatial_coupling_of_shared_increments, sharedRows_agree, landscape_spatial_coupling |
 | lemma B.4 | lm:horiz_shift_mix | Verified for every nonzero shift direction, including both purely spatial directions. | StationaryHorizon.landscape_time_mixing, SpatialCoupling.horizontal, SpatialCoupling.mixing, landscape_mixing |
-| lemma B.5 | lem:DL_crossing_facts | Part (i) is false in the printed generality. Verified with continuous maximizing paths. Parts (ii) and (iii) verified given the quadrangle inequality and attained exits. | StationaryHorizon.folded_not_quadrangle, MetricComposition.quadrangle, Quadrangle.preserve_order, Quadrangle.exit_comparison |
+| lemma B.5 | lem:DL_crossing_facts | Verified with a corrected hypothesis. All three parts fail for metric composition alone. Continuous maximizing paths suffice for (i), and the quadrangle inequality and attained exits suffice for (ii) and (iii). | StationaryHorizon.folded_not_quadrangle, folded_comparison_counterexample, folded_has_exits, MetricComposition.quadrangle, Quadrangle.preserve_order, Quadrangle.exit_comparison |
 | lemma B.6 | lem:unq | Verified in both time directions on the full-measure event of B.2, including the forward probability limit. | StationaryHorizon.GlobalParabolicBound.forward_exit, GlobalParabolicBound.backward_exit, forward_exit_probability, landscape_bound_ae |
 | lemma B.7 | lem:dFbd | Verified with an explicit uniform bound | StationaryHorizon.exitEnvelope_deriv, StationaryHorizon.exitEnvelope_bound, StationaryHorizon.exitEnvelope_uniform |
 | lemma B.8 | lem:max_restrict | Verified on the event in B.2. The estimates hold on every closed bounded interval of positive elapsed times. | StationaryHorizon.GlobalParabolicBound.evolve_continuous, growth, diagonal_lower, subpower_exit |
@@ -58,8 +58,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma B.11 | lem:precompact | Verified on the common Busemann event. Endpoints and both endpoint times may vary. | StationaryHorizon.busemann_event, SegmentSequence.precompact, SegmentSequence.subseq_limit, SegmentSequence.extract |
 | lemma B.12 | lem:overlap | Verified. Both convergence statements hold on the event of B.10 and landscape regularity. | StationaryHorizon.geometry_event, UniqueSegment.interval, SegmentSequence.unique_limit, SegmentSequence.overlap_approximants, SegmentSequence.overlap_unique |
 | lemma B.14 | lem:geod_pp | Verified on one event for every triple of times and every compact set of endpoint positions. | StationaryHorizon.geometry_event, finite_slice, MeetingBound.approximants |
-| lemma C.1 | lem:output_of_queue | Open | — |
-| lemma C.2 | lem:D_and_LPP_bd | Open | — |
+| lemma C.1 | lem:output_of_queue | Verified at every cut. The product law also retains the residual services, and passing to the right limit gives two complete independent rows. | StationaryHorizon.exp_burke_cut, exp_burke_pair, exp_grid_stable, grid_scan_forget, grid_scan_law, grid_cell_law |
+| lemma C.2 | lem:D_and_LPP_bd | Verified pathwise for arbitrary real weights and boundary values with finite passage suprema. | StationaryHorizon.lattice_queue, GridFinite.variational, GridFinite.departures, GridFinite.sojourn |
 | lemma C.3 | lemma:LPP_coupling | Open | — |
 | lemma C.4 | lemma:quad_exit_pt | Open | — |
 | lemma C.5 | lemma:line_exit_pt | Open | — |
@@ -203,9 +203,19 @@ The equivalence of topologies stated after (2.2) in [Section 2.3](https://arxiv.
 
 [UniqueLaw.lean](StationaryHorizon/UniqueLaw.lean) compares the law at each positive time to the one at time 1. For a stationary tuple they agree in UC, so their continuous versions have the same law. By weak convergence this law must be that of the horizon. Transporting back to UC identifies the initial law. The same module checks that the reference horizon satisfies the drift conditions and is invariant as a tuple. The common probability space may couple the initial tuple arbitrarily with the horizon and field, while the horizon is independent of the forward sheets.
 
+## Lattice last passage
+
+[GridWeight.lean](StationaryHorizon/GridWeight.lean) describes a path by its last upward step and its remaining horizontal segment. Each visited bulk vertex contributes once. The set of path scores between given endpoints is finite, and taking the supremum over all boundary paths agrees with first maximizing between fixed endpoints. [LatticeQueue.lean](StationaryHorizon/LatticeQueue.lean) subtracts the arrival time from each candidate score in (202). This cancels the arbitrary additive constant in the potential. Extending paths by a final row gives one inequality for the supremum, and splitting paths at the same row gives the other. No choice of maximizing path is needed in C.2.
+
+## Theorem C.6
+
+The quoted error estimate differs from [Dauvergne and Virág, Theorem 1.7, equation (1.5)](https://arxiv.org/pdf/2104.08210#page=10). For exponential LPP their conclusion is that the expectation of exp(c sup over K of [(o⁻)^(3/2) + o⁺]) tends to one. The exponential is absent in the paper and the power is printed as 3. The cubic power belongs to (1.4), a uniform moment bound on the centered passage values. The Brownian proof of Theorem 2.1 bypasses this input. C.6 remains open.
+
 ## Lemma B.5
 
 [MetricCrossing.lean](StationaryHorizon/MetricCrossing.lean) checks a counterexample to [B.5(i)](https://arxiv.org/pdf/2203.13242#page=51). The kernel −(x²−y²)²/(t−s) is continuous for s < t and satisfies metric composition with attained maxima. Interpolate the squared coordinates linearly and take a square root to find an intermediate maximizer. Between times 0 and 1, the ordered start points −1, 0 and endpoints 0, 1 give the false inequality 1 ≤ −1. Continuous maximizing paths suffice to recover the conclusion by the intermediate value theorem.
+
+[FoldedComparison.lean](StationaryHorizon/FoldedComparison.lean) checks that (ii) and (iii) fail for the same kernel. The initial profiles −2(x+1)² and −2x² have ordered increments and attained exits at every positive time. The rightmost exits for the first profile at 1 and the second at 0 at time one are −1 and 0. Yet the evolved increment on [0,1] is nonnegative for the first profile and −1 for the second.
 
 [ExitOrder.lean](StationaryHorizon/ExitOrder.lean) derives the two comparison results using the quadrangle inequality, including initial values of minus infinity. Any ordered pair of maximizing exits suffices. Together with B.6 this gives eventual ordering of all increments on a fixed compact interval for distinct drift parameters.
 
