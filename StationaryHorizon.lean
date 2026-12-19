@@ -202,3 +202,13 @@ import StationaryHorizon.ExcursionCost
 import StationaryHorizon.WindowBarrier
 import StationaryHorizon.ExcursionWitness
 import StationaryHorizon.CouplingReduction
+import StationaryHorizon.RowExcursion
+import StationaryHorizon.RowLPP
+import StationaryHorizon.StripDistance
+import StationaryHorizon.ScaledRows
+import StationaryHorizon.StripComparison
+import StationaryHorizon.SupportApproximation
+import StationaryHorizon.RectangleCover
+import StationaryHorizon.RowError
+import StationaryHorizon.JointRowApproximation
+import StationaryHorizon.SpatialRowCoupling
