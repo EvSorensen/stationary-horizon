@@ -6,7 +6,7 @@ Lean 4 formalization in progress of [Busani, Seppäläinen and Sorensen](https:/
 
 The stationary horizon couples two-sided Brownian profiles indexed by drift. The first main target is preservation of their joint law after KPZ evolution and recentering at zero. Following [Sorensen, Chapter 3](https://arxiv.org/abs/2306.09584), use Brownian queues, exact multi-type BLPP invariance, exit localization and convergence on compact sets. This avoids needing exponential initial-data convergence in the invariance argument. Later steps identify the global Busemann process and analyze the geodesics it determines.
 
-**Theorem 2.1** is verified in [Main.lean](StationaryHorizon/Main.lean) as `StationaryHorizon.stationary_horizon`. The proof covers invariance, attractiveness and uniqueness. [LandscapeBound.lean](StationaryHorizon/LandscapeBound.lean) derives the global estimate of Lemma B.2 from the directed landscape law. Theorems 5.1, 5.3 and 5.5 give the global Busemann construction, its law and the description of its discontinuities. Theorem 5.9 constructs semi-infinite geodesics. Their classification and coalescence are still in progress.
+**Theorem 2.1** is verified in [Main.lean](StationaryHorizon/Main.lean) as `StationaryHorizon.stationary_horizon`. The proof covers invariance, attractiveness and uniqueness. [LandscapeBound.lean](StationaryHorizon/LandscapeBound.lean) derives the global estimate of Lemma B.2 from the directed landscape law. Theorems 5.1, 5.3 and 5.5 give the global Busemann construction, its law and the description of its discontinuities. Theorem 5.9 constructs semi-infinite geodesics. Section 6 and Theorems 7.1 and 7.3 give their ordering, uniqueness, coalescence and classification.
 
 ### Semi-infinite geodesics
 
@@ -211,6 +211,22 @@ The [proofs for B.1](PROGRESS.md#lemma-b1) verify space-time shifts, skew statio
 [UniqueBrownianMax.lean](StationaryHorizon/UniqueBrownianMax.lean) rules out ties after adding independent Brownian motion with drift to any continuous random profile. Two rational cuts between distinct maximizers would express an independent Gaussian increment as a measurable function of the background and the two exterior paths. [NoFork.lean](StationaryHorizon/NoFork.lean) applies this at countably many times and directions to prove uniqueness from a prescribed point for all signed directions.
 
 [RayMeeting.lean](StationaryHorizon/RayMeeting.lean) inserts a rational point strictly between two paths before a meeting. Both continuations must maximize from this point, which forces agreement. [MaxesLimit.lean](StationaryHorizon/MaxesLimit.lean) and [StartLimits.lean](StationaryHorizon/StartLimits.lean) give the starting point limits from compactness and the closed graph of the optimizing sets away from the time diagonal. [CountableForks.lean](StationaryHorizon/CountableForks.lean) assigns a distinct rational to every disjoint open gap at a fixed time.
+
+### Unbounded sets of nonunique starts
+
+The proof of Theorem 6.1(ii) uses independent Brownian increments in place of the finiteness result for unique finite geodesics. [BrownianRough.lean](StationaryHorizon/BrownianRough.lean) bounds the chance of an increment of order h by a constant times √h, uniformly in a deterministic shift. Conditioning on an independent background preserves this estimate. [BoundedSlopes.lean](StationaryHorizon/BoundedSlopes.lean) uses Fubini and almost everywhere differentiability of monotone functions to rule out any interval of decrease.
+
+[RoughEvent.lean](StationaryHorizon/RoughEvent.lean) transfers this result from rational to arbitrary signed directions. [EndpointHole.lean](StationaryHorizon/EndpointHole.lean) finds a missing open subinterval in every target interval. The quadrangle inequality propagates a strict increase in the score to all starts farther right. A start far enough to the left excludes the remaining paths by monotonicity. [UnboundedForks.lean](StationaryHorizon/UnboundedForks.lean) restarts at a rational time and uses Lemma 6.7 to produce nonunique starts arbitrarily far to either side.
+
+### Coalescence
+
+[EqualPrefixes.lean](StationaryHorizon/EqualPrefixes.lean) uses additivity and the two weight bounds to exchange signed directions when their increments agree. [SharedCoalescence.lean](StationaryHorizon/SharedCoalescence.lean) locates the first intersection of two rays with different speeds. Both pairs with the same direction then meet at exactly this point. [CompactCoalescence.lean](StationaryHorizon/CompactCoalescence.lean) chooses a nearby direction with the same increment and bounds every path from the compact set between two such rays.
+
+[Rejoin.lean](StationaryHorizon/Rejoin.lean) shows that any meeting preceded by a separation is permanent, including for starts on different time slices. [SplitInterval.lean](StationaryHorizon/SplitInterval.lean) identifies the separation times as the open interval between their infimum and supremum.
+
+[OppositeSigns.lean](StationaryHorizon/OppositeSigns.lean) shows that even arbitrarily late meetings of opposite signs identify every Busemann increment. [Classification.lean](StationaryHorizon/Classification.lean) proves the seven equivalent conditions of Theorem 7.3 and applies them to all directed geodesics. [FixedRays.lean](StationaryHorizon/FixedRays.lean) recovers Theorem 4.1. [OriginalDifference.lean](StationaryHorizon/OriginalDifference.lean) proves the representation at the earliest point of the common tail, using zero landscape weight from a point to itself.
+
+[LeftSeam.lean](StationaryHorizon/LeftSeam.lean) selects the leftmost maximizing intermediate point at each time. The quadrangle inequality and metric composition show that these choices are compatible. [ThroughMaximizer.lean](StationaryHorizon/ThroughMaximizer.lean) extends the resulting segment through a prescribed maximizing point, so Theorem 4.3 covers all maximizers.
 
 ### Direction jumps and spatial agreement
 
