@@ -408,3 +408,12 @@ import StationaryHorizon
 #print axioms StationaryHorizon.evolve_sheet
 #print axioms StationaryHorizon.HorizonLaws.eventual_trapping
 #print axioms StationaryHorizon.HorizonLaws.attractiveness
+#print axioms StationaryHorizon.windowClosure_antitone
+#print axioms StationaryHorizon.iInter_windowClosure
+#print axioms StationaryHorizon.weak_limit_of_local_agreement
+#print axioms StationaryHorizon.HorizonLaws.path_convergence
+#print axioms StationaryHorizon.invariant_path_law
+#print axioms StationaryHorizon.dip_uc
+#print axioms StationaryHorizon.dip_hausdorff_bound
+#print axioms StationaryHorizon.dip_hypo_limit
+#print axioms StationaryHorizon.dip_not_compact_open

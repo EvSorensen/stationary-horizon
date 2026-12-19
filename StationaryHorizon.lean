@@ -108,3 +108,6 @@ import StationaryHorizon.HorizonBasin
 import StationaryHorizon.ComparisonProbability
 import StationaryHorizon.WindowComparison
 import StationaryHorizon.Attractiveness
+import StationaryHorizon.WindowLaw
+import StationaryHorizon.PathConvergence
+import StationaryHorizon.HypographTopology
