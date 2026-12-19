@@ -228,6 +228,14 @@ The proof of Theorem 6.1(ii) uses independent Brownian increments in place of th
 
 [LeftSeam.lean](StationaryHorizon/LeftSeam.lean) selects the leftmost maximizing intermediate point at each time. The quadrangle inequality and metric composition show that these choices are compatible. [ThroughMaximizer.lean](StationaryHorizon/ThroughMaximizer.lean) extends the resulting segment through a prescribed maximizing point, so Theorem 4.3 covers all maximizers.
 
+### Directions and splitting points
+
+[EveryRay.lean](StationaryHorizon/EveryRay.lean) finds the direction of an arbitrary semi-infinite geodesic by a supremum of slopes. A single observation time bounds this supremum, and a comparison at arbitrarily late times gives the lower bound on the limiting speed. [PlanarNull.lean](StationaryHorizon/PlanarNull.lean) proves measurability by projecting the closed equality conditions for two distinct maximizers from a locally compact space. Countability on horizontal lines then yields the null set in [Theorem 2.5](StationaryHorizon/MainGeodesics.lean).
+
+[SignEquivalence.lean](StationaryHorizon/SignEquivalence.lean) and [CommonPrefixes.lean](StationaryHorizon/CommonPrefixes.lean) relate coalescence points to equality of increments across a jump and across an interval of directions. [SplitSegment.lean](StationaryHorizon/SplitSegment.lean) brackets an extreme segment between the signs at a unique direction. The last common point of those paths is a splitting point. [SplitDense.lean](StationaryHorizon/SplitDense.lean) uses short pieces of a single ray for the density argument.
+
+[SplitVariation.lean](StationaryHorizon/SplitVariation.lean) shows that local constancy of the difference profile gives agreement of both pairs of extreme paths on an initial interval. [FixedSplit.lean](StationaryHorizon/FixedSplit.lean) combines spatial translation, local agreement of the horizon and uniqueness from a prescribed start to prove Theorem 2.10(ii) independently of the cited disjointness estimate.
+
 ### Direction jumps and spatial agreement
 
 [ExpectedJumps.lean](StationaryHorizon/ExpectedJumps.lean) computes the expected number of jumps by differentiating the probability of a zero gap and counting changes on dyadic grids. [WindowSteps.lean](StationaryHorizon/WindowSteps.lean) and [WindowJumps.lean](StationaryHorizon/WindowJumps.lean) pass from increments to profiles restricted to compact intervals. [Separation.lean](StationaryHorizon/Separation.lean) identifies the interval where any two directions agree. [EdgeJumps.lean](StationaryHorizon/EdgeJumps.lean) finds jumps at both boundaries and proves density of the jump directions. See the [correspondence for D.5(ix)](PROGRESS.md#theorem-d5ix) for the left endpoint convention.

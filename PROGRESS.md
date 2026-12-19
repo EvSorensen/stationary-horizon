@@ -5,8 +5,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Result | Source | Status | Lean declaration |
 |---|---|---|---|
 | theorem 2.1 | thm:invariance_of_SH | Verified for the directed landscape. Includes invariance in the direction path space, exact local agreement with probability tending to one, weak convergence in both spaces and uniqueness for arbitrary coupled initial data. | StationaryHorizon.stationary_horizon, landscape_invariance, landscape_attraction, horizon_invariant_UC, unique_Y |
-| theorem 2.5 | thm:DLSIG_main | Open | — |
-| theorem 2.10 | thm:Split_pts | Open | — |
+| theorem 2.5 | thm:DLSIG_main | Verified. Every semi-infinite geodesic has a direction. Includes a single planar null set for uniqueness in all regular directions and two coalescing families that eventually separate for every exceptional direction. | StationaryHorizon.semi_infinite_geodesics, all_rays_directed, OrderedEvent.planar_null, OrderedEvent.classification, OrderedEvent.opposite_separation |
+| theorem 2.10 | thm:Split_pts | Parts (i)–(ii) verified. Dimension in (iii) and unboundedness on every time slice in (iv) remain open. | StationaryHorizon.split_dense, fixed_no_split |
 | lemma 3.1 | lem:KPZ_preserve_Y | Verified. One full-measure event works for every initial state and time. The Markov identity gives the joint law at arbitrary finite sets of observation times. | StationaryHorizon.measurableSet_Y, landscape_regular, RegularLandscape.yFlow_apply, RegularLandscape.flow, landscape_markov |
 | lemma 3.2 | goal46 | Open | — |
 | theorem 4.1 | thm:RV-SIG-thm | Verified directly. For a prescribed point the set of nonunique directions is almost surely exactly the countable set of jumps. | StationaryHorizon.fixed_point_rays, fixed_direction_rays, fixed_point_direction, RayEvent.outer_rays |
@@ -28,10 +28,10 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem 7.3 | thm:DL_good_dir_classification | Verified. All seven equivalent conditions and calibration of every directed geodesic in the nonexceptional case. | StationaryHorizon.OrderedEvent.classification, OrderedEvent.regular_of_meetings, OrderedEvent.opposite_separation, DirectedRay.calibrated |
 | lemma 7.5 | lem:Buse_equality_coal | Verified, including the two signs at the same direction. | StationaryHorizon.BusemannEvent.change_signs, BusemannEvent.equal_prefixes |
 | lemma 7.6 | lem:DL_LR_coal | Verified, including equality of the first intersection times and positions. | StationaryHorizon.DirectedRay.first_crossing, OrderedEvent.shared_coalescence |
-| theorem 7.8 | thm:DL_eq_Buse_cpt_paths | Open | — |
-| theorem 7.9 | thm:Buse_pm_equiv | Open | — |
+| theorem 7.8 | thm:DL_eq_Buse_cpt_paths | Verified. Equality of the increments is equivalent to a common coalescence point and common paths for both signs throughout the interval of directions. | StationaryHorizon.SharedPoint.same_increment, SharedPoint.common_prefixes, OrderedEvent.interval_equivalence |
+| theorem 7.9 | thm:Buse_pm_equiv | Verified, including equivalence with intersection of the outer paths. | StationaryHorizon.OrderedEvent.outer_meeting, OrderedEvent.sign_equivalence |
 | theorem 8.1 | thm:BusePalm | Open | — |
-| theorem 8.2 | thm:random_supp | Open | — |
+| theorem 8.2 | thm:random_supp | Verified monotonicity, inclusion of both extreme splitting sets in the variation set and in the general splitting set, and the countable bound by immediate splitting for the general set outside the variation set. The converse inclusion of the variation set in the union of the extreme sets remains open. | StationaryHorizon.BusemannEvent.gap_mono, OrderedEvent.side_variation, SideSplit.split, OrderedEvent.split_extra, OrderedEvent.countable_extra |
 | lemma 8.4 | lem:WBSM | Open | — |
 | corollary 8.5 | cor:discrete_restart | Open | — |
 | lemma 8.6 | lm:ac | Open | — |
@@ -41,7 +41,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | corollary 8.10 | cor:dcLR | Open | — |
 | corollary 8.11 | cor:SHHaus1/2 | Open | — |
 | theorem 8.13 | thm:indep_loc | Open | — |
-| lemma 8.15 | lem:rm_geod | Open | — |
+| lemma 8.15 | lem:rm_geod | Verified for both extremes. The intermediate values of an extreme segment are defined by extremality in metric composition. | StationaryHorizon.escape_event, EscapeEvent.bracket_direction, BusemannEvent.last_common, EscapeEvent.split_segment |
 | lemma A.1 | lemma:max_monotonicity | Verified | StationaryHorizon.extremal_maximizers, StationaryHorizon.maximizer_order |
 | lemma A.2 | lem:ext_mont | Verified | StationaryHorizon.increment_gap |
 | lemma A.3 | lemma:convergence of maximizers from converging functions | Verified | StationaryHorizon.limit_maximizer |
