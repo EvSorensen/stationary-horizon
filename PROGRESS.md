@@ -4,7 +4,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 
 | Result | Source | Status | Lean declaration |
 |---|---|---|---|
-| theorem 2.1 | thm:invariance_of_SH | Invariance verified for the directed landscape. Local agreement and weak convergence proved given the landscape estimates and measurable versions, with uniqueness for time-independent continuous path laws. Instantiation of B.2, measurable versions and full UC uniqueness remain. | StationaryHorizon.landscape_invariance, HorizonLaws.attractiveness, HorizonLaws.path_convergence, weak_limit_UC, invariant_path_law |
+| theorem 2.1 | thm:invariance_of_SH | Invariance verified for the directed landscape. Exact local agreement, weak convergence in both spaces and invariant-law uniqueness for arbitrary coupled inputs verified given the global parabolic bound in B.2. | StationaryHorizon.landscape_invariance, landscape_attraction, horizon_invariant_UC, EvolutionVersions.unique |
 | theorem 2.5 | thm:DLSIG_main | Open | — |
 | theorem 2.10 | thm:Split_pts | Open | — |
 | lemma 3.1 | lem:KPZ_preserve_Y | Partial. Deterministic order and direction limits under attainment at integer directions | StationaryHorizon.OrderedFamily.output_mono, StationaryHorizon.OrderedFamily.output_limit |
@@ -148,6 +148,14 @@ The proof of B.6 treats both signs of the drift together. The two tails admit a 
 The equivalence of topologies stated after (2.2) in [Section 2.3](https://arxiv.org/pdf/2203.13242#page=6) fails even for bounded continuous profiles. [HypographTopology.lean](StationaryHorizon/HypographTopology.lean) takes fₙ(x) = min(0, (n+1)|x| − 1). Its hypograph in any window of radius M ≥ 1 is within Hausdorff distance 1/(n+1) of that of zero, including in the exponential vertical coordinate of [Matetski–Quastel–Remenik §3.1](https://arxiv.org/pdf/1701.00018#page=14). Yet fₙ(0) = −1 for every n. For Theorem 2.1 we obtained the stronger compact-open convergence directly from local agreement.
 
 [UCVector.lean](StationaryHorizon/UCVector.lean) gives finite tuples of upper semicontinuous profiles the topology induced by the Hausdorff distances of the closed hypographs on every interval [−M,M] with M ≥ 1. It uses the exponential height coordinate. Compact-open convergence of continuous profiles implies this convergence. The closed-set criterion then transfers weak convergence to measurable versions in UC.
+
+## Measurable versions and invariant-law uniqueness
+
+[MeasurableScore.lean](StationaryHorizon/MeasurableScore.lean) makes the strict superlevel event for a variational score open. An initial competitor above a threshold has a neighborhood of points that still beat the threshold. Every sufficiently close hypograph intersects the neighborhood. Taking the extended supremum keeps the map measurable without assumptions on attainment. On the event of B.2 it agrees with the real maximum from B.8.
+
+[EvolutionVersion.lean](StationaryHorizon/EvolutionVersion.lean) and [UCVersion.lean](StationaryHorizon/UCVersion.lean) construct measurable continuous and UC versions on a common full-measure event. [PathEvent.lean](StationaryHorizon/PathEvent.lean) represents every continuous path event by a Borel event of the hypographs. Indeed a continuous path has height at least a at x exactly when its closed hypograph contains (x, exp a) on a window containing x. Hence identical UC laws give identical path laws for continuous versions.
+
+[UniqueLaw.lean](StationaryHorizon/UniqueLaw.lean) compares the law at each positive time to the one at time 1. For a stationary tuple they agree in UC, so their continuous versions have the same law. By weak convergence this law must be that of the horizon. Transporting back to UC identifies the initial law. The same module checks that the reference horizon satisfies the drift conditions and is invariant as a tuple. The common probability space may couple the initial tuple arbitrarily with the horizon and field, while the horizon is independent of the forward sheets.
 
 ## Lemma B.5
 

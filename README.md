@@ -138,6 +138,8 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 ### Attractiveness
 
+[UniqueLaw.lean](StationaryHorizon/UniqueLaw.lean) combines the directed landscape law and the global bound of B.2 to prove attractiveness and uniqueness for finite tuples. The proof constructs measurable versions and proves weak convergence in both the compact-open and local hypograph topologies. The [proof notes](PROGRESS.md#measurable-versions-and-invariant-law-uniqueness) explain why equality in law transfers between the two spaces.
+
 [Attractiveness.lean](StationaryHorizon/Attractiveness.lean) proves the compact-interval equality in probability from invariance and the landscape estimates. The proof allows arbitrary dependence between the initial profiles, the horizon and the landscape, subject to the invariance hypothesis on the horizon evolution. The [proof notes](PROGRESS.md#local-agreement-in-theorem-21) describe how to choose the comparison directions and the observation time.
 
 [PathConvergence.lean](StationaryHorizon/PathConvergence.lean) deduces weak convergence in the compact-open topology and identifies any stationary path law under these hypotheses. The [topology notes](PROGRESS.md#weak-convergence-in-theorem-21) explain the counterexample to the converse implication about hypograph convergence in Section 2.3.
