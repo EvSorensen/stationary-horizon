@@ -1,6 +1,8 @@
 # Theorem correspondence
 
-The numbering follows arXiv 2203.13242, including shared counters for definitions and remarks. The second column uses source labels or a description for unlabeled results. Open includes quoted inputs and Appendix C even where the BLPP proof bypasses them.
+The numbering follows arXiv 2203.13242, including shared counters for definitions and remarks. The **55 entries in the BLPP scope** comprise 54 full results, including the corrected statements of Lemmas 8.4 and B.5 and Theorem D.5, and the symmetries used from Lemma B.1. The two separate reflections in B.1(iii) are excluded. They do not enter any of the main theorems.
+
+The ten rows marked **Outside scope** record the exponential LPP route for reference. The BLPP proof of Theorem 2.1 uses Chapter 3 of Sorensen's dissertation. It bypasses Lemma 3.2, all of Appendix C and Theorem D.4. Previously checked exponential results do not contribute to the BLPP count.
 
 | Result | Source | Status | Lean declaration |
 |---|---|---|---|
@@ -8,7 +10,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem 2.5 | thm:DLSIG_main | Verified. Every semi-infinite geodesic has a direction. Includes a single planar null set for uniqueness in all regular directions and two coalescing families that eventually separate for every exceptional direction. | StationaryHorizon.semi_infinite_geodesics, all_rays_directed, OrderedEvent.planar_null, OrderedEvent.classification, OrderedEvent.opposite_separation |
 | theorem 2.10 | thm:Split_pts | Verified. For (iii) the event covers all exceptional directions on any fixed time slice. Unboundedness in (iv) holds simultaneously for all times. | StationaryHorizon.split_dense, fixed_no_split, split_dimension, variation_tails, split_unbounded |
 | lemma 3.1 | lem:KPZ_preserve_Y | Verified. One full-measure event works for every initial state and time. The Markov identity gives the joint law at arbitrary finite sets of observation times. | StationaryHorizon.measurableSet_Y, landscape_regular, RegularLandscape.yFlow_apply, RegularLandscape.flow, landscape_markov |
-| lemma 3.2 | goal46 | Open | — |
+| lemma 3.2 | goal46 | Outside scope. The exponential height limit is bypassed. The BLPP argument uses fixed-endpoint convergence and stationarity of joint increments. | BLPP alternative in StationaryHorizon.SheetApproximation.height_limit and stationary_horizon |
 | theorem 4.1 | thm:RV-SIG-thm | Verified directly. For a prescribed point the set of nonunique directions is almost surely exactly the countable set of jumps. | StationaryHorizon.fixed_point_rays, fixed_direction_rays, fixed_point_direction, RayEvent.outer_rays |
 | theorem 4.3 | thm:RV-Buse | Verified for fixed directions by identifying the signed cocycle with the original difference at coalescence. Equality in the variational formula characterizes all ray locations, including nonextreme maximizing points. | StationaryHorizon.nonexceptional_ae, OrderedEvent.original_difference, busemann_line, HorizonLaws.fixed_direction, BusemannEvent.add, BusemannEvent.backward, RayEvent.equality_iff_ray, BusemannEvent.continuous, BusemannEvent.compare |
 | theorem 5.1 | thm:DL_Buse_summ | Verified. One full-measure event works for all eight parts. The limits in (vi)–(vii) allow arbitrary filters. In (viii) the initial profile is fixed before the time threshold is chosen. | StationaryHorizon.measurable_busemann, busemann_event, BusemannEvent.continuous, BusemannEvent.add, BusemannEvent.compare, BusemannEvent.backward, RationalSteps.compact_stick, BusemannEvent.compact_limit, BusemannEvent.horizontal_limits, BusemannEvent.attraction |
@@ -45,7 +47,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma A.1 | lemma:max_monotonicity | Verified | StationaryHorizon.extremal_maximizers, StationaryHorizon.maximizer_order |
 | lemma A.2 | lem:ext_mont | Verified | StationaryHorizon.increment_gap |
 | lemma A.3 | lemma:convergence of maximizers from converging functions | Verified | StationaryHorizon.limit_maximizer |
-| lemma B.1 | lm:landscape_symm | Parts (i), (ii) and (iv) verified. For (iii), simultaneous space-time reversal verified. Separate reflections remain open. | StationaryHorizon.move_value, move_law, flip_value, flip_law, dilate_value, dilate_law |
+| lemma B.1 | lm:landscape_symm | Verified in the agreed scope. Parts (i), (ii), (iv) and simultaneous space-time reversal. The separate reflections in (iii) are outside scope. | StationaryHorizon.move_value, move_law, flip_value, flip_law, dilate_value, dilate_law |
 | lemma B.2 | lem:Landscape_global_bound | Verified with a measurable random constant and the Euclidean norm in the paper. | StationaryHorizon.landscape_parabolic_bound, parabolic_coordinates, landscape_bound_ae |
 | lemma B.3 | lem:DL_erg_coup | Verified by a Brownian approximation with any finite number of independent copies. The time threshold is common to all windows. | StationaryHorizon.GlobalParabolicBound.window_barrier, scaledRows_comparison, joint_row_approximation, interpolantLaw_subseq, spatial_coupling_of_shared_increments, sharedRows_agree, landscape_spatial_coupling |
 | lemma B.4 | lm:horiz_shift_mix | Verified for every nonzero shift direction, including both purely spatial directions. | StationaryHorizon.landscape_time_mixing, SpatialCoupling.horizontal, SpatialCoupling.mixing, landscape_mixing |
@@ -58,15 +60,15 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma B.11 | lem:precompact | Verified on the common Busemann event. Endpoints and both endpoint times may vary. | StationaryHorizon.busemann_event, SegmentSequence.precompact, SegmentSequence.subseq_limit, SegmentSequence.extract |
 | lemma B.12 | lem:overlap | Verified. Both convergence statements hold on the event of B.10 and landscape regularity. | StationaryHorizon.geometry_event, UniqueSegment.interval, SegmentSequence.unique_limit, SegmentSequence.overlap_approximants, SegmentSequence.overlap_unique |
 | lemma B.14 | lem:geod_pp | Verified on one event for every triple of times and every compact set of endpoint positions. | StationaryHorizon.geometry_event, finite_slice, MeetingBound.approximants |
-| lemma C.1 | lem:output_of_queue | Verified at every cut. The product law also retains the residual services, and passing to the right limit gives two complete independent rows. | StationaryHorizon.exp_burke_cut, exp_burke_pair, exp_grid_stable, grid_scan_forget, grid_scan_law, grid_cell_law |
-| lemma C.2 | lem:D_and_LPP_bd | Verified pathwise for arbitrary real weights and boundary values with finite passage suprema. | StationaryHorizon.lattice_queue, GridFinite.variational, GridFinite.departures, GridFinite.sojourn |
-| lemma C.3 | lemma:LPP_coupling | Verified. The projected boundaries and interior have the joint product law. The unique maximizing paths agree inside the quadrant, simultaneously for all origins on the boundary and all interior endpoints. | StationaryHorizon.quadrant_coupling, quadrant_input_law, quadrant_axes, grid_regular_ae, GridRegular.coupled, GridWalk.crop |
-| lemma C.4 | lemma:quad_exit_pt | Open for the corrected range. The uniform statement for all positive b is false even for (C.11), as verified at rate 1/2. | StationaryHorizon.vertical_not_uniform_cubic, vertical_lower_bound, tall_boundary_mass |
-| lemma C.5 | lemma:line_exit_pt | Open | — |
-| theorem C.6 | thm:conv_to_DL | Open | — |
-| theorem C.7 | thm:mu_invariant | Open | — |
-| theorem C.8 | thm:exp_Buse_dist | Open | — |
-| theorem D.4 | thm:conv_to_SH | Open | — |
+| lemma C.1 | lem:output_of_queue | Outside scope. Verified at every cut. The product law also retains the residual services, and passing to the right limit gives two complete independent rows. | StationaryHorizon.exp_burke_cut, exp_burke_pair, exp_grid_stable, grid_scan_forget, grid_scan_law, grid_cell_law |
+| lemma C.2 | lem:D_and_LPP_bd | Outside scope. Verified pathwise for arbitrary real weights and boundary values with finite passage suprema. | StationaryHorizon.lattice_queue, GridFinite.variational, GridFinite.departures, GridFinite.sojourn |
+| lemma C.3 | lemma:LPP_coupling | Outside scope. Verified. The projected boundaries and interior have the joint product law. The unique maximizing paths agree inside the quadrant, simultaneously for all origins on the boundary and all interior endpoints. | StationaryHorizon.quadrant_coupling, quadrant_input_law, quadrant_axes, grid_regular_ae, GridRegular.coupled, GridWalk.crop |
+| lemma C.4 | lemma:quad_exit_pt | Outside scope. Verified after correcting the range. Both estimates hold uniformly on compact rate intervals for each fixed positive b and sufficiently large N depending on b. The printed uniform claim fails even for (C.11). | StationaryHorizon.quadrant_cubic_eventually, quadrant_cubic, horizontal_cubic, vertical_cubic, mixed_mgf, vertical_not_uniform_cubic, vertical_lower_bound |
+| lemma C.5 | lemma:line_exit_pt | Outside scope. Verified. For each fixed M the bound holds eventually, uniformly in the compact set of offsets, for arbitrary coupling across scales. | StationaryHorizon.halfplane_cubic, line_finite, line_large, line_two_sides, GridWinner.project |
+| theorem C.6 | thm:conv_to_DL | Outside scope. No formalization claimed. | — |
+| theorem C.7 | thm:mu_invariant | Outside scope. Verified in the optional supplement for any service rate above all input rates. | StationaryHorizon.exp_profile_invariant |
+| theorem C.8 | thm:exp_Buse_dist | Outside scope. No formalization claimed. | — |
+| theorem D.4 | thm:conv_to_SH | Outside scope. The Brownian construction gives the stationary horizon directly, without a limit of exponential Busemann processes. | BLPP alternative in StationaryHorizon.horizon_process_exists |
 | theorem D.5 | thm:SH10 | Verified with [corrected (iv)](#theorem-d5iv) and [strengthened (ix)](#theorem-d5ix). The statements in (vi)–(ix) hold simultaneously by finite intersection of their full-measure events. | StationaryHorizon.HorizonLaws.fixed_direction, scaling, spatial_stationarity, gap_event, gap_cdf, expected_jumps, all_finite_windows, all_window_steps, all_window_jump_counts, no_fixed_window_jump, expected_window_jumps, all_increment_limits, all_jump_counts, all_equality_intervals, all_edge_jumps, dense_jumps |
 | corollary D.6 | cor:SH_reflect | Verified on the càdlàg path space, with the left limit at the negated direction. | StationaryHorizon.HorizonLaws.reflect, HorizonLaws.reflection |
 
@@ -155,11 +157,19 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 
 [RayAttraction.lean](StationaryHorizon/RayAttraction.lean) uses the backward exit estimate to place every maximizing exit in the cone. Evaluating the two maxima at each other's exits proves exact equality with the limit profile after centering. This argument works simultaneously for all admissible profiles once the direction and the good landscape are fixed. [ReflectedRayLaw.lean](StationaryHorizon/ReflectedRayLaw.lean) applies the result to an independent stationary horizon. For a finite list of deterministic directions d, the limiting profiles evaluated at −x have the joint law of the horizon in directions −d at x.
 
+## Lemma 8.4
+
+The step from (8.9) to (8.10) in [Lemma 8.4](https://arxiv.org/pdf/2203.13242#page=40) needs almost sure hitting. [PassageFactor.lean](StationaryHorizon/PassageFactor.lean) gives the conditional restart law as a factorization on finite hits for every drift. [DriftDriver.lean](StationaryHorizon/DriftDriver.lean) proves that starting at −4 with drift −2 gives positive probability of never hitting zero. On this event there is no finite time at which to restart.
+
+[RestartLaw.lean](StationaryHorizon/RestartLaw.lean) proves (8.10) under almost sure hitting, and proves that nonnegative drift suffices. The application in [Corollary 8.5](StationaryHorizon/DyadicRestart.lean) has strictly positive drift 2^(1−N).
+
 ## Lemma B.1
 
 [LandscapeTransport.lean](StationaryHorizon/LandscapeTransport.lean) checks the three defining properties of the transformed law. Slab marginals follow from sheet symmetries. Disjoint intervals have disjoint images, so their transformed slabs remain independent. Attained composition is transported on a single event. Uniqueness identifies the full landscape law.
 
 [MoveLaw.lean](StationaryHorizon/MoveLaw.lean) takes (x,s) to (x+a+cs,s+b), with the additive correction 2c(y−x)+c²(t−s). [DilateLaw.lean](StationaryHorizon/DilateLaw.lean) rescales space by 1/q², time by 1/q³ and heights by q for q positive. [Flip.lean](StationaryHorizon/Flip.lean) uses the sheet symmetry (x,y) ↦ (−y,−x). This only yields the composition of the two reflections in (iii).
+
+The separate reflection laws in [Dauvergne–Virág, Proposition 1.23](https://arxiv.org/pdf/2104.08210#page=22) are outside scope. [ReflectedRayLaw.lean](StationaryHorizon/ReflectedRayLaw.lean) applies the combined transformation (x,s;y,t) ↦ (−y,−t;−x,−s) to the landscape. It identifies the reflected spatial limits in opposite directions with the stationary horizon. [RayHorizon.lean](StationaryHorizon/RayHorizon.lean) removes this reflection using [HorizonLaws.reflect](StationaryHorizon/HorizonReflection.lean), proved by Brownian queue identities. This avoids the Poisson approximation used in [Proposition 14.1](https://arxiv.org/pdf/2104.08210#page=108). The BLPP coupling from Dauvergne–Ortmann–Virág is still used.
 
 ## Lemma B.2 and Theorem 2.1
 
@@ -213,9 +223,15 @@ The equivalence of topologies stated after (2.2) in [Section 2.3](https://arxiv.
 
 [Emrah, Janjigian and Seppäläinen, Proposition 3.3](https://arxiv.org/pdf/2105.09402#page=17) give bounds in terms of the distance from the characteristic parameter in a fixed cone of endpoint directions. The fixed-displacement limit in C.5 only needs the corresponding estimate for sufficiently large N depending on the displacement.
 
+More explicitly, let κ > 0 be a lower bound on both z and 1−z, and take c = κ²/4. The proof in [QuadrantCubic.lean](StationaryHorizon/QuadrantCubic.lean) gives the two bounds with C = c⁴/1728 throughout the simultaneous range cN ≥ 1 and 1/(cN^(2/3)) ≤ b ≤ cN^(1/3). This includes every fixed positive b eventually. These are sufficient conditions. The counterexample concerns arbitrarily large b at fixed N.
+
 ## Theorem C.6
 
-The quoted error estimate differs from [Dauvergne and Virág, Theorem 1.7, equation (1.5)](https://arxiv.org/pdf/2104.08210#page=10). For exponential LPP their conclusion is that the expectation of exp(c sup over K of [(o⁻)^(3/2) + o⁺]) tends to one. The exponential is absent in the paper and the power is printed as 3. The cubic power belongs to (1.4), a uniform moment bound on the centered passage values. The Brownian proof of Theorem 2.1 bypasses this input. C.6 remains open.
+The quoted error estimate differs from [Dauvergne and Virág, Theorem 1.7, equation (1.5)](https://arxiv.org/pdf/2104.08210#page=10). For exponential LPP their conclusion is that the expectation of exp(c sup over K of [(o⁻)^(3/2) + o⁺]) tends to one. The exponential is absent in the paper and the power is printed as 3. The cubic power belongs to (1.4), a uniform moment bound on the centered passage values. The Brownian proof of Theorem 2.1 bypasses this input. C.6 is outside the BLPP project.
+
+## Theorem C.7
+
+The optional [GridInvariant.lean](StationaryHorizon/GridInvariant.lean) states invariance directly for independent input rows with decreasing positive exponential rates and a service rate larger than all of them. [GridMean.lean](StationaryHorizon/GridMean.lean) uses the mean over the last n sites as n tends to positive infinity. This avoids the inconsistent signs and limit directions in the definition of the sequence space preceding C.7. Both averages there should run into the past and use a positive count of sites.
 
 ## Lemma B.5
 

@@ -1,6 +1,8 @@
 # Stationary horizon
 
-Lean 4 formalization in progress of [Busani, Seppäläinen and Sorensen](https://arxiv.org/abs/2203.13242). [PROGRESS.md](PROGRESS.md) tracks individual results, including the supporting appendices.
+Lean 4 formalization of [Busani, Seppäläinen and Sorensen](https://arxiv.org/abs/2203.13242) using Brownian last-passage percolation (BLPP). [PROGRESS.md](PROGRESS.md) maps the paper's results to Lean declarations and records corrections to the source.
+
+The main theorems are verified. The [theorem table](PROGRESS.md) covers **55 results in the BLPP scope**. These comprise 54 complete entries and the needed symmetries from B.1. The separate reflections in B.1(iii), the exponential LPP limits in Lemma 3.2 and Theorem D.4, and Appendix C are outside scope. The table records qualifications for [Lemma 8.4](PROGRESS.md#lemma-84), [Lemma B.5](PROGRESS.md#lemma-b5) and [Theorem D.5](PROGRESS.md#theorem-d5iv).
 
 ## Proof route
 
@@ -27,7 +29,27 @@ Use Git and elan with the checked-in lean-toolchain (Lean 4.35.0-rc2). Run these
     lake build
     lake env lean Audit.lean
 
-The last command reports transitive axioms for project results. Only propext, Classical.choice and Quot.sound are permitted. An upstream build alone cannot certify a theorem.
+The last command reports transitive axioms for 1,394 local theorems, four definitions used in the theorem table and six upstream declarations. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. The default entry point [StationaryHorizon.lean](StationaryHorizon.lean) and [Audit.lean](Audit.lean) cover the BLPP proofs.
+
+The exponential LPP files have a separate entry point and audit. To check that optional supplement, run
+
+    lake build StationaryHorizon.ExponentialSupplement
+    lake env lean AuditExponential.lean
+
+### Coverage of the audit
+
+The source contains 26 theorems, 35 lemmas and four corollaries. After the exclusions, the theorem table covers 22 theorems, 29 lemmas and four corollaries. The entry for B.1 specifies exactly which symmetries are included.
+
+| Files | Modules | Lines of Lean |
+|---|---:|---:|
+| BLPP proof modules | 466 | 30,655 |
+| BLPP entry point and audit | 2 | 1,865 |
+| Optional exponential proofs | 61 | 4,140 |
+| Optional entry point and audit | 2 | 259 |
+| Upstream Lake configuration | 1 | 34 |
+| Total | 532 | 36,953 |
+
+These counts include comments, blank lines and the two adapted LPP files in the optional supplement. They exclude dependency source trees and generated files.
 
 ## Dependency review
 
@@ -36,6 +58,8 @@ The last command reports transitive axioms for project results. Only propext, Cl
 * [DirectedLandscapeDOV](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV) supplies the Brownian coupling, one-point tail, preliminary sheet formula and quadrangle inequality used in the limit. This route avoids using stationary horizon invariance as an input to its own proof through Dauvergne–Zhang.
 
 The two Git submodules pin the source trees. Both upstreams use the same Lean and mathlib revisions and share many module names. [Upstream/lakefile.lean](Upstream/lakefile.lean) lists the modules of the DOV snapshot with Git and uses those sources for overlapping names. Other imports resolve to the KPZ checkout. This keeps the upstream source files unchanged. When changing either pin, use `lake -R build` to re-elaborate the Lake configuration.
+
+The DOV dependency already includes auxiliary estimates from other papers, such as the [Brownian bridge estimates](https://github.com/scottnarmstrong/KPZ-directed-landscape/blob/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV/PathLaws/LastPassage/DVConditionedBridgeLogModulus.lean) used in the Airy construction. The BLPP proof bypasses the separate reflections of [Dauvergne–Virág, Proposition 1.23](https://arxiv.org/pdf/2104.08210#page=22) and the exponential convergence theorem.
 
 ## Notation checks
 
@@ -138,7 +162,7 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 [HorizonGap.lean](StationaryHorizon/HorizonGap.lean) proves the corrected identity for the stationary horizon. The proof splits the difference of the independent inputs at the left endpoint of the spatial interval. After centering and a change of time, the resulting pair has product Wiener law.
 
-### Exponential queues
+### Supplementary work on exponential queues
 
 For [Appendix C](PROGRESS.md#lattice-last-passage), [GridWeight.lean](StationaryHorizon/GridWeight.lean) defines paths one row at a time. [LatticeQueue.lean](StationaryHorizon/LatticeQueue.lean) proves that iterating the queue from boundary increments gives both types of passage increments.
 
@@ -151,6 +175,18 @@ For [Appendix C](PROGRESS.md#lattice-last-passage), [GridWeight.lean](Stationary
 [GridLayer.lean](StationaryHorizon/GridLayer.lean) updates a boundary row using successive fresh bulk rows. The joint Burke law keeps the next input independent of all future rows. [GridRegular.lean](StationaryHorizon/GridRegular.lean) proves simultaneous attainment of the half-plane maxima and absence of ties between predecessor heights. For each site, the incoming vertical increment at the previous column and the horizontal increment into its column are independent, with atomless laws.
 
 For Lemma C.3, [GridStack.lean](StationaryHorizon/GridStack.lean) uses the Burke law at a fixed cut. One auxiliary coordinate per row is replaced by the actual vertical increment on the cut. All weights strictly to its right remain unchanged. [QuadrantInput.lean](StationaryHorizon/QuadrantInput.lean) passes to the limit and removes the unused auxiliary inputs. [GridAxes.lean](StationaryHorizon/GridAxes.lean) identifies the partial sums on both axes. [QuadrantCoupling.lean](StationaryHorizon/QuadrantCoupling.lean) compares actual lists of sites, tracing each maximizing path back from its endpoint to the first boundary site.
+
+### Exponential exit bounds
+
+[Lemma C.4](PROGRESS.md#lemma-c4) needs a restriction on the displacement. The proof follows the moment method of [Emrah, Janjigian and Seppäläinen](https://arxiv.org/pdf/2105.09402#page=25). [MixedTilt.lean](StationaryHorizon/MixedTilt.lean) changes the horizontal rate on precisely the finite set of relevant weights. The density factor cancels the contribution from the bottom edge. [RainsIdentity.lean](StationaryHorizon/RainsIdentity.lean) evaluates the remaining moment by the vertical increment law of C.3.
+
+[QuadCompare.lean](StationaryHorizon/QuadCompare.lean) couples boundary rates by scaling a common array of exponentials. On the specified exit event two mixed models have equal passage times. [OppositeMoments.lean](StationaryHorizon/OppositeMoments.lean) bounds the square of its probability by two moments with opposite exponents. [RateExponent.lean](StationaryHorizon/RateExponent.lean) bounds their product by elementary inequalities. [FloorCoordinates.lean](StationaryHorizon/FloorCoordinates.lean) accounts for rounding both lattice coordinates.
+
+### Half-plane exit bounds
+
+[GridWinner.lean](StationaryHorizon/GridWinner.lean) identifies the maximizing starting columns in the boundary variational formula. [GridProject.lean](StationaryHorizon/GridProject.lean) follows a winner through the corner recursion. A start strictly to the right of the cut corresponds to a horizontal exit. A start at the cut counts as vertical. [LineSides.lean](StationaryHorizon/LineSides.lean) bounds the two tails of the rightmost winner using cuts on opposite sides of zero.
+
+In [LineGeometry.lean](StationaryHorizon/LineGeometry.lean) the cuts have magnitude approximately half the target displacement. Their effect dominates the centering error for sufficiently large M. [LineFinite.lean](StationaryHorizon/LineFinite.lean) handles the varying rates, integer parts and target offsets. [HalfplaneCubic.lean](StationaryHorizon/HalfplaneCubic.lean) enlarges the prefactor for small M and proves both the eventual uniform estimate and the limsup in C.5. No independence across scales is required.
 
 ### Long-time exit points
 
@@ -212,7 +248,7 @@ The unit-interval readout uses k transitions on k+1 rows. [UnitRows.lean](Statio
 
 [StitchRow.lean](StationaryHorizon/StitchRow.lean) joins independent two-sided Brownian paths at a deterministic cut and pins the result at zero. [SharedRows.lean](StationaryHorizon/SharedRows.lean) applies this operation on each row, switching copies halfway between adjacent window centers in rescaled coordinates. Each copy keeps its original increments throughout its own strip. [SpatialBrownian.lean](StationaryHorizon/SpatialBrownian.lean) proves B.3 for any finite number of copies, then applies the two-copy case to prove B.4 and joint mixing in Theorem 5.3(ii).
 
-The [proofs for B.1](PROGRESS.md#lemma-b1) verify space-time shifts, skew stationarity, rescaling and simultaneous reversal of space and time as equalities of laws on the continuous function space. Separate spatial and temporal reflections remain open.
+The [proofs for B.1](PROGRESS.md#lemma-b1) verify space-time shifts, skew stationarity, rescaling and simultaneous reversal of space and time as equalities of laws on the continuous function space. The proof of the Busemann law combines this reversal with [reflection of the stationary horizon](StationaryHorizon/HorizonReflection.lean). It requires no Poisson LPP limit or separate spatial or temporal reflection of the landscape.
 
 ### Evolution on the direction state space
 
