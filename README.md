@@ -6,6 +6,8 @@ Lean 4 formalization in progress of [Busani, Seppäläinen and Sorensen](https:/
 
 The stationary horizon couples two-sided Brownian profiles indexed by drift. The first main target is preservation of their joint law after KPZ evolution and recentering at zero. Following [Sorensen, Chapter 3](https://arxiv.org/abs/2306.09584), use Brownian queues, exact multi-type BLPP invariance, exit localization and convergence on compact sets. This avoids needing exponential initial-data convergence in the invariance argument. Later steps identify the global Busemann process and analyze the geodesics it determines.
 
+**Theorem 2.1** is verified in [Main.lean](StationaryHorizon/Main.lean) as `StationaryHorizon.stationary_horizon`. The proof covers invariance, attractiveness and uniqueness. [LandscapeBound.lean](StationaryHorizon/LandscapeBound.lean) derives the global estimate of Lemma B.2 from the directed landscape law. The global Busemann construction and semi-infinite geodesic results remain open.
+
 ## Building and verification
 
 **Source correction.** [Theorem D.5(iv), page 64](https://arxiv.org/pdf/2203.13242#page=64) gives a negative probability at x = 1/16, ξ = 16 and z = 0. See the [Lean counterexample and proposed correction](PROGRESS.md#theorem-d5iv). The cited formula gives 16x for the denominator of the final exponential.
@@ -146,7 +148,7 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 ### Evolution on the direction state space
 
-[StateSpace.lean](StationaryHorizon/StateSpace.lean) proves that Y is Borel in the space of càdlàg paths of continuous profiles. [Markov.lean](StationaryHorizon/Markov.lean) gives the transition law for every finite observation history under the [regularity hypotheses](PROGRESS.md#lemma-31) of the semigroup proof.
+[StateSpace.lean](StationaryHorizon/StateSpace.lean) proves that Y is Borel in the space of càdlàg paths of continuous profiles. [DirectionStationarity.lean](StationaryHorizon/DirectionStationarity.lean) establishes the Markov transition law for every finite observation history and uniqueness of the invariant law on Y. See the [proof of Lemma 3.1](PROGRESS.md#lemma-31).
 
 ### Direction jumps and spatial agreement
 

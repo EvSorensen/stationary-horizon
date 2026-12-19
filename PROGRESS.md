@@ -4,10 +4,10 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 
 | Result | Source | Status | Lean declaration |
 |---|---|---|---|
-| theorem 2.1 | thm:invariance_of_SH | Invariance verified for the directed landscape. Exact local agreement, weak convergence in both spaces and invariant-law uniqueness for arbitrary coupled inputs verified given the global parabolic bound in B.2. | StationaryHorizon.landscape_invariance, landscape_attraction, horizon_invariant_UC, EvolutionVersions.unique |
+| theorem 2.1 | thm:invariance_of_SH | Verified for the directed landscape. Includes invariance in the direction path space, exact local agreement with probability tending to one, weak convergence in both spaces and uniqueness for arbitrary coupled initial data. | StationaryHorizon.stationary_horizon, landscape_invariance, landscape_attraction, horizon_invariant_UC, unique_Y |
 | theorem 2.5 | thm:DLSIG_main | Open | — |
 | theorem 2.10 | thm:Split_pts | Open | — |
-| lemma 3.1 | lem:KPZ_preserve_Y | Borel measurability verified. Preservation, semigroup and finite-time Markov identity verified under almost sure landscape regularity, with B.2 tracked separately. | StationaryHorizon.measurableSet_Y, updateY_formula, RegularLandscape.flow, markov_history |
+| lemma 3.1 | lem:KPZ_preserve_Y | Verified. One full-measure event works for every initial state and time. The Markov identity gives the joint law at arbitrary finite sets of observation times. | StationaryHorizon.measurableSet_Y, landscape_regular, RegularLandscape.yFlow_apply, RegularLandscape.flow, landscape_markov |
 | lemma 3.2 | goal46 | Open | — |
 | theorem 4.1 | thm:RV-SIG-thm | Open | — |
 | theorem 4.3 | thm:RV-Buse | Open | — |
@@ -46,11 +46,11 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma A.2 | lem:ext_mont | Verified | StationaryHorizon.increment_gap |
 | lemma A.3 | lemma:convergence of maximizers from converging functions | Verified | StationaryHorizon.limit_maximizer |
 | lemma B.1 | lm:landscape_symm | Open | — |
-| lemma B.2 | lem:Landscape_global_bound | Open | — |
+| lemma B.2 | lem:Landscape_global_bound | Verified with a measurable random constant and the Euclidean norm in the paper. | StationaryHorizon.landscape_parabolic_bound, parabolic_coordinates, landscape_bound_ae |
 | lemma B.3 | lem:DL_erg_coup | Open | — |
 | lemma B.4 | lm:horiz_shift_mix | Open | — |
 | lemma B.5 | lem:DL_crossing_facts | Part (i) is false in the printed generality. Verified with continuous maximizing paths. Parts (ii) and (iii) verified given the quadrangle inequality and attained exits. | StationaryHorizon.folded_not_quadrangle, MetricComposition.quadrangle, Quadrangle.preserve_order, Quadrangle.exit_comparison |
-| lemma B.6 | lem:unq | Verified on the event in B.2, including the probabilistic consequence assuming B.2. Establishing that event for the landscape law is tracked separately. | StationaryHorizon.GlobalParabolicBound.forward_exit, StationaryHorizon.GlobalParabolicBound.backward_exit, StationaryHorizon.forward_exit_probability |
+| lemma B.6 | lem:unq | Verified in both time directions on the full-measure event of B.2, including the forward probability limit. | StationaryHorizon.GlobalParabolicBound.forward_exit, GlobalParabolicBound.backward_exit, forward_exit_probability, landscape_bound_ae |
 | lemma B.7 | lem:dFbd | Verified with an explicit uniform bound | StationaryHorizon.exitEnvelope_deriv, StationaryHorizon.exitEnvelope_bound, StationaryHorizon.exitEnvelope_uniform |
 | lemma B.8 | lem:max_restrict | Verified on the event in B.2. The estimates hold on every closed bounded interval of positive elapsed times. | StationaryHorizon.GlobalParabolicBound.evolve_continuous, growth, diagonal_lower, subpower_exit |
 | lemma B.9 | lem:KPZ_preserve_lim | Verified on the event in B.2. The proof allows every initial condition in UC on both sides. | StationaryHorizon.GlobalParabolicBound.slope_limits, StationaryHorizon.GlobalParabolicBound.prescribed_drift |
@@ -128,6 +128,12 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 [Update.lean](StationaryHorizon/Update.lean) defines a measurable update on Y using a single sheet. [StateUpdate.lean](StationaryHorizon/StateUpdate.lean) proves that it agrees with the centered KPZ formula on the regularity event simultaneously for all states. [Semigroup.lean](StationaryHorizon/Semigroup.lean) uses metric composition and attainment to cancel the centering at an intermediate time.
 
 [History.lean](StationaryHorizon/History.lean) expresses the states at any finite set of ordered observation times as a measurable function of the intervening landscape slabs. Independence of the next slab gives the Markov identity in [Markov.lean](StationaryHorizon/Markov.lean). The joint law of the history and next state is obtained by retaining the history and updating its last state with an independent Airy sheet scaled to the elapsed time.
+
+## Lemma B.2 and Theorem 2.1
+
+The DOV construction supplies a box estimate for its dyadic extension. [LandscapeBound.lean](StationaryHorizon/LandscapeBound.lean) uses uniqueness of the continuous landscape law to transfer this estimate to any directed landscape. The upstream global estimate then provides a single measurable constant. [ParabolicCoordinates.lean](StationaryHorizon/ParabolicCoordinates.lean) converts the order of the four coordinates, keeps the Euclidean norm in the logarithms, and increases the constant by one to ensure positivity.
+
+[Main.lean](StationaryHorizon/Main.lean) combines this bound with landscape composition and the quadrangle inequality. Its theorem `stationary_horizon` takes the landscape and horizon laws, independence of the horizon from forward sheets, and the initial drift conditions. Initial data may depend on both processes. The proof allows repeated and unordered directions. [DirectionStationarity.lean](StationaryHorizon/DirectionStationarity.lean) deduces uniqueness on Y from finite-dimensional convergence and determination of the càdlàg law by rational evaluations.
 
 ## Lemmas B.6 and B.7
 

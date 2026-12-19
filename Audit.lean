@@ -487,3 +487,10 @@ import StationaryHorizon
 #print axioms StationaryHorizon.independent_next_slab
 #print axioms StationaryHorizon.measurable_extendHistory
 #print axioms StationaryHorizon.markov_history
+#print axioms StationaryHorizon.landscape_exists_unique
+#print axioms StationaryHorizon.landscape_parabolic_bound
+#print axioms StationaryHorizon.landscape_regular
+#print axioms StationaryHorizon.landscape_bound_ae
+#print axioms StationaryHorizon.stationary_horizon
+#print axioms StationaryHorizon.landscape_markov
+#print axioms StationaryHorizon.unique_Y
