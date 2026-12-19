@@ -112,6 +112,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Definition D.1, finite-dimensional transform and ordered increments | Verified | StationaryHorizon.queue_phi, StationaryHorizon.measurable_horizon, StationaryHorizon.horizon_order |
 | Existence of the stationary horizon with the prescribed finite-dimensional distributions | Verified via projective extension and càdlàg modification | StationaryHorizon.horizon_projective, StationaryHorizon.horizon_process_exists, StationaryHorizon.HorizonLaws.cadlag_modification, StationaryHorizon.cadlag_horizon_exists |
 | Uniqueness in law of the càdlàg realization, including on different probability spaces | Verified | StationaryHorizon.HorizonLaws.finite_unique, StationaryHorizon.HorizonLaws.unique |
+| Brownian path law under a constant drift up to time T | Verified from the one-coordinate chamber kernel | StationaryHorizon.segment_tilt, StationaryHorizon.drift_event |
+| D.5(v)–(vi), analytic rate and finite-range criterion | Verified for monotone right-continuous processes with the stated small-interval rate. The horizon application and identification of the count with the jump set remain open | StationaryHorizon.zeroGap_rate, StationaryHorizon.grid_stabilizes, StationaryHorizon.expected_totalChanges, StationaryHorizon.finite_range_of_change_rate |
 | Identification at every fixed direction of the rational right limit with the original profile | Verified | StationaryHorizon.HorizonLaws.right_law, StationaryHorizon.HorizonLaws.right_eq |
 | Marginal law reduction to pairwise Burke for independent inputs | Verified | StationaryHorizon.horizon_marginal |
 | Three-line interchange and deterministic intertwining for all finite tuples | Verified | StationaryHorizon.interchange, StationaryHorizon.intertwining |
@@ -139,3 +141,9 @@ $$\frac{d}{dz}\big(e^{-\xi z}F(z)\big)=-\xi e^{-\xi z}H(z).$$
 The Gaussian tail bound gives a zero limit at infinity. Integrating from z to infinity gives `incrementFormula_convolution` for all t, ξ > 0 and z ≥ 0. The Brownian reflection and past-maximum distribution inputs are separate from this analytic calculation.
 
 [ExponentialGap.lean](StationaryHorizon/ExponentialGap.lean) turns this integral into a probability. The theorem `independent_gap_cdf` assumes a variable M with the maximum distribution H and an independent rate-ξ exponential E. It proves that the positive part of M − E has distribution function F on the nonnegative half-line, including the atom at zero.
+
+## Theorem D.5(v)–(vi)
+
+For a monotone right-continuous process X, suppose the probability of different values at the endpoints of an interval of length h is q(h). On a dyadic subdivision into n cells of length h, the expected number of cells that change is n q(h). No independence of these events is needed. [GridCounts.lean](StationaryHorizon/GridCounts.lean) identifies that count with the number of distinct sampled values minus one. Right continuity implies that bounded counts force the whole range to coincide with a finite grid's range. [GridExpectation.lean](StationaryHorizon/GridExpectation.lean) applies monotone convergence to get a finite range almost surely when q(h)/h has a finite right limit at zero.
+
+[JumpRate.lean](StationaryHorizon/JumpRate.lean) verifies that this limit is 2√(t/π) for q(h) = 1 − F(0;h,t). For the interval [x,y], t = 2(y − x), which gives the constant in item (v).

@@ -52,7 +52,7 @@ theorem maximum_minus_exponential (ht : 0 < t) (hξ : 0 < ξ) (hz : 0 ≤ z)
     rw [← integral_indicator_one measurableSet_Iic]
     apply integral_congr_ae
     filter_upwards with x
-    simp [f, S, Set.indicator, max_le_iff, hz, sub_le_iff_le_add]
+    simp [f, S, Set.indicator, hz]
   change (∫ y, (∫ x, f (y,x) ∂μ) ∂expMeasure ξ) = _
   simp_rw [he]
   rw [exponential_shift hξ z (fun u => μ.real (Iic u))]

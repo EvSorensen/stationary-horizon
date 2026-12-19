@@ -66,3 +66,7 @@ import StationaryHorizon.GaussianPrimitive
 import StationaryHorizon.GaussianConvolution
 import StationaryHorizon.ExponentialGap
 import StationaryHorizon.GapRepresentation
+import StationaryHorizon.JumpRate
+import StationaryHorizon.GridCounts
+import StationaryHorizon.GridExpectation
+import StationaryHorizon.Tilt
