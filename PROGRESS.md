@@ -19,7 +19,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma 5.13 | lem:bounded_maxes | Verified, including compact bounds for all near maximizers with fixed tolerance. | StationaryHorizon.BusemannEvent.score_tails, BusemannEvent.near_maxes_bound, BusemannEvent.extreme |
 | lemma 5.14 | lem:L_and_Buse_ineq | Verified | StationaryHorizon.BusemannEvent.weight_le, BusemannEvent.maxes_iff |
 | lemma 5.15 | lem:RM_geod_SIG | Verified for both extremes. | StationaryHorizon.Calibrated.exchange, BusemannEvent.consistent, BusemannEvent.ray_restart |
-| lemma 5.16 | Full probability of Ω₂ | All three additional clauses verified, including every time in the first two clauses. The inherited conditions in Ω₁ include the still open B.10 and B.14. | StationaryHorizon.RationalSteps.compact_stick, RayEvent.exceptional_line, exceptional_description, all_direction_limits |
+| lemma 5.16 | Full probability of Ω₂ | All three additional clauses verified, including every time in the first two clauses. The inherited meeting and finiteness conditions in Ω₁ still depend on B.10. | StationaryHorizon.RationalSteps.compact_stick, RayEvent.exceptional_line, exceptional_description, all_direction_limits |
 | theorem 6.1 | thm:DLNU | Verified. This includes both rational unions, uniqueness for a prescribed start and countably infinite sets unbounded in both directions on every time slice, simultaneously in the signed direction. | StationaryHorizon.BusemannEvent.rational_forks, fixed_no_fork, rough_event, RoughEvent.fork_counts, RoughEvent.fork_sequences |
 | theorem 6.3 | thm:g_basic_prop | Verified. All five parts hold simultaneously, including coalescence after any meeting of two calibrated rays from distinct positions on a common time slice. | StationaryHorizon.ordered_event, BusemannEvent.ray_order, BusemannEvent.ray_stick, all_direction_limits, OrderedEvent.cross_order, OrderedEvent.meeting, OrderedEvent.start_limits, BusemannEvent.start_continuous, BusemannEvent.start_escape |
 | theorem 6.5 | thm:all_SIG_thm_intro | Verified. Uniform trapping gives exact agreement on any common interval, with arbitrary filters of targets escaping in the prescribed direction. | StationaryHorizon.RayEvent.finite_trap, RayEvent.finite_limits, RayEvent.outer_rays, DirectedRay.between, RayEvent.finite_agreement, RayEvent.unique_agreement |
@@ -54,10 +54,10 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma B.7 | lem:dFbd | Verified with an explicit uniform bound | StationaryHorizon.exitEnvelope_deriv, StationaryHorizon.exitEnvelope_bound, StationaryHorizon.exitEnvelope_uniform |
 | lemma B.8 | lem:max_restrict | Verified on the event in B.2. The estimates hold on every closed bounded interval of positive elapsed times. | StationaryHorizon.GlobalParabolicBound.evolve_continuous, growth, diagonal_lower, subpower_exit |
 | lemma B.9 | lem:KPZ_preserve_lim | Verified on the event in B.2. The proof allows every initial condition in UC on both sides. | StationaryHorizon.GlobalParabolicBound.slope_limits, StationaryHorizon.GlobalParabolicBound.prescribed_drift |
-| lemma B.10 | lm:BGH_disj | Open | — |
-| lemma B.11 | lem:precompact | Open | — |
-| lemma B.12 | lem:overlap | Open | — |
-| lemma B.14 | lem:geod_pp | Open | — |
+| lemma B.10 | lm:BGH_disj | Reduced to finiteness of crossing positions for all geodesics confined to a box at three rational times. That stronger input remains open. | StationaryHorizon.FiniteCrossings.sequence, FiniteCrossings.meeting_bound |
+| lemma B.11 | lem:precompact | Verified on the common Busemann event. Endpoints and both endpoint times may vary. | StationaryHorizon.busemann_event, SegmentSequence.precompact, SegmentSequence.subseq_limit, SegmentSequence.extract |
+| lemma B.12 | lem:overlap | Interval property verified. Both convergence statements proved conditional on B.10. | StationaryHorizon.UniqueSegment.interval, SegmentSequence.unique_limit, SegmentSequence.overlap_approximants, SegmentSequence.overlap_unique |
+| lemma B.14 | lem:geod_pp | Implication from the events stated in the paper verified. Full probability of the overlap event remains conditional on B.10. | StationaryHorizon.finite_slice, MeetingBound.approximants |
 | lemma C.1 | lem:output_of_queue | Open | — |
 | lemma C.2 | lem:D_and_LPP_bd | Open | — |
 | lemma C.3 | lemma:LPP_coupling | Open | — |

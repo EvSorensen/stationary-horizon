@@ -228,6 +228,14 @@ The proof of Theorem 6.1(ii) uses independent Brownian increments in place of th
 
 [LeftSeam.lean](StationaryHorizon/LeftSeam.lean) selects the leftmost maximizing intermediate point at each time. The quadrangle inequality and metric composition show that these choices are compatible. [ThroughMaximizer.lean](StationaryHorizon/ThroughMaximizer.lean) extends the resulting segment through a prescribed maximizing point, so Theorem 4.3 covers all maximizers.
 
+### Compactness and overlap of finite geodesics
+
+[SegmentDeficit.lean](StationaryHorizon/SegmentDeficit.lean) subtracts the landscape weight from a fixed Busemann increment. This nonnegative quantity is additive along a geodesic. Bounding it at the endpoints controls every subsegment. The short-time parabolic bound then gives a common modulus of continuity in [SegmentSequence.lean](StationaryHorizon/SegmentSequence.lean). [GraphLimit.lean](StationaryHorizon/GraphLimit.lean) reconstructs the limiting path directly from its graph and passes the weight identities to the limit.
+
+For B.12, [UniqueSegment.lean](StationaryHorizon/UniqueSegment.lean) proves that the overlap is an interval by splicing at two points of agreement. [Overlap.lean](StationaryHorizon/Overlap.lean) uses the meeting bound B.10 inside two fixed time intervals to prove convergence of the ends of that interval. The meeting bound remains an explicit hypothesis. [MeetingReduction.lean](StationaryHorizon/MeetingReduction.lean) reduces it to finiteness at rational times for all paths, including paths between endpoints admitting several geodesics.
+
+The proof of B.14 in [FiniteSlice.lean](StationaryHorizon/FiniteSlice.lean) starts directly with infinitely many distinct crossing positions. It extracts converging endpoints and then converging graphs. Case (i) of B.12 makes the positions eventually identical. This avoids assuming uniqueness at the limiting endpoints as in the opening of the paper's contradiction argument. The terminal time in that paragraph should be u, with t the intermediate time.
+
 ### Directions and splitting points
 
 [EveryRay.lean](StationaryHorizon/EveryRay.lean) finds the direction of an arbitrary semi-infinite geodesic by a supremum of slopes. A single observation time bounds this supremum, and a comparison at arbitrarily late times gives the lower bound on the limiting speed. [PlanarNull.lean](StationaryHorizon/PlanarNull.lean) proves measurability by projecting the closed equality conditions for two distinct maximizers from a locally compact space. Countability on horizontal lines then yields the null set in [Theorem 2.5](StationaryHorizon/MainGeodesics.lean).
