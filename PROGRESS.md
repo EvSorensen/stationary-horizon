@@ -11,7 +11,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma 3.2 | goal46 | Open | — |
 | theorem 4.1 | thm:RV-SIG-thm | Open | — |
 | theorem 4.3 | thm:RV-Buse | Open | — |
-| theorem 5.1 | thm:DL_Buse_summ | Partial. Exact cone stabilization on each deterministic time line for each fixed direction, and attraction from any admissible profile at time zero. Simultaneous space-time and direction results remain open. | StationaryHorizon.GlobalParabolicBound.cone_estimate, landscape_cone_limit, measurable_ray_limit, IsRayLimit.attraction, ray_horizon_at |
+| theorem 5.1 | thm:DL_Buse_summ | Partial. Parts (i)–(v) for the signed process on one event, including attainment in (iv). Exact cone stabilization for each fixed direction. Parts (vi)–(viii) in full generality remain open. | StationaryHorizon.landscape_stabilizes, measurable_busemann, busemann_event, BusemannEvent.continuous, BusemannEvent.add, BusemannEvent.compare, BusemannEvent.backward, RationalSteps.compact_stick |
 | theorem 5.3 | thm:Buse_dist_intro | Partial. At each deterministic time the fixed-direction spatial limits admit a measurable càdlàg version with the stationary horizon law. The identification with the global signed process remains open. | StationaryHorizon.reflected_ray_law, ray_horizon_laws, ray_horizon, ray_horizon_at |
 | theorem 5.5 | thm:DLBusedc_description | Open | — |
 | theorem 5.9 | thm:DL_SIG_cons_intro | Open | — |
