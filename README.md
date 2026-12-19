@@ -292,6 +292,20 @@ For the lower bound, [HorizonMoment.lean](StationaryHorizon/HorizonMoment.lean) 
 
 [SplittingDimension.lean](StationaryHorizon/SplittingDimension.lean) identifies this variation set with the support of the Stieltjes measure. The horizontal Busemann process and the countable remainder from Theorem 8.2 then give Theorem 2.10(iii).
 
+### The two restarted paths
+
+For Theorem 8.13, the Brownian input before zero determines the entire left increment, including its separation point. [PastRestart.lean](StationaryHorizon/PastRestart.lean) fixes this past and applies the hitting-time identity to the independent future. [PairFactor.lean](StationaryHorizon/PairFactor.lean) transfers the resulting independence to a pair of horizon profiles and then reflects them. This step does not require independence of the two separation times.
+
+[PairedLimit.lean](StationaryHorizon/PairedLimit.lean) uses Corollary 8.10 to ensure both separations are finite for every jump seen in a bounded box. At a sufficiently fine resolution each relevant cell gives the correct two marks on any fixed compact window. [LeftArrivals.lean](StationaryHorizon/LeftArrivals.lean) reflects the resulting point measure so that its location is the backward separation and the marks are in the order used in the paper. [PairPalm.lean](StationaryHorizon/PairPalm.lean) identifies the product law and proves the null-set conclusion simultaneously in direction.
+
+### Brownian local time
+
+[BusemannPalm.lean](StationaryHorizon/BusemannPalm.lean) applies the two-sided Palm identity to a horizontal version of the Busemann process, simultaneously identifying both separation times and the exceptional set. The time slice can be any fixed real number.
+
+[LevyIdentity.lean](StationaryHorizon/LevyIdentity.lean) proves the process law needed for Theorem 8.1. On each compact time interval the symmetric local time at zero of a standard Brownian motion is defined by Tanaka’s formula, the absolute value of the path minus the Itô integral of its sign. The normalization for the paper is twice this local time. [SignIntegral.lean](StationaryHorizon/SignIntegral.lean) constructs the integral of the negative sign using the KPZ stochastic integral. The value of the sign at zero does not affect the integral, as shown by a time and probability null-set argument.
+
+[TanakaTransform.lean](StationaryHorizon/TanakaTransform.lean) reflects the increments of a partition cell according to the sign of the original path at the left endpoint. Processing the cells from right to left proves that the transformed path has Wiener law. [CrossingClose.lean](StationaryHorizon/CrossingClose.lean) bounds the distance between the discrete local time and the transformed running maximum by the largest oscillation from a cell’s left endpoint. Continuity makes this error vanish. A subsequence of the sign integrals converges uniformly almost surely, identifying the entire law on each compact interval.
+
 ### Direction jumps and spatial agreement
 
 [ExpectedJumps.lean](StationaryHorizon/ExpectedJumps.lean) computes the expected number of jumps by differentiating the probability of a zero gap and counting changes on dyadic grids. [WindowSteps.lean](StationaryHorizon/WindowSteps.lean) and [WindowJumps.lean](StationaryHorizon/WindowJumps.lean) pass from increments to profiles restricted to compact intervals. [Separation.lean](StationaryHorizon/Separation.lean) identifies the interval where any two directions agree. [EdgeJumps.lean](StationaryHorizon/EdgeJumps.lean) finds jumps at both boundaries and proves density of the jump directions. See the [correspondence for D.5(ix)](PROGRESS.md#theorem-d5ix) for the left endpoint convention.
