@@ -50,8 +50,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma B.3 | lem:DL_erg_coup | Open | — |
 | lemma B.4 | lm:horiz_shift_mix | Open | — |
 | lemma B.5 | lem:DL_crossing_facts | Open | — |
-| lemma B.6 | lem:unq | Open | — |
-| lemma B.7 | lem:dFbd | Open | — |
+| lemma B.6 | lem:unq | Verified on the event in B.2, including the probabilistic consequence assuming B.2. Establishing that event for the landscape law is tracked separately. | StationaryHorizon.GlobalParabolicBound.forward_exit, StationaryHorizon.GlobalParabolicBound.backward_exit, StationaryHorizon.forward_exit_probability |
+| lemma B.7 | lem:dFbd | Verified with an explicit uniform bound | StationaryHorizon.exitEnvelope_deriv, StationaryHorizon.exitEnvelope_bound, StationaryHorizon.exitEnvelope_uniform |
 | lemma B.8 | lem:max_restrict | Open | — |
 | lemma B.9 | lem:KPZ_preserve_lim | Open | — |
 | lemma B.10 | lm:BGH_disj | Open | — |
@@ -119,6 +119,16 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Three-line interchange and deterministic intertwining for all finite tuples | Verified | StationaryHorizon.interchange, StationaryHorizon.intertwining |
 | Remark D.2, Brownian marginals of the finite-direction transform | Verified | StationaryHorizon.brownian_horizon_marginal |
 | Product law preservation by the multiline update | Verified | StationaryHorizon.Burke.preserving, StationaryHorizon.multiline_preserving |
+
+## Lemmas B.6 and B.7
+
+[Basin.lean](StationaryHorizon/Basin.lean) represents initial data by extended real values. Upper semicontinuity, a finite linear upper bound and one finite point give the class UC. The drift conditions are expressed through eventual inequalities, reversing the slope comparison on the negative half-line. [ExitSpeed.lean](StationaryHorizon/ExitSpeed.lean) tests all finite competitors, so a value of minus infinity cannot be a maximizer.
+
+The proof of B.6 treats both signs of the drift together. The two tails admit a common upper bound given by the larger of two lines, with arbitrarily small linear error and a constant. Their slopes are 2ξ and 2w, where either w = ξ or w² < ξ². With elapsed time T and v = x/T, the leading score divided by T is bounded by the larger of ξ² − (v−ξ)² and w² − (v−w)². [ExitEnergy.lean](StationaryHorizon/ExitEnergy.lean) proves a uniform strict gap outside any prescribed neighborhood of ξ even with small errors growing linearly in |v|. For the matching lower bound use x = ξT when ξ ≠ 0 and any fixed point of the finite domain when ξ = 0.
+
+[LandscapeNoise.lean](StationaryHorizon/LandscapeNoise.lean) obtains the needed uniform error estimate from the deterministic inequality of B.2. [LinearExit.lean](StationaryHorizon/LinearExit.lean) treats both choices of fixed time endpoint. Continuity of measures from below gives the probability limit without an independence requirement on the input data.
+
+[ExitEnvelope.lean](StationaryHorizon/ExitEnvelope.lean) proves B.7 independently. In the displayed estimate after the derivative, the factor multiplying |x| should be the reciprocal of the square root. With R = √(a²+x²+s²+t²), the proof uses |x|/R ≤ 1. The resulting uniform derivative bound is 8C(t−s)^(−1/6). The B.6 argument above avoids differentiating the envelope.
 
 ## Theorem D.5(iv)
 

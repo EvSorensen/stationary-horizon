@@ -89,3 +89,9 @@ import StationaryHorizon.SomeScale
 import StationaryHorizon.Separation
 import StationaryHorizon.JumpCover
 import StationaryHorizon.EdgeJumps
+import StationaryHorizon.ExitEnvelope
+import StationaryHorizon.ExitEnergy
+import StationaryHorizon.Basin
+import StationaryHorizon.ExitSpeed
+import StationaryHorizon.LandscapeNoise
+import StationaryHorizon.LinearExit
