@@ -111,3 +111,7 @@ import StationaryHorizon.Attractiveness
 import StationaryHorizon.WindowLaw
 import StationaryHorizon.PathConvergence
 import StationaryHorizon.HypographTopology
+import StationaryHorizon.DOV
+import StationaryHorizon.LandscapeSlab
+import StationaryHorizon.LandscapeStationarity
+import StationaryHorizon.UCVector

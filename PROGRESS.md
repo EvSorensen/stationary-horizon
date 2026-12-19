@@ -4,7 +4,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 
 | Result | Source | Status | Lean declaration |
 |---|---|---|---|
-| theorem 2.1 | thm:invariance_of_SH | Partial. Full càdlàg invariance under sheet approximation and quadrangle hypotheses. Exact local agreement in probability for arbitrary finite tuples given invariance, B.2, slice continuity and the quadrangle inequality. Weak convergence of measurable continuous output versions and uniqueness for time-independent path laws under these hypotheses. The landscape instantiation and full UC statement remain open. | StationaryHorizon.SheetApproximation.stationary_cadlag, StationaryHorizon.HorizonLaws.attractiveness, HorizonLaws.path_convergence, invariant_path_law |
+| theorem 2.1 | thm:invariance_of_SH | Invariance verified for the directed landscape. Local agreement and weak convergence proved given the landscape estimates and measurable versions, with uniqueness for time-independent continuous path laws. Instantiation of B.2, measurable versions and full UC uniqueness remain. | StationaryHorizon.landscape_invariance, HorizonLaws.attractiveness, HorizonLaws.path_convergence, weak_limit_UC, invariant_path_law |
 | theorem 2.5 | thm:DLSIG_main | Open | — |
 | theorem 2.10 | thm:Split_pts | Open | — |
 | lemma 3.1 | lem:KPZ_preserve_Y | Partial. Deterministic order and direction limits under attainment at integer directions | StationaryHorizon.OrderedFamily.output_mono, StationaryHorizon.OrderedFamily.output_limit |
@@ -81,7 +81,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Joint profile law preserved by a fresh line and by independent iterations | Verified | StationaryHorizon.brownian_profile_preserving, StationaryHorizon.runLines_law |
 | Rightmost exit existence and monotonicity in endpoint under positive left slope | Verified | StationaryHorizon.score_iff, StationaryHorizon.right_exit |
 | Exit comparison under boundary increment order and height equality under agreement at both exits | Verified | StationaryHorizon.right_exit_compare, StationaryHorizon.height_eq_of_agree |
-| Dissertation 3.4.1, exit localization | Two-sided tightness verified under the sheet coupling hypotheses. DOV instantiation and the stronger exponential rate remain open | StationaryHorizon.SheetApproximation.exit_tight |
+| Dissertation 3.4.1, exit localization | Two-sided tightness verified with the DOV coupling. The stronger exponential rate is unused and remains open. | StationaryHorizon.SheetApproximation.exit_tight, StationaryHorizon.sheet_approximation_exists |
+| Actual Airy sheet and directed landscape time slices | Coupling, tails, simultaneous quadrangle inequalities and full càdlàg invariance verified | StationaryHorizon.preliminary_ordered, airySheet_ordered, airySheet_invariance, slab_law, landscape_quadrangle, landscape_invariance |
 | Attainment and convergence of variational maxima from tightness and compact approximation | Verified | StationaryHorizon.maxWithin_tight, StationaryHorizon.variational_limit |
 | Fixed-endpoint BLPP height convergence, then joint stationarity of all finite collections of increments | Verified under the sheet coupling hypotheses | StationaryHorizon.SheetApproximation.height_limit, StationaryHorizon.SheetApproximation.stationary_increments |
 | Simultaneous quadrangle inequalities in the limit, localization on intervals, continuity and existence of maximizers | Verified under the indicated hypotheses | StationaryHorizon.coupled_quadrangle, StationaryHorizon.sheet_window, StationaryHorizon.sheet_regular |
@@ -130,6 +131,10 @@ The proof of B.6 treats both signs of the drift together. The two tails admit a 
 
 [ExitEnvelope.lean](StationaryHorizon/ExitEnvelope.lean) proves B.7 independently. In the displayed estimate after the derivative, the factor multiplying |x| should be the reciprocal of the square root. With R = √(a²+x²+s²+t²), the proof uses |x|/R ≤ 1. The resulting uniform derivative bound is 8C(t−s)^(−1/6). The B.6 argument above avoids differentiating the envelope.
 
+## Invariance in Theorem 2.1
+
+[DOV.lean](StationaryHorizon/DOV.lean) identifies all inputs to the compact approximation using the pinned DOV formalization. The fixed-time proof uses its Brownian coupling, absolute one-point tail and the quadrangle inequality for the approximating sheets. [LandscapeSlab.lean](StationaryHorizon/LandscapeSlab.lean) identifies the rescaling and extends the quadrangle inequality from a countable dense set of time pairs to every strict time pair. [LandscapeStationarity.lean](StationaryHorizon/LandscapeStationarity.lean) takes the two constituents of the upstream definition of IsDirectedLandscapeLaw, namely a law σ with IsAirySheet σ and IsContinuumLandscapeLaw σ P. For any random field with that law, independence of the collection of forward sheets from G gives invariance at every fixed positive time. The output is a measurable càdlàg path and the recentered formula holds for all directions and spatial points on one full-measure event at each time.
+
 ## Local agreement in Theorem 2.1
 
 [HorizonBasin.lean](StationaryHorizon/HorizonBasin.lean) applies the two-sided Brownian growth theorem to show that each fixed direction satisfies the initial condition hypotheses almost surely. [WindowComparison.lean](StationaryHorizon/WindowComparison.lean) uses the compact step property and continuity at each fixed direction. For any finite list of directions, almost surely each pair of sufficiently close bracketing directions has identical increments over the chosen interval.
@@ -141,6 +146,8 @@ The proof of B.6 treats both signs of the drift together. The two tails admit a 
 [WindowLaw.lean](StationaryHorizon/WindowLaw.lean) takes a closed set of tuples of continuous paths and enlarges it to all tuples agreeing with some member on the window of radius n+1. The closures of these enlargements decrease to the original set by compact-open convergence. This gives the closed-set inequality for weak convergence even though the comparison process varies with time. [PathConvergence.lean](StationaryHorizon/PathConvergence.lean) applies it to any measurable continuous version of the evolved tuple and identifies any time-independent law with the limit.
 
 The equivalence of topologies stated after (2.2) in [Section 2.3](https://arxiv.org/pdf/2203.13242#page=6) fails even for bounded continuous profiles. [HypographTopology.lean](StationaryHorizon/HypographTopology.lean) takes fₙ(x) = min(0, (n+1)|x| − 1). Its hypograph in any window of radius M ≥ 1 is within Hausdorff distance 1/(n+1) of that of zero, including in the exponential vertical coordinate of [Matetski–Quastel–Remenik §3.1](https://arxiv.org/pdf/1701.00018#page=14). Yet fₙ(0) = −1 for every n. For Theorem 2.1 we obtained the stronger compact-open convergence directly from local agreement.
+
+[UCVector.lean](StationaryHorizon/UCVector.lean) gives finite tuples of upper semicontinuous profiles the topology induced by the Hausdorff distances of the closed hypographs on every interval [−M,M] with M ≥ 1. It uses the exponential height coordinate. Compact-open convergence of continuous profiles implies this convergence. The closed-set criterion then transfers weak convergence to measurable versions in UC.
 
 ## Lemma B.5
 
