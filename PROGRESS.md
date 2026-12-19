@@ -14,14 +14,14 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem 5.1 | thm:DL_Buse_summ | Verified. One full-measure event works for all eight parts. The limits in (vi)–(vii) allow arbitrary filters. In (viii) the initial profile is fixed before the time threshold is chosen. | StationaryHorizon.measurable_busemann, busemann_event, BusemannEvent.continuous, BusemannEvent.add, BusemannEvent.compare, BusemannEvent.backward, RationalSteps.compact_stick, BusemannEvent.compact_limit, BusemannEvent.horizontal_limits, BusemannEvent.attraction |
 | theorem 5.3 | thm:Buse_dist_intro | Verified. Independence across a time cut, joint stationarity and mixing along every nonzero space-time direction, and identification of the horizontal process with the stationary horizon. | StationaryHorizon.busemann_independent, busemann_stationary, busemann_mixing, busemann_line, busemann_line_law |
 | theorem 5.5 | thm:DLBusedc_description | Verified. Includes the simultaneous divergence criterion and union over arbitrary escaping sequences. The distributional equalities use the joint array of rational open-interval hitting events for closed discrete sets. | StationaryHorizon.BusemannEvent.jump_mono, exceptional_iff_tails, exceptional_union, exceptional_description, nonexceptional_ae, BusemannEvent.discrete_jumps, BusemannEvent.constant_off_jumps, horizontal_jumps_unbounded, jumpTests_injective, jump_symmetries |
-| theorem 5.9 | thm:DL_SIG_cons_intro | Open | — |
-| lemma 5.12 | lem:DL_horiz_Buse | Open | — |
-| lemma 5.13 | lem:bounded_maxes | Open | — |
-| lemma 5.14 | lem:L_and_Buse_ineq | Open | — |
-| lemma 5.15 | lem:RM_geod_SIG | Open | — |
-| lemma 5.16 | Full probability of Ω₂ | Open | — |
+| theorem 5.9 | thm:DL_SIG_cons_intro | Verified. Includes uniform boundedness, arbitrary sequences of maximizers and geodesics, continuity, prescribed direction, extremality and consistency. | StationaryHorizon.ray_event, BusemannEvent.maxes_bound, RayEvent.spliced_geodesic, RayEvent.signed_geodesic, GeodesicOn.partition |
+| lemma 5.12 | lem:DL_horiz_Buse | Parts (ii)–(iv) verified. In (i) both signs agree with the rational ray limit and with the original difference at every common point strictly after the starts. Existence of the coalescence point in the original definition is tracked under 4.1. | StationaryHorizon.BusemannEvent.eq_gap, DirectedRay.meeting_value, BusemannEvent.add, RationalSteps.compact_stick, BusemannEvent.continuous, signed_drift |
+| lemma 5.13 | lem:bounded_maxes | Verified, including compact bounds for all near maximizers with fixed tolerance. | StationaryHorizon.BusemannEvent.score_tails, BusemannEvent.near_maxes_bound, BusemannEvent.extreme |
+| lemma 5.14 | lem:L_and_Buse_ineq | Verified | StationaryHorizon.BusemannEvent.weight_le, BusemannEvent.maxes_iff |
+| lemma 5.15 | lem:RM_geod_SIG | Verified for both extremes. | StationaryHorizon.Calibrated.exchange, BusemannEvent.consistent, BusemannEvent.ray_restart |
+| lemma 5.16 | Full probability of Ω₂ | All three additional clauses verified, including every time in the first two clauses. Some inherited conditions in Ω₁, including rational coalescence, are still open. | StationaryHorizon.RationalSteps.compact_stick, RayEvent.exceptional_line, exceptional_description, all_direction_limits |
 | theorem 6.1 | thm:DLNU | Open | — |
-| theorem 6.3 | thm:g_basic_prop | Open | — |
+| theorem 6.3 | thm:g_basic_prop | Parts (i), (iii), and the last assertion of (v) verified. Also verified monotonicity in the start for each extreme separately. | StationaryHorizon.BusemannEvent.ray_order, all_direction_limits, BusemannEvent.start_order, BusemannEvent.start_escape |
 | theorem 6.5 | thm:all_SIG_thm_intro | Open | — |
 | lemma 6.7 | lem:NU_line | Open | — |
 | theorem 7.1 | thm:DL_all_coal | Open | — |
