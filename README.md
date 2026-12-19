@@ -1,6 +1,8 @@
 # Stationary horizon
 
-Lean 4 formalization of [*The stationary horizon and semi-infinite geodesics in the directed landscape*](https://arxiv.org/abs/2203.13242) by Busani, Seppäläinen and Sorensen.
+Lean 4 formalization of *The stationary horizon and semi-infinite geodesics in the directed landscape* by Busani, Seppäläinen and Sorensen.
+
+[Published in *The Annals of Probability* **52**(1), 1–66 (2024)](https://doi.org/10.1214/23-AOP1655) · [arXiv preprint](https://arxiv.org/abs/2203.13242)
 
 ## How the proof differs from the paper
 
