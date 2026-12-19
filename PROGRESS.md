@@ -32,9 +32,9 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem 7.9 | thm:Buse_pm_equiv | Verified, including equivalence with intersection of the outer paths. | StationaryHorizon.OrderedEvent.outer_meeting, OrderedEvent.sign_equivalence |
 | theorem 8.1 | thm:BusePalm | Open | — |
 | theorem 8.2 | thm:random_supp | Verified for every time and direction on a single event. Finiteness of crossing positions turns one-sided convergence into equality at a rational time. | StationaryHorizon.splitting_variation, FiniteCrossings.start_stick, FiniteCrossings.variation_side, OrderedEvent.side_variation, OrderedEvent.split_extra, OrderedEvent.countable_extra |
-| lemma 8.4 | lem:WBSM | Open | — |
-| corollary 8.5 | cor:discrete_restart | Open | — |
-| lemma 8.6 | lm:ac | Open | — |
+| lemma 8.4 | lem:WBSM | Verified (8.9) at finite hits for every drift. Verified (8.10) under almost sure hitting, including every nonnegative drift. A negative drift counterexample shows why the unrestricted statement needs this qualification. | StationaryHorizon.restart_at_passage, restart_unconditional, restart_nonnegative, negative_drift_no_hit |
+| corollary 8.5 | cor:discrete_restart | Verified for all positive spacings. Includes strictly positive finite separation and the joint law of separation time and restarted profile. | StationaryHorizon.HorizonLaws.rightIncrement_law, positive_after_onset, delayed_restart, HorizonLaws.increment_restart, HorizonLaws.dyadic_restart |
+| lemma 8.6 | lm:ac | Verified for all Borel sets, with the density and mutual absolute continuity on the positive half-plane. | StationaryHorizon.HorizonLaws.arrival_intensity, arrivalIntensity_density, arrivalIntensity_equivalent |
 | lemma 8.7 | lm:SH5 | Open | — |
 | theorem 8.8 | thm:Lac | Open | — |
 | theorem 8.9 | thm:Lac5 | Open | — |

@@ -262,6 +262,18 @@ For Theorem 8.2, [FiniteStarts.lean](StationaryHorizon/FiniteStarts.lean) uses a
 
 [SplitVariation.lean](StationaryHorizon/SplitVariation.lean) shows that local constancy of the difference profile gives agreement of both pairs of extreme paths on an initial interval. [FixedSplit.lean](StationaryHorizon/FixedSplit.lean) combines spatial translation, local agreement of the horizon and uniqueness from a prescribed start to prove Theorem 2.10(ii) independently of the cited disjointness estimate.
 
+### Restarting the difference profile
+
+For [Lemma 8.4](https://arxiv.org/pdf/2203.13242#page=40) the formula defining the law uses twice a standard Brownian motion plus linear drift. Its variance rate is four. [CapHit.lean](StationaryHorizon/CapHit.lean) invokes the Brownian strong Markov theorem at bounded stopping times. Increasing the cap gives the identity on finite hits. [PassageFactor.lean](StationaryHorizon/PassageFactor.lean) integrates over an independent starting level. The result is an identity on all measurable rectangles of times and paths. Equivalently, a version of the conditional law at every finite hit is the same running-maximum law.
+
+Equation (8.10) requires almost sure hitting. With starting value −4 and drift −2, the event that the standard Brownian motion minus time stays below one has positive probability. On this event the process stays strictly negative forever. [DriftDriver.lean](StationaryHorizon/DriftDriver.lean) verifies the counterexample. [RestartLaw.lean](StationaryHorizon/RestartLaw.lean) proves the unconditional formula under almost sure hitting and proves this hypothesis for all nonnegative drifts.
+
+In Corollary 8.5 the drift is strictly positive. [IncrementPathLaw.lean](StationaryHorizon/IncrementPathLaw.lean) identifies the whole forward difference path using two independent Brownian halves. The reversed past provides the independent exponential barrier. The fresh running maximum is positive at every positive time almost surely. Thus the first barrier hit agrees with the infimum of the times of strict separation. [DyadicRestart.lean](StationaryHorizon/DyadicRestart.lean) proves the corollary for arbitrary positive spacing and specializes to every cell of the paper's grid.
+
+### Intensity of the separation points
+
+[JumpPoints.lean](StationaryHorizon/JumpPoints.lean) sums a Dirac mass at the first separation and direction for each jump that separates to the right. A profile that stays zero contributes no mass. For a fixed positive t, separation strictly before t is equivalent to a jump in the spatial increment from zero to t. [ArrivalMean.lean](StationaryHorizon/ArrivalMean.lean) uses the expected count from Theorem D.5. [ArrivalDensity.lean](StationaryHorizon/ArrivalDensity.lean) integrates the density √(2/(πτ)) up to t, including the integrable singularity at zero. [ArrivalIntensity.lean](StationaryHorizon/ArrivalIntensity.lean) extends the expected count to all Borel sets using increasing windows of finite mean.
+
 ### Direction jumps and spatial agreement
 
 [ExpectedJumps.lean](StationaryHorizon/ExpectedJumps.lean) computes the expected number of jumps by differentiating the probability of a zero gap and counting changes on dyadic grids. [WindowSteps.lean](StationaryHorizon/WindowSteps.lean) and [WindowJumps.lean](StationaryHorizon/WindowJumps.lean) pass from increments to profiles restricted to compact intervals. [Separation.lean](StationaryHorizon/Separation.lean) identifies the interval where any two directions agree. [EdgeJumps.lean](StationaryHorizon/EdgeJumps.lean) finds jumps at both boundaries and proves density of the jump directions. See the [correspondence for D.5(ix)](PROGRESS.md#theorem-d5ix) for the left endpoint convention.
