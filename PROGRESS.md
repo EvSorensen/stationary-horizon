@@ -137,6 +137,12 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 
 [ConeLimit.lean](StationaryHorizon/ConeLimit.lean) reduces exact stabilization to equality of two increments at the endpoints of a spatial window for arbitrarily large T. Every sufficiently distant target in a narrower cone has its maximizing intermediate points between the two comparison endpoints at T. The quadrangle inequality traps all its increments between those of the two reference profiles. Equality at the ends of the window forces equality everywhere in it.
 
+## Reflection of the stationary horizon
+
+[QueueInverse.lean](StationaryHorizon/QueueInverse.lean) reflects the two outputs of a queue and swaps their order. Running the queue again recovers the reflected inputs in reverse order. At the first future crossing of the old maximum, the reflected gap attains its maximum. This gives the inverse formula directly.
+
+[Sweep.lean](StationaryHorizon/Sweep.lean) computes the triangular array of [Sorensen, Chapter 2](https://arxiv.org/abs/2306.09584) by columns. [SweepLaw.lean](StationaryHorizon/SweepLaw.lean) retains the final residual in the product law. [Recover.lean](StationaryHorizon/Recover.lean) reverses the last row with the queue inverse, and [ReverseTriangle.lean](StationaryHorizon/ReverseTriangle.lean) identifies the diagonal by the multiline intertwining. [ProfileReflection.lean](StationaryHorizon/ProfileReflection.lean) combines these identities on a common full-measure event. [HorizonReflection.lean](StationaryHorizon/HorizonReflection.lean) shows that evaluating the horizon at direction −d and position −x preserves its finite-dimensional laws. At a jump direction reflection interchanges the left and right versions.
+
 ## Fixed-direction limits on a line
 
 [Frequent.lean](StationaryHorizon/Frequent.lean) shows that if a sequence of tests succeeds eventually almost surely on one sample, then along identically distributed observations, some fixed test succeeds arbitrarily late almost surely. For a given test the probability of its success at unbounded times is at least its marginal success probability, by continuity from above on unions of tail events.

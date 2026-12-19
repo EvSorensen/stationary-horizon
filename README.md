@@ -146,6 +146,10 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 [PathConvergence.lean](StationaryHorizon/PathConvergence.lean) deduces weak convergence in the compact-open topology and identifies any stationary path law under these hypotheses. The [topology notes](PROGRESS.md#weak-convergence-in-theorem-21) explain the counterexample to the converse implication about hypograph convergence in Section 2.3.
 
+### Reflection of the stationary horizon
+
+[HorizonReflection.lean](StationaryHorizon/HorizonReflection.lean) verifies invariance of finite-dimensional horizon laws under simultaneous reversal of directions and spatial coordinates. The [proof](PROGRESS.md#reflection-of-the-stationary-horizon) uses the inverse of the Brownian queue and the triangular construction in Chapter 2 of the dissertation.
+
 ### Towards Busemann limits
 
 [Cone.lean](StationaryHorizon/Cone.lean) controls all maximizing intermediate points uniformly in the final time. [ConeLimit.lean](StationaryHorizon/ConeLimit.lean) reduces exact stabilization of increments on a spatial window to an [endpoint comparison](PROGRESS.md#uniform-control-of-intermediate-points).
