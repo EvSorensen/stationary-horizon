@@ -282,6 +282,16 @@ For Lemma 8.7 the generating tests are finite intersections of strict upper boun
 
 [Campbell.lean](StationaryHorizon/Campbell.lean) proves that the mean measure of locations and marks factors into the intensity and the zero-drift running-maximum law. [ArrivalPalm.lean](StationaryHorizon/ArrivalPalm.lean) proves the constant-kernel formula and uniqueness for every version by restriction to windows of finite intensity. A null set of marks gives expected count zero, so almost surely no jump has a mark in that set. For Corollary 8.10, [JumpTails.lean](StationaryHorizon/JumpTails.lean) applies this to bounded marks, then shifts the spatial origin through the integers and reflects both space and direction.
 
+### Dimension of the splitting set
+
+[JumpControl.lean](StationaryHorizon/JumpControl.lean) bounds the increase of each jump in a direction interval by the total increase of the difference between the endpoint profiles. A countable family of such intervals covers the direction line. This permits a direct argument for Corollary 8.11 without a separate record-time dimension theorem.
+
+For the upper bound, cover a unit spatial interval by cells of width δ and retain a cell if the endpoint difference changes on its enlargement by δ on each side. Enlarging the cell covers points of variation on grid boundaries. The expected jump count from D.5 gives a probability bound proportional to √δ. Each retained cell costs √δ in the Hausdorff measure of order one half. [MeshCost.lean](StationaryHorizon/MeshCost.lean) uses Fatou's lemma to obtain an almost surely finite lower limit of the total cost.
+
+For the lower bound, [HorizonMoment.lean](StationaryHorizon/HorizonMoment.lean) uses Gaussian moments of arbitrarily high order on bounded windows. [HorizonHolder.lean](StationaryHorizon/HorizonHolder.lean) applies the metric Kolmogorov–Chentsov theorem from KPZ and identifies the modification with the given continuous path on a countable dense set and then everywhere. The jump inherits local Hölder bounds with exponents approaching one half. It maps its variation set onto the line because the first point of each level belongs to that set. The dimension inequality for Hölder maps gives the lower bound.
+
+[SplittingDimension.lean](StationaryHorizon/SplittingDimension.lean) identifies this variation set with the support of the Stieltjes measure. The horizontal Busemann process and the countable remainder from Theorem 8.2 then give Theorem 2.10(iii).
+
 ### Direction jumps and spatial agreement
 
 [ExpectedJumps.lean](StationaryHorizon/ExpectedJumps.lean) computes the expected number of jumps by differentiating the probability of a zero gap and counting changes on dyadic grids. [WindowSteps.lean](StationaryHorizon/WindowSteps.lean) and [WindowJumps.lean](StationaryHorizon/WindowJumps.lean) pass from increments to profiles restricted to compact intervals. [Separation.lean](StationaryHorizon/Separation.lean) identifies the interval where any two directions agree. [EdgeJumps.lean](StationaryHorizon/EdgeJumps.lean) finds jumps at both boundaries and proves density of the jump directions. See the [correspondence for D.5(ix)](PROGRESS.md#theorem-d5ix) for the left endpoint convention.
