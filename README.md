@@ -6,7 +6,11 @@ Lean 4 formalization of [*The stationary horizon and semi-infinite geodesics in 
 
 **The paper uses convergence of exponential last-passage percolation (LPP) to the directed landscape.** In [Section 3](https://arxiv.org/pdf/2203.13242#page=11), the authors use stationary exponential queues and convergence of the rescaled exponential Busemann process to the stationary horizon to prove KPZ fixed point invariance in Theorem 2.1.
 
-**This formalization uses Brownian last-passage percolation (BLPP).** We follow the alternative proof and conventions of Chapter 3 of [Evan Sorensen’s thesis](https://arxiv.org/abs/2306.09584). The Brownian Burke property gives joint invariance for finitely many profiles under BLPP. We then localize the exit points and use convergence of BLPP to the directed landscape to pass invariance to the KPZ fixed point.
+**This formalization uses Brownian last-passage percolation (BLPP).** We follow the alternative proof and conventions of Chapter 3 of [Evan Sorensen’s thesis](https://arxiv.org/abs/2306.09584).
+
+We derive the **Brownian queue results** by taking the zero-temperature limit of the positive-temperature Burke theorems formalized in [Chris Janjigian’s KPZ repository](https://github.com/cjanjigi/KPZ/tree/a53033792dac607210b2eeed332135701c603dbc). In [Burke.lean](StationaryHorizon/Burke.lean), we pass both the joint law of the queue outputs and the independence of past output increments from the future workload to the limit. This proves the Brownian Burke property in Theorem 2.2.2 of the thesis.
+
+The Brownian Burke property gives joint invariance for finitely many profiles under BLPP. We then localize the exit points and use convergence of BLPP to the directed landscape to pass invariance to the KPZ fixed point.
 
 In the thesis notation, the BLPP queues use $G^1$ and the KPZ fixed point uses $G^{\sqrt{2}}$. A profile $G^\sigma_\xi$ has Brownian variance rate $\sigma^2$ and drift $\sigma^2\xi$. Thus the limiting profile in direction $\xi$ has variance rate $2$ and drift $2\xi$.
 
