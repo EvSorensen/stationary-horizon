@@ -10,7 +10,7 @@ Lean 4 formalization of [*The stationary horizon and semi-infinite geodesics in 
 
 We derive the **Brownian queue results** by taking the zero-temperature limit of the positive-temperature Burke theorems formalized in [Chris Janjigian’s KPZ repository](https://github.com/cjanjigi/KPZ/tree/a53033792dac607210b2eeed332135701c603dbc). In [Burke.lean](StationaryHorizon/Burke.lean), we pass both the joint law of the queue outputs and the independence of past output increments from the future workload to the limit. This proves the Brownian Burke property in Theorem 2.2.2 of the thesis.
 
-The Brownian Burke property gives joint invariance for finitely many profiles under BLPP. We then localize the exit points and use convergence of BLPP to the directed landscape to pass invariance to the KPZ fixed point.
+The Brownian Burke property gives joint invariance for finitely many profiles under BLPP. To pass this invariance to the KPZ fixed point, we localize the exit points and use the convergence of BLPP to the directed landscape. For this convergence step, we use [Chris Janjigian’s autoformalization](https://github.com/scottnarmstrong/KPZ-directed-landscape/pull/1) of *The directed landscape* by Dauvergne, Ortmann and Virág (DOV) in [Scott Armstrong’s KPZ-directed-landscape repository](https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV).
 
 In the thesis notation, the BLPP queues use $G^1$ and the KPZ fixed point uses $G^{\sqrt{2}}$. A profile $G^\sigma_\xi$ has Brownian variance rate $\sigma^2$ and drift $\sigma^2\xi$. Thus the limiting profile in direction $\xi$ has variance rate $2$ and drift $2\xi$.
 
