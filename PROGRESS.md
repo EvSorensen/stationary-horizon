@@ -67,7 +67,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem C.7 | thm:mu_invariant | Open | — |
 | theorem C.8 | thm:exp_Buse_dist | Open | — |
 | theorem D.4 | thm:conv_to_SH | Open | — |
-| theorem D.5 | thm:SH10 | Partial. Items (i)–(iii) proved. In (iv) the endpoint reduction holds and the printed CDF has a [typo](#theorem-d5iv). In (vii) monotonicity and divergence hold simultaneously for all x < y. The corrected probability identity, jump structure and remaining items are open | StationaryHorizon.HorizonLaws.fixed_direction, StationaryHorizon.HorizonLaws.scaling, StationaryHorizon.HorizonLaws.spatial_stationarity, StationaryHorizon.HorizonLaws.gap_event, StationaryHorizon.printedIncrementCDF_negative, StationaryHorizon.HorizonLaws.all_increment_limits |
+| theorem D.5 | thm:SH10 | Partial. Items (i)–(iv) proved with a [correction to (iv)](#theorem-d5iv). In (vii) monotonicity and divergence hold simultaneously for all x < y. The jump structure and remaining items are open | StationaryHorizon.HorizonLaws.fixed_direction, StationaryHorizon.HorizonLaws.scaling, StationaryHorizon.HorizonLaws.spatial_stationarity, StationaryHorizon.HorizonLaws.gap_event, StationaryHorizon.HorizonLaws.gap_cdf, StationaryHorizon.printedIncrementCDF_negative, StationaryHorizon.HorizonLaws.all_increment_limits |
 | corollary D.6 | cor:SH_reflect | Open | — |
 
 ## Supporting results for the BLPP proof
@@ -144,10 +144,12 @@ The Gaussian tail bound gives a zero limit at infinity. Integrating from z to in
 
 [Reflection.lean](StationaryHorizon/Reflection.lean) weights Brownian reflection by the likelihood of the endpoint under a change of drift. [Endpoints.lean](StationaryHorizon/Endpoints.lean) integrates the resulting normal tails in `strictMaximumFormula` and passes to weak inequalities in `weakMaximumFormula`, including a zero barrier. [NegativeMaximum.lean](StationaryHorizon/NegativeMaximum.lean) lets the time horizon tend to infinity for negative drift. [ExponentialPast.lean](StationaryHorizon/ExponentialPast.lean) identifies the law of the past maximum as exponential in `maximumPast_law`.
 
-[BrownianGap.lean](StationaryHorizon/BrownianGap.lean) combines these laws in `brownian_gap_corrected`. This gives the corrected CDF for a pair of independent Wiener paths. Identifying this pair with the two halves of the scaled input difference in `HorizonLaws.gap_representation` remains open.
+[BrownianGap.lean](StationaryHorizon/BrownianGap.lean) combines these laws in `brownian_gap_corrected` for a pair of independent Wiener paths. [Halves.lean](StationaryHorizon/Halves.lean) and [InputHalves.lean](StationaryHorizon/InputHalves.lean) identify this pair with the centered halves of U at quarter speed. The two input paths each have variance rate 2, so U has variance rate 4. Under this time change the finite window has length 8x, and the future and reversed past drifts are ξ/2 and −ξ/2. [HorizonGap.lean](StationaryHorizon/HorizonGap.lean) proves both changes of variables for the suprema. The theorem `HorizonLaws.gap_cdf` gives the corrected probability identity, including z = 0.
 
 ## Theorem D.5(v)–(vi)
 
 For a monotone right-continuous process X, suppose the probability of different values at the endpoints of an interval of length h is q(h). On a dyadic subdivision into n cells of length h, the expected number of cells that change is n q(h). No independence of these events is needed. [GridCounts.lean](StationaryHorizon/GridCounts.lean) identifies that count with the number of distinct sampled values minus one. Right continuity implies that bounded counts force the whole range to coincide with a finite grid's range. [GridExpectation.lean](StationaryHorizon/GridExpectation.lean) applies monotone convergence to get a finite range almost surely when q(h)/h has a finite right limit at zero.
 
 [JumpRate.lean](StationaryHorizon/JumpRate.lean) verifies that this limit is 2√(t/π) for q(h) = 1 − F(0;h,t). For the interval [x,y], t = 2(y − x), which gives the constant in item (v).
+
+[JumpLocations.lean](StationaryHorizon/JumpLocations.lean) proves that each value of a nondecreasing right-continuous function after the first is attained first at a distinct rise. For finite range these rises are precisely the strict jumps from the left limit, and their number equals the limiting grid count. [StepFunctions.lean](StationaryHorizon/StepFunctions.lean) gives local constancy on both sides of any point of a càdlàg function with finite range on compact intervals.

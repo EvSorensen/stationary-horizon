@@ -123,3 +123,5 @@ The affine transform of a pinned path f at x is c times the increment from b to 
 ### Distribution of the increment gap
 
 The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivation and counterexample](PROGRESS.md#theorem-d5iv) explain how this agrees with the two earlier formulas. [BrownianGap.lean](StationaryHorizon/BrownianGap.lean) proves the corrected formula for two independent Wiener paths by combining finite-time reflection, an exponential past maximum and a Gaussian integral.
+
+[HorizonGap.lean](StationaryHorizon/HorizonGap.lean) proves the corrected identity for the stationary horizon. The proof splits the difference of the independent inputs at the left endpoint of the spatial interval. After centering and a change of time, the resulting pair has product Wiener law.
