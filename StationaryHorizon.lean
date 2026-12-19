@@ -349,3 +349,14 @@ import StationaryHorizon.WedgeDecay
 import StationaryHorizon.ThinStrip
 import StationaryHorizon.MiddleBand
 import StationaryHorizon.WedgeRate
+import StationaryHorizon.UnitMaximum
+import StationaryHorizon.WienerRotation
+import StationaryHorizon.FourPaths
+import StationaryHorizon.CellBound
+import StationaryHorizon.CellRadius
+import StationaryHorizon.RecordCoordinates
+import StationaryHorizon.GridCost
+import StationaryHorizon.CellTrial
+import StationaryHorizon.RecordWedge
+import StationaryHorizon.TrialConstraints
+import StationaryHorizon.TrialEstimate
