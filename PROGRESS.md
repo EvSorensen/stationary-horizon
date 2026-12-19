@@ -20,10 +20,10 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma 5.14 | lem:L_and_Buse_ineq | Verified | StationaryHorizon.BusemannEvent.weight_le, BusemannEvent.maxes_iff |
 | lemma 5.15 | lem:RM_geod_SIG | Verified for both extremes. | StationaryHorizon.Calibrated.exchange, BusemannEvent.consistent, BusemannEvent.ray_restart |
 | lemma 5.16 | Full probability of Ω₂ | All three additional clauses verified, including every time in the first two clauses. Some inherited conditions in Ω₁, including rational coalescence, are still open. | StationaryHorizon.RationalSteps.compact_stick, RayEvent.exceptional_line, exceptional_description, all_direction_limits |
-| theorem 6.1 | thm:DLNU | Open | — |
-| theorem 6.3 | thm:g_basic_prop | Parts (i), (iii), and the last assertion of (v) verified. Also verified monotonicity in the start for each extreme separately. | StationaryHorizon.BusemannEvent.ray_order, all_direction_limits, BusemannEvent.start_order, BusemannEvent.start_escape |
-| theorem 6.5 | thm:all_SIG_thm_intro | Open | — |
-| lemma 6.7 | lem:NU_line | Open | — |
+| theorem 6.1 | thm:DLNU | Verified both rational unions, (i), and countability on every time slice in (ii). Infinitude and unboundedness are still open. | StationaryHorizon.BusemannEvent.rational_forks, fixed_no_fork, ordered_event, OrderedEvent.countable_forks, OrderedEvent.countable_all_forks |
+| theorem 6.3 | thm:g_basic_prop | Verified. All five parts hold simultaneously, including coalescence after any meeting of two calibrated rays from distinct positions on a common time slice. | StationaryHorizon.ordered_event, BusemannEvent.ray_order, BusemannEvent.ray_stick, all_direction_limits, OrderedEvent.cross_order, OrderedEvent.meeting, OrderedEvent.start_limits, BusemannEvent.start_continuous, BusemannEvent.start_escape |
+| theorem 6.5 | thm:all_SIG_thm_intro | Verified. Uniform trapping gives exact agreement on any common interval, with arbitrary filters of targets escaping in the prescribed direction. | StationaryHorizon.RayEvent.finite_trap, RayEvent.finite_limits, RayEvent.outer_rays, DirectedRay.between, RayEvent.finite_agreement, RayEvent.unique_agreement |
+| lemma 6.7 | lem:NU_line | Verified for every starting time, with either choice of extreme at rational starts. | StationaryHorizon.OrderedEvent.gap_fork |
 | theorem 7.1 | thm:DL_all_coal | Open | — |
 | theorem 7.3 | thm:DL_good_dir_classification | Open | — |
 | lemma 7.5 | lem:Buse_equality_coal | Open | — |

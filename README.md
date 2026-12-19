@@ -204,6 +204,14 @@ The [proofs for B.1](PROGRESS.md#lemma-b1) verify space-time shifts, skew statio
 
 [StateSpace.lean](StationaryHorizon/StateSpace.lean) proves that Y is Borel in the space of càdlàg paths of continuous profiles. [DirectionStationarity.lean](StationaryHorizon/DirectionStationarity.lean) establishes the Markov transition law for every finite observation history and uniqueness of the invariant law on Y. See the [proof of Lemma 3.1](PROGRESS.md#lemma-31).
 
+### Ordering and uniqueness of geodesics
+
+[RayStick.lean](StationaryHorizon/RayStick.lean) transfers local agreement of Busemann functions to the optimizing sets on bounded windows. [FiniteTrap.lean](StationaryHorizon/FiniteTrap.lean) compares all starting points in a box with two fixed rays at nearby directions. The uniform bounds yield Theorem 6.5 in [FiniteAgreement.lean](StationaryHorizon/FiniteAgreement.lean).
+
+[UniqueBrownianMax.lean](StationaryHorizon/UniqueBrownianMax.lean) rules out ties after adding independent Brownian motion with drift to any continuous random profile. Two rational cuts between distinct maximizers would express an independent Gaussian increment as a measurable function of the background and the two exterior paths. [NoFork.lean](StationaryHorizon/NoFork.lean) applies this at countably many times and directions to prove uniqueness from a prescribed point for all signed directions.
+
+[RayMeeting.lean](StationaryHorizon/RayMeeting.lean) inserts a rational point strictly between two paths before a meeting. Both continuations must maximize from this point, which forces agreement. [MaxesLimit.lean](StationaryHorizon/MaxesLimit.lean) and [StartLimits.lean](StationaryHorizon/StartLimits.lean) give the starting point limits from compactness and the closed graph of the optimizing sets away from the time diagonal. [CountableForks.lean](StationaryHorizon/CountableForks.lean) assigns a distinct rational to every disjoint open gap at a fixed time.
+
 ### Direction jumps and spatial agreement
 
 [ExpectedJumps.lean](StationaryHorizon/ExpectedJumps.lean) computes the expected number of jumps by differentiating the probability of a zero gap and counting changes on dyadic grids. [WindowSteps.lean](StationaryHorizon/WindowSteps.lean) and [WindowJumps.lean](StationaryHorizon/WindowJumps.lean) pass from increments to profiles restricted to compact intervals. [Separation.lean](StationaryHorizon/Separation.lean) identifies the interval where any two directions agree. [EdgeJumps.lean](StationaryHorizon/EdgeJumps.lean) finds jumps at both boundaries and proves density of the jump directions. See the [correspondence for D.5(ix)](PROGRESS.md#theorem-d5ix) for the left endpoint convention.
