@@ -49,11 +49,11 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma B.2 | lem:Landscape_global_bound | Open | — |
 | lemma B.3 | lem:DL_erg_coup | Open | — |
 | lemma B.4 | lm:horiz_shift_mix | Open | — |
-| lemma B.5 | lem:DL_crossing_facts | Open | — |
+| lemma B.5 | lem:DL_crossing_facts | Part (i) is false in the printed generality. Verified with continuous maximizing paths. Parts (ii) and (iii) verified given the quadrangle inequality and attained exits. | StationaryHorizon.folded_not_quadrangle, MetricComposition.quadrangle, Quadrangle.preserve_order, Quadrangle.exit_comparison |
 | lemma B.6 | lem:unq | Verified on the event in B.2, including the probabilistic consequence assuming B.2. Establishing that event for the landscape law is tracked separately. | StationaryHorizon.GlobalParabolicBound.forward_exit, StationaryHorizon.GlobalParabolicBound.backward_exit, StationaryHorizon.forward_exit_probability |
 | lemma B.7 | lem:dFbd | Verified with an explicit uniform bound | StationaryHorizon.exitEnvelope_deriv, StationaryHorizon.exitEnvelope_bound, StationaryHorizon.exitEnvelope_uniform |
-| lemma B.8 | lem:max_restrict | Open | — |
-| lemma B.9 | lem:KPZ_preserve_lim | Open | — |
+| lemma B.8 | lem:max_restrict | Verified on the event in B.2. The estimates hold on every closed bounded interval of positive elapsed times. | StationaryHorizon.GlobalParabolicBound.evolve_continuous, growth, diagonal_lower, subpower_exit |
+| lemma B.9 | lem:KPZ_preserve_lim | Verified on the event in B.2. The proof allows every initial condition in UC on both sides. | StationaryHorizon.GlobalParabolicBound.slope_limits, StationaryHorizon.GlobalParabolicBound.prescribed_drift |
 | lemma B.10 | lm:BGH_disj | Open | — |
 | lemma B.11 | lem:precompact | Open | — |
 | lemma B.12 | lem:overlap | Open | — |
@@ -129,6 +129,20 @@ The proof of B.6 treats both signs of the drift together. The two tails admit a 
 [LandscapeNoise.lean](StationaryHorizon/LandscapeNoise.lean) obtains the needed uniform error estimate from the deterministic inequality of B.2. [LinearExit.lean](StationaryHorizon/LinearExit.lean) treats both choices of fixed time endpoint. Continuity of measures from below gives the probability limit without an independence requirement on the input data.
 
 [ExitEnvelope.lean](StationaryHorizon/ExitEnvelope.lean) proves B.7 independently. In the displayed estimate after the derivative, the factor multiplying |x| should be the reciprocal of the square root. With R = √(a²+x²+s²+t²), the proof uses |x|/R ≤ 1. The resulting uniform derivative bound is 8C(t−s)^(−1/6). The B.6 argument above avoids differentiating the envelope.
+
+## Lemma B.5
+
+[MetricCrossing.lean](StationaryHorizon/MetricCrossing.lean) checks a counterexample to [B.5(i)](https://arxiv.org/pdf/2203.13242#page=51). The kernel −(x²−y²)²/(t−s) is continuous for s < t and satisfies metric composition with attained maxima. Interpolate the squared coordinates linearly and take a square root to find an intermediate maximizer. Between times 0 and 1, the ordered start points −1, 0 and endpoints 0, 1 give the false inequality 1 ≤ −1. Continuous maximizing paths suffice to recover the conclusion by the intermediate value theorem.
+
+[ExitOrder.lean](StationaryHorizon/ExitOrder.lean) derives the two comparison results using the quadrangle inequality, including initial values of minus infinity. Any ordered pair of maximizing exits suffices. Together with B.6 this gives eventual ordering of all increments on a fixed compact interval for distinct drift parameters.
+
+## Lemmas B.8 and B.9
+
+[Hypograph.lean](StationaryHorizon/Hypograph.lean) takes the supremum over the closed set of real pairs (x,z) with z ≤ f(x). This excludes points with f(x) = −∞ and makes the score z + L continuous. The upper growth bound and a common quadratic penalty cut this set down to one compact region for all parameters in a bounded window. [Evolution.lean](StationaryHorizon/Evolution.lean) proves joint continuity and attainment for every initial condition in UC.
+
+[Sublinear.lean](StationaryHorizon/Sublinear.lean) controls the centered landscape by A + ε(|x|+|y|) for every ε > 0 when the elapsed time stays between d and D with 0 < d ≤ D. Every nonempty compact set of positive elapsed times fits in such an interval. [Growth.lean](StationaryHorizon/Growth.lean) gives the linear upper and lower bounds in B.8(ii). Comparing to the diagonal competitor yields a bound M(1+|y|) for the squared distance from every maximizing point to y, implying B.8(iii).
+
+[TailTransfer.lean](StationaryHorizon/TailTransfer.lean) transfers eventual affine upper and lower bounds at each end with arbitrarily small loss in the slope. The diagonal supplies the lower estimate. For the upper estimate, a point on the opposite tail incurs a quadratic penalty in its distance to the endpoint. [TailLimits.lean](StationaryHorizon/TailLimits.lean) gives all four inequalities of B.9 and preservation of every existing slope limit. [Drift.lean](StationaryHorizon/Drift.lean) verifies that the eventual inequalities in `Basin` are equivalent to the original limit hypotheses and shows that the evolution preserves them.
 
 ## Theorem D.5(iv)
 

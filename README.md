@@ -128,7 +128,11 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 ### Long-time exit points
 
+[MetricCrossing.lean](StationaryHorizon/MetricCrossing.lean) checks the missing hypothesis in [Lemma B.5(i)](PROGRESS.md#lemma-b5). [ExitOrder.lean](StationaryHorizon/ExitOrder.lean) uses the quadrangle inequality to compare increments and order the outputs of profiles with distinct asymptotic speeds.
+
 [LinearExit.lean](StationaryHorizon/LinearExit.lean) proves confinement to the prescribed asymptotic speed in either time direction, on the global parabolic bound event of Lemma B.2. The argument covers upper semicontinuous initial data that can be minus infinity. The [proof notes](PROGRESS.md#lemmas-b6-and-b7) describe the two competing slopes and the separate derivative estimate.
+
+[Evolution.lean](StationaryHorizon/Evolution.lean) proves continuity and attainment on the same event by maximizing a continuous score on the closed hypograph. [Growth.lean](StationaryHorizon/Growth.lean) bounds the height and localizes every maximizing point. [Drift.lean](StationaryHorizon/Drift.lean) proves that evolution preserves the drift conditions of Theorem 2.1.
 
 ### Direction jumps and spatial agreement
 
