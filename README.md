@@ -119,3 +119,7 @@ The affine transform of a pinned path f at x is c times the increment from b to 
 [FixedDirection.lean](StationaryHorizon/FixedDirection.lean) gives continuity almost surely at each fixed direction. [Symmetry.lean](StationaryHorizon/Symmetry.lean) proves scaling and spatial stationarity on the whole path space. [Divergence.lean](StationaryHorizon/Divergence.lean) uses the common law of centered increments to show that increments on each fixed interval diverge in both directions. Every open interval contains a rational subinterval, and increment order bounds the two leftover pieces by their values at direction zero. This gives divergence simultaneously for every interval of positive length.
 
 [Uniqueness.lean](StationaryHorizon/Uniqueness.lean) proves that any two càdlàg realizations of the Brownian queue prescription have the same law, even on different probability spaces. This is uniqueness for the prescribed finite distributions. Uniqueness among invariant measures for KPZ evolution requires the separate attractiveness argument.
+
+### Distribution of the increment gap
+
+The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivation and counterexample](PROGRESS.md#theorem-d5iv) explain how this agrees with the two earlier formulas. [BrownianGap.lean](StationaryHorizon/BrownianGap.lean) proves the corrected formula for two independent Wiener paths by combining finite-time reflection, an exponential past maximum and a Gaussian integral.

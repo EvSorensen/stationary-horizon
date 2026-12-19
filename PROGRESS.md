@@ -132,7 +132,7 @@ $$66\,\Phi(-4\sqrt 2)-\frac{8}{\sqrt\pi}e^{-8} < 0.$$
 
 The Gaussian Chernoff bound gives Φ(−4√2) ≤ exp(−16). The displayed strict inequality follows from π < 4 and exp(8) ≥ 25. The probability of any event is nonnegative. [D5Formula.lean](StationaryHorizon/D5Formula.lean) proves this contradiction in `printedIncrementCDF_negative` and `printedIncrementCDF_not_probability`.
 
-In [Seppäläinen–Sorensen, Theorem 3.11, equation (3.14)](https://arxiv.org/pdf/2112.10729#page=14), substituting t = 4x and λ = ξ gives the same expression with denominator **16x**. [Sorensen, Theorem 2.4.1](https://arxiv.org/pdf/2306.09584) uses t = σ²d, with σ = √2 and d = 2x here. The declarations `correctedIncrementCDF_eq` and `correctedIncrementCDF_dissertation` verify both substitutions. Proving the probability identity with this correction remains open.
+In [Seppäläinen–Sorensen, Theorem 3.11, equation (3.14)](https://arxiv.org/pdf/2112.10729#page=14), substituting t = 4x and λ = ξ gives the same expression with denominator **16x**. [Sorensen, Theorem 2.4.1](https://arxiv.org/pdf/2306.09584) uses t = σ²d, with σ = √2 and d = 2x here. The declarations `correctedIncrementCDF_eq` and `correctedIncrementCDF_dissertation` verify both substitutions.
 
 The analytic convolution is verified in [GaussianConvolution.lean](StationaryHorizon/GaussianConvolution.lean). Write H for the reflection formula for the maximum of a Brownian motion with variance rate 2 and drift ξ on [0,t], and F for the expression in (3.14). Using the Gaussian density identity in [GaussianPrimitive.lean](StationaryHorizon/GaussianPrimitive.lean), `weightedIncrement_deriv` gives
 
@@ -141,6 +141,10 @@ $$\frac{d}{dz}\big(e^{-\xi z}F(z)\big)=-\xi e^{-\xi z}H(z).$$
 The Gaussian tail bound gives a zero limit at infinity. Integrating from z to infinity gives `incrementFormula_convolution` for all t, ξ > 0 and z ≥ 0. The Brownian reflection and past-maximum distribution inputs are separate from this analytic calculation.
 
 [ExponentialGap.lean](StationaryHorizon/ExponentialGap.lean) turns this integral into a probability. The theorem `independent_gap_cdf` assumes a variable M with the maximum distribution H and an independent rate-ξ exponential E. It proves that the positive part of M − E has distribution function F on the nonnegative half-line, including the atom at zero.
+
+[Reflection.lean](StationaryHorizon/Reflection.lean) weights Brownian reflection by the likelihood of the endpoint under a change of drift. [Endpoints.lean](StationaryHorizon/Endpoints.lean) integrates the resulting normal tails in `strictMaximumFormula` and passes to weak inequalities in `weakMaximumFormula`, including a zero barrier. [NegativeMaximum.lean](StationaryHorizon/NegativeMaximum.lean) lets the time horizon tend to infinity for negative drift. [ExponentialPast.lean](StationaryHorizon/ExponentialPast.lean) identifies the law of the past maximum as exponential in `maximumPast_law`.
+
+[BrownianGap.lean](StationaryHorizon/BrownianGap.lean) combines these laws in `brownian_gap_corrected`. This gives the corrected CDF for a pair of independent Wiener paths. Identifying this pair with the two halves of the scaled input difference in `HorizonLaws.gap_representation` remains open.
 
 ## Theorem D.5(v)–(vi)
 
