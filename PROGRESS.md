@@ -35,10 +35,10 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma 8.4 | lem:WBSM | Verified (8.9) at finite hits for every drift. Verified (8.10) under almost sure hitting, including every nonnegative drift. A negative drift counterexample shows why the unrestricted statement needs this qualification. | StationaryHorizon.restart_at_passage, restart_unconditional, restart_nonnegative, negative_drift_no_hit |
 | corollary 8.5 | cor:discrete_restart | Verified for all positive spacings. Includes strictly positive finite separation and the joint law of separation time and restarted profile. | StationaryHorizon.HorizonLaws.rightIncrement_law, positive_after_onset, delayed_restart, HorizonLaws.increment_restart, HorizonLaws.dyadic_restart |
 | lemma 8.6 | lm:ac | Verified for all Borel sets, with the density and mutual absolute continuity on the positive half-plane. | StationaryHorizon.HorizonLaws.arrival_intensity, arrivalIntensity_density, arrivalIntensity_equivalent |
-| lemma 8.7 | lm:SH5 | Open | — |
-| theorem 8.8 | thm:Lac | Open | — |
-| theorem 8.9 | thm:Lac5 | Open | — |
-| corollary 8.10 | cor:dcLR | Open | — |
+| lemma 8.7 | lm:SH5 | Verified on all Borel sets of locations and paths by bisection of the direction interval and eventual exact agreement on compact windows. | StationaryHorizon.HorizonLaws.marked_mean, HorizonLaws.campbell, HorizonLaws.grid_factor, HorizonLaws.box_factor, fine_cells_match, MarkTest.restart_limit |
+| theorem 8.8 | thm:Lac | Verified. The constant kernel satisfies the disintegration identity and every Palm probability kernel agrees with it Lebesgue-almost everywhere. | StationaryHorizon.IsArrivalPalm, HorizonLaws.constant_palm, window_kernel_unique, HorizonLaws.palm_unique |
+| theorem 8.9 | thm:Lac5 | Verified for arbitrary Borel null sets of the running-maximum law, simultaneously over the jump directions. | StationaryHorizon.HorizonLaws.no_null_marks, mark_excluded |
+| corollary 8.10 | cor:dcLR | Verified for every càdlàg stationary horizon. Nonzero jumps diverge in both tails simultaneously in direction. | StationaryHorizon.HorizonLaws.jump_tails, HorizonLaws.jump_atTop, HorizonLaws.forward_unbounded, HorizonLaws.reflect_jumps |
 | corollary 8.11 | cor:SHHaus1/2 | Open | — |
 | theorem 8.13 | thm:indep_loc | Open | — |
 | lemma 8.15 | lem:rm_geod | Verified for both extremes. The intermediate values of an extreme segment are defined by extremality in metric composition. | StationaryHorizon.escape_event, EscapeEvent.bracket_direction, BusemannEvent.last_common, EscapeEvent.split_segment |
