@@ -11,7 +11,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma 3.2 | goal46 | Open | — |
 | theorem 4.1 | thm:RV-SIG-thm | Open | — |
 | theorem 4.3 | thm:RV-Buse | Open | — |
-| theorem 5.1 | thm:DL_Buse_summ | Partial. For (vi), deterministic stabilization on a starting line from arbitrarily late equal endpoint increments. The probability statement and construction of the process remain open. | StationaryHorizon.GlobalParabolicBound.cone_estimate, cone_cut, cone_limit |
+| theorem 5.1 | thm:DL_Buse_summ | Partial. For (vi), almost sure exact stabilization for each fixed direction on the time-zero line, uniformly on each compact window and in an open cone. A measurable continuous spatial profile is constructed. Simultaneous space-time and direction results remain open. | StationaryHorizon.GlobalParabolicBound.cone_estimate, landscape_cone_limit, measurable_ray_limit |
 | theorem 5.3 | thm:Buse_dist_intro | Open | — |
 | theorem 5.5 | thm:DLBusedc_description | Open | — |
 | theorem 5.9 | thm:DL_SIG_cons_intro | Open | — |
@@ -136,6 +136,14 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 [Cone.lean](StationaryHorizon/Cone.lean) splits at elapsed time 2T and sums the speed errors geometrically. The estimate holds for every maximizing intermediate point, every u ≥ 2T and all starts and speeds in a fixed box. [ConeCut.lean](StationaryHorizon/ConeCut.lean) expresses the result in terms of slopes from the origin.
 
 [ConeLimit.lean](StationaryHorizon/ConeLimit.lean) reduces exact stabilization to equality of two increments at the endpoints of a spatial window for arbitrarily large T. Every sufficiently distant target in a narrower cone has its maximizing intermediate points between the two comparison endpoints at T. The quadrangle inequality traps all its increments between those of the two reference profiles. Equality at the ends of the window forces equality everywhere in it.
+
+## Fixed-direction limits on a line
+
+[Frequent.lean](StationaryHorizon/Frequent.lean) shows that if a sequence of tests succeeds eventually almost surely on one sample, then along identically distributed observations, some fixed test succeeds arbitrarily late almost surely. For a given test the probability of its success at unbounded times is at least its marginal success probability, by continuity from above on unions of tail events.
+
+[FrequentMatching.lean](StationaryHorizon/FrequentMatching.lean) uses the horizon in the jointly reversed landscape. The test compares the increments at the ends of a window for two directions bracketing the reflected target direction. The spatial window steps and absence of a jump at a fixed direction give eventual success on a stationary sample. Invariance gives identical marginals over slabs from time −T to zero. By B.6 the two maximizing exits eventually straddle the narrower cone. [Matching.lean](StationaryHorizon/Matching.lean) transfers equality to the original landscape. Taking a product with the independent horizon and integrating it out gives a conclusion on the landscape law alone.
+
+[RayLimit.lean](StationaryHorizon/RayLimit.lean) constructs a measurable continuous profile for each deterministic direction. On every compact spatial window it agrees exactly with all centered point-to-point profiles whose destinations are sufficiently far away and lie in a sufficiently narrow random cone. The proof makes no assertion about uniqueness simultaneously for all directions.
 
 ## Lemma B.1
 

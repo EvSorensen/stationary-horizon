@@ -526,3 +526,15 @@ import StationaryHorizon
 #print axioms StationaryHorizon.GlobalParabolicBound.cone_cut
 #print axioms StationaryHorizon.GlobalParabolicBound.cone_comparison
 #print axioms StationaryHorizon.GlobalParabolicBound.cone_limit
+#print axioms StationaryHorizon.frequent_stationary_test
+#print axioms StationaryHorizon.Quadrangle.point_increment
+#print axioms StationaryHorizon.eventual_matching
+#print axioms StationaryHorizon.slab_invariance
+#print axioms StationaryHorizon.flip_preserving
+#print axioms StationaryHorizon.regular_of_law
+#print axioms StationaryHorizon.frequent_matching
+#print axioms StationaryHorizon.landscape_cone_limit
+#print axioms StationaryHorizon.measurable_rayProfile
+#print axioms StationaryHorizon.IsRayLimit.tendsto
+#print axioms StationaryHorizon.ray_limit_exists
+#print axioms StationaryHorizon.measurable_ray_limit

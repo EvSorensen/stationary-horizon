@@ -146,3 +146,8 @@ import StationaryHorizon.Along
 import StationaryHorizon.Cone
 import StationaryHorizon.ConeCut
 import StationaryHorizon.ConeLimit
+import StationaryHorizon.Frequent
+import StationaryHorizon.Matching
+import StationaryHorizon.SlabInvariance
+import StationaryHorizon.FrequentMatching
+import StationaryHorizon.RayLimit

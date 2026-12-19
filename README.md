@@ -150,6 +150,8 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 [Cone.lean](StationaryHorizon/Cone.lean) controls all maximizing intermediate points uniformly in the final time. [ConeLimit.lean](StationaryHorizon/ConeLimit.lean) reduces exact stabilization of increments on a spatial window to an [endpoint comparison](PROGRESS.md#uniform-control-of-intermediate-points).
 
+[RayLimit.lean](StationaryHorizon/RayLimit.lean) constructs the [fixed-direction limit on the time-zero line](PROGRESS.md#fixed-direction-limits-on-a-line) as a measurable continuous profile. The probability-one event can depend on the direction.
+
 ### Landscape symmetries
 
 The [proofs for B.1](PROGRESS.md#lemma-b1) verify space-time shifts, skew stationarity, rescaling and simultaneous reversal of space and time as equalities of laws on the continuous function space. Separate spatial and temporal reflections remain open.
