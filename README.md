@@ -152,6 +152,8 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 [RayLimit.lean](StationaryHorizon/RayLimit.lean) constructs the [fixed-direction limit on the time-zero line](PROGRESS.md#fixed-direction-limits-on-a-line) as a measurable continuous profile. The probability-one event can depend on the direction.
 
+[RayAttraction.lean](StationaryHorizon/RayAttraction.lean) gives eventual exact agreement with the spatial limit for every admissible initial profile. [ReflectedRayLaw.lean](StationaryHorizon/ReflectedRayLaw.lean) identifies the finite-dimensional laws with the horizon in reflected coordinates.
+
 ### Landscape symmetries
 
 The [proofs for B.1](PROGRESS.md#lemma-b1) verify space-time shifts, skew stationarity, rescaling and simultaneous reversal of space and time as equalities of laws on the continuous function space. Separate spatial and temporal reflections remain open.

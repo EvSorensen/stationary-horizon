@@ -11,8 +11,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma 3.2 | goal46 | Open | — |
 | theorem 4.1 | thm:RV-SIG-thm | Open | — |
 | theorem 4.3 | thm:RV-Buse | Open | — |
-| theorem 5.1 | thm:DL_Buse_summ | Partial. For (vi), almost sure exact stabilization for each fixed direction on the time-zero line, uniformly on each compact window and in an open cone. A measurable continuous spatial profile is constructed. Simultaneous space-time and direction results remain open. | StationaryHorizon.GlobalParabolicBound.cone_estimate, landscape_cone_limit, measurable_ray_limit |
-| theorem 5.3 | thm:Buse_dist_intro | Open | — |
+| theorem 5.1 | thm:DL_Buse_summ | Partial. Exact cone stabilization and attraction from any admissible profile on the time-zero line for a fixed direction. Simultaneous space-time and direction results remain open. | StationaryHorizon.GlobalParabolicBound.cone_estimate, landscape_cone_limit, measurable_ray_limit, IsRayLimit.attraction |
+| theorem 5.3 | thm:Buse_dist_intro | Partial. Finite tuples of fixed-direction spatial limits identified in reflected coordinates. | StationaryHorizon.reflected_ray_law |
 | theorem 5.5 | thm:DLBusedc_description | Open | — |
 | theorem 5.9 | thm:DL_SIG_cons_intro | Open | — |
 | lemma 5.12 | lem:DL_horiz_Buse | Open | — |
@@ -144,6 +144,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 [FrequentMatching.lean](StationaryHorizon/FrequentMatching.lean) uses the horizon in the jointly reversed landscape. The test compares the increments at the ends of a window for two directions bracketing the reflected target direction. The spatial window steps and absence of a jump at a fixed direction give eventual success on a stationary sample. Invariance gives identical marginals over slabs from time −T to zero. By B.6 the two maximizing exits eventually straddle the narrower cone. [Matching.lean](StationaryHorizon/Matching.lean) transfers equality to the original landscape. Taking a product with the independent horizon and integrating it out gives a conclusion on the landscape law alone.
 
 [RayLimit.lean](StationaryHorizon/RayLimit.lean) constructs a measurable continuous profile for each deterministic direction. On every compact spatial window it agrees exactly with all centered point-to-point profiles whose destinations are sufficiently far away and lie in a sufficiently narrow random cone. The proof makes no assertion about uniqueness simultaneously for all directions.
+
+[RayAttraction.lean](StationaryHorizon/RayAttraction.lean) uses the backward exit estimate to place every maximizing exit in the cone. Evaluating the two maxima at each other's exits proves exact equality with the limit profile after centering. This argument works simultaneously for all admissible profiles once the direction and the good landscape are fixed. [ReflectedRayLaw.lean](StationaryHorizon/ReflectedRayLaw.lean) applies the result to an independent stationary horizon. For a finite list of deterministic directions d, the limiting profiles evaluated at −x have the joint law of the horizon in directions −d at x.
 
 ## Lemma B.1
 

@@ -151,3 +151,6 @@ import StationaryHorizon.Matching
 import StationaryHorizon.SlabInvariance
 import StationaryHorizon.FrequentMatching
 import StationaryHorizon.RayLimit
+import StationaryHorizon.RayAttraction
+import StationaryHorizon.SpaceReflection
+import StationaryHorizon.ReflectedRayLaw

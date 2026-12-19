@@ -538,3 +538,9 @@ import StationaryHorizon
 #print axioms StationaryHorizon.IsRayLimit.tendsto
 #print axioms StationaryHorizon.ray_limit_exists
 #print axioms StationaryHorizon.measurable_ray_limit
+#print axioms StationaryHorizon.IsRayLimit.attraction
+#print axioms StationaryHorizon.measurable_reverseSpace
+#print axioms StationaryHorizon.measurable_reversePath
+#print axioms StationaryHorizon.reversePath_twice
+#print axioms StationaryHorizon.reverse_brownian
+#print axioms StationaryHorizon.reflected_ray_law
