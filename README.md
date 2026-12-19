@@ -144,6 +144,10 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 [PathConvergence.lean](StationaryHorizon/PathConvergence.lean) deduces weak convergence in the compact-open topology and identifies any stationary path law under these hypotheses. The [topology notes](PROGRESS.md#weak-convergence-in-theorem-21) explain the counterexample to the converse implication about hypograph convergence in Section 2.3.
 
+### Evolution on the direction state space
+
+[StateSpace.lean](StationaryHorizon/StateSpace.lean) proves that Y is Borel in the space of càdlàg paths of continuous profiles. [Markov.lean](StationaryHorizon/Markov.lean) gives the transition law for every finite observation history under the [regularity hypotheses](PROGRESS.md#lemma-31) of the semigroup proof.
+
 ### Direction jumps and spatial agreement
 
 [ExpectedJumps.lean](StationaryHorizon/ExpectedJumps.lean) computes the expected number of jumps by differentiating the probability of a zero gap and counting changes on dyadic grids. [WindowSteps.lean](StationaryHorizon/WindowSteps.lean) and [WindowJumps.lean](StationaryHorizon/WindowJumps.lean) pass from increments to profiles restricted to compact intervals. [Separation.lean](StationaryHorizon/Separation.lean) identifies the interval where any two directions agree. [EdgeJumps.lean](StationaryHorizon/EdgeJumps.lean) finds jumps at both boundaries and proves density of the jump directions. See the [correspondence for D.5(ix)](PROGRESS.md#theorem-d5ix) for the left endpoint convention.

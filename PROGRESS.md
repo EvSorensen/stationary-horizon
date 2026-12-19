@@ -7,7 +7,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem 2.1 | thm:invariance_of_SH | Invariance verified for the directed landscape. Exact local agreement, weak convergence in both spaces and invariant-law uniqueness for arbitrary coupled inputs verified given the global parabolic bound in B.2. | StationaryHorizon.landscape_invariance, landscape_attraction, horizon_invariant_UC, EvolutionVersions.unique |
 | theorem 2.5 | thm:DLSIG_main | Open | — |
 | theorem 2.10 | thm:Split_pts | Open | — |
-| lemma 3.1 | lem:KPZ_preserve_Y | Partial. Deterministic order and direction limits under attainment at integer directions | StationaryHorizon.OrderedFamily.output_mono, StationaryHorizon.OrderedFamily.output_limit |
+| lemma 3.1 | lem:KPZ_preserve_Y | Borel measurability verified. Preservation, semigroup and finite-time Markov identity verified under almost sure landscape regularity, with B.2 tracked separately. | StationaryHorizon.measurableSet_Y, updateY_formula, RegularLandscape.flow, markov_history |
 | lemma 3.2 | goal46 | Open | — |
 | theorem 4.1 | thm:RV-SIG-thm | Open | — |
 | theorem 4.3 | thm:RV-Buse | Open | — |
@@ -120,6 +120,14 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Three-line interchange and deterministic intertwining for all finite tuples | Verified | StationaryHorizon.interchange, StationaryHorizon.intertwining |
 | Remark D.2, Brownian marginals of the finite-direction transform | Verified | StationaryHorizon.brownian_horizon_marginal |
 | Product law preservation by the multiline update | Verified | StationaryHorizon.Burke.preserving, StationaryHorizon.multiline_preserving |
+
+## Lemma 3.1
+
+[StateSpace.lean](StationaryHorizon/StateSpace.lean) reduces the drift tests to rational directions. Pinning and increment order imply that the slopes are increasing in direction on both spatial half-lines. Squeezing between nearby rational directions gives the prescribed limits. Direction zero controls the strict inequalities on the opposite tails. [StateDrift.lean](StationaryHorizon/StateDrift.lean) also checks the finiteness conditions on the limsup and liminf.
+
+[Update.lean](StationaryHorizon/Update.lean) defines a measurable update on Y using a single sheet. [StateUpdate.lean](StationaryHorizon/StateUpdate.lean) proves that it agrees with the centered KPZ formula on the regularity event simultaneously for all states. [Semigroup.lean](StationaryHorizon/Semigroup.lean) uses metric composition and attainment to cancel the centering at an intermediate time.
+
+[History.lean](StationaryHorizon/History.lean) expresses the states at any finite set of ordered observation times as a measurable function of the intervening landscape slabs. Independence of the next slab gives the Markov identity in [Markov.lean](StationaryHorizon/Markov.lean). The joint law of the history and next state is obtained by retaining the history and updating its last state with an independent Airy sheet scaled to the elapsed time.
 
 ## Lemmas B.6 and B.7
 
