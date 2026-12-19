@@ -12,7 +12,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem 4.1 | thm:RV-SIG-thm | Open | — |
 | theorem 4.3 | thm:RV-Buse | Open | — |
 | theorem 5.1 | thm:DL_Buse_summ | Verified. One full-measure event works for all eight parts. The limits in (vi)–(vii) allow arbitrary filters. In (viii) the initial profile is fixed before the time threshold is chosen. | StationaryHorizon.measurable_busemann, busemann_event, BusemannEvent.continuous, BusemannEvent.add, BusemannEvent.compare, BusemannEvent.backward, RationalSteps.compact_stick, BusemannEvent.compact_limit, BusemannEvent.horizontal_limits, BusemannEvent.attraction |
-| theorem 5.3 | thm:Buse_dist_intro | Parts (i) and (iii) verified, including the joint independence for all future directions and the law on the càdlàg path space. Stationarity and mixing in (ii) remain open. | StationaryHorizon.independent_time_cut, busemann_independent, ray_horizon_at, busemann_line, busemann_line_law |
+| theorem 5.3 | thm:Buse_dist_intro | Parts (i) and (iii) verified. In (ii) stationarity holds for every shift and joint mixing holds for every shift with nonzero time component. Purely spatial mixing still depends on B.3. | StationaryHorizon.busemann_independent, busemann_stationary, busemann_time_mixing, MixingAlong.joint, busemann_line, busemann_line_law |
 | theorem 5.5 | thm:DLBusedc_description | Open | — |
 | theorem 5.9 | thm:DL_SIG_cons_intro | Open | — |
 | lemma 5.12 | lem:DL_horiz_Buse | Open | — |
@@ -47,8 +47,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma A.3 | lemma:convergence of maximizers from converging functions | Verified | StationaryHorizon.limit_maximizer |
 | lemma B.1 | lm:landscape_symm | Parts (i), (ii) and (iv) verified. For (iii), simultaneous space-time reversal verified. Separate reflections remain open. | StationaryHorizon.move_value, move_law, flip_value, flip_law, dilate_value, dilate_law |
 | lemma B.2 | lem:Landscape_global_bound | Verified with a measurable random constant and the Euclidean norm in the paper. | StationaryHorizon.landscape_parabolic_bound, parabolic_coordinates, landscape_bound_ae |
-| lemma B.3 | lem:DL_erg_coup | Open | — |
-| lemma B.4 | lm:horiz_shift_mix | Open | — |
+| lemma B.3 | lem:DL_erg_coup | Partial. Proved the uniform small-time barrier and its transfer to approximating fields. The joint Brownian approximation and the excursion comparison remain open. | StationaryHorizon.GlobalParabolicBound.window_barrier, WindowBarrier.eventually_no_excursion, spatial_coupling_of_approximation |
+| lemma B.4 | lm:horiz_shift_mix | Partial. Verified for all shifts escaping in time. The horizontal case is reduced to B.3 for two windows. | StationaryHorizon.landscape_time_mixing, SpatialCoupling.horizontal, SpatialCoupling.mixing |
 | lemma B.5 | lem:DL_crossing_facts | Part (i) is false in the printed generality. Verified with continuous maximizing paths. Parts (ii) and (iii) verified given the quadrangle inequality and attained exits. | StationaryHorizon.folded_not_quadrangle, MetricComposition.quadrangle, Quadrangle.preserve_order, Quadrangle.exit_comparison |
 | lemma B.6 | lem:unq | Verified in both time directions on the full-measure event of B.2, including the forward probability limit. | StationaryHorizon.GlobalParabolicBound.forward_exit, GlobalParabolicBound.backward_exit, forward_exit_probability, landscape_bound_ae |
 | lemma B.7 | lem:dFbd | Verified with an explicit uniform bound | StationaryHorizon.exitEnvelope_deriv, StationaryHorizon.exitEnvelope_bound, StationaryHorizon.exitEnvelope_uniform |

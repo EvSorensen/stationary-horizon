@@ -170,6 +170,10 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 ### Landscape symmetries
 
+[BusemannShift.lean](StationaryHorizon/BusemannShift.lean) proves pathwise covariance for all translations of the signed process. [BusemannStationary.lean](StationaryHorizon/BusemannStationary.lean) gives the joint law on continuous function spaces. For shifts whose time component tends to infinity in absolute value, [LandscapeTimeMixing.lean](StationaryHorizon/LandscapeTimeMixing.lean) and [JointMixing.lean](StationaryHorizon/JointMixing.lean) prove mixing using independence across a time cut and the upstream extension theorem for measures on a generating family.
+
+The remaining horizontal case reduces to the two-window instance of [Dauvergne, Proposition 2.6](https://arxiv.org/pdf/2202.01700#page=8) in [MixingFromCoupling.lean](StationaryHorizon/MixingFromCoupling.lean). The proposed Brownian approximation replaces the Poisson approximation in that reference. [WindowBarrier.lean](StationaryHorizon/WindowBarrier.lean) extends each time interval of length d by d/16 at each end. This keeps both comparison legs away from the time diagonal, so [ExcursionWitness.lean](StationaryHorizon/ExcursionWitness.lean) needs only convergence on time-separated rectangles. [CouplingReduction.lean](StationaryHorizon/CouplingReduction.lean) lists the remaining hypotheses for the coupling.
+
 The [proofs for B.1](PROGRESS.md#lemma-b1) verify space-time shifts, skew stationarity, rescaling and simultaneous reversal of space and time as equalities of laws on the continuous function space. Separate spatial and temporal reflections remain open.
 
 ### Evolution on the direction state space
