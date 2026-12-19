@@ -14,6 +14,10 @@ The Brownian Burke property gives joint invariance for finitely many profiles un
 
 In the thesis notation, the BLPP queues use $G^1$ and the KPZ fixed point uses $G^{\sqrt{2}}$. A profile $G^\sigma_\xi$ has Brownian variance rate $\sigma^2$ and drift $\sigma^2\xi$. Thus the limiting profile in direction $\xi$ has variance rate $2$ and drift $2\xi$.
 
+## Acknowledgment
+
+Evan Sorensen benefited from access to a GPT Pro 200 seat provided by Amol Aggarwal as part of OpenAI’s support for researchers affiliated with the Simons Foundation, and in particular in relation to the Targeted Simons Research Group on Universality of Integrable Systems.
+
 ## Verification scope
 
 The main theorems are verified. The [theorem table](PROGRESS.md) covers **55 results in the BLPP scope**. These comprise 54 complete entries and the needed symmetries from B.1. The separate reflections in B.1(iii), the exponential LPP limits in Lemma 3.2 and Theorem D.4, and Appendix C are outside scope. The table records qualifications for [Lemma 8.4](PROGRESS.md#lemma-84), [Lemma B.5](PROGRESS.md#lemma-b5) and [Theorem D.5](PROGRESS.md#theorem-d5iv).
