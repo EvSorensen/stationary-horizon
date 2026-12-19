@@ -236,6 +236,14 @@ For B.12, [UniqueSegment.lean](StationaryHorizon/UniqueSegment.lean) proves that
 
 The proof of B.14 in [FiniteSlice.lean](StationaryHorizon/FiniteSlice.lean) starts directly with infinitely many distinct crossing positions. It extracts converging endpoints and then converging graphs. Case (i) of B.12 makes the positions eventually identical. This avoids assuming uniqueness at the limiting endpoints as in the opening of the paper's contradiction argument. The terminal time in that paragraph should be u, with t the intermediate time.
 
+### A Brownian reduction of the meeting estimate
+
+At a fixed intermediate time, [IncidentHorizons.lean](StationaryHorizon/IncidentHorizons.lean) constructs independent stationary horizons for the two sides of the time cut. The past one uses joint space-time reversal and the reflection law D.6. The quadrangle inequalities in [SliceComparison.lean](StationaryHorizon/SliceComparison.lean) bound the increments of both kernels in a box by increments from two sufficiently extreme directions. Every geodesic crossing must then be a left record of the sum of the two upper profiles and a right record of the sum of the two lower profiles.
+
+Write the independent input pairs as (a,b) and (c,d), with drifts increasing in each pair. The first upper profile differs from a by the running maximum of b−a, up to a constant. Where b−a attains its past maximum, increments into the record point are bounded above by the increments of b. Off this record set the difference is locally constant. Applying this observation to both pairs in [QueueSites.lean](StationaryHorizon/QueueSites.lean) leaves the following probability estimate. Exclude a point that is simultaneously a local left record of b−a, a local left record of b+c or b+d, and a local right record of a+c. Interchange the two pairs for the other case.
+
+If the estimate holds, nearby candidate crossings maximize the same Brownian sum on a common interval with rational endpoints. Uniqueness and compactness then imply finiteness. [BrownianMeeting.lean](StationaryHorizon/BrownianMeeting.lean) proves the implication from the record estimate to B.10. The estimate remains an explicit hypothesis.
+
 ### Directions and splitting points
 
 [EveryRay.lean](StationaryHorizon/EveryRay.lean) finds the direction of an arbitrary semi-infinite geodesic by a supremum of slopes. A single observation time bounds this supremum, and a comparison at arbitrarily late times gives the lower bound on the limiting speed. [PlanarNull.lean](StationaryHorizon/PlanarNull.lean) proves measurability by projecting the closed equality conditions for two distinct maximizers from a locally compact space. Countability on horizontal lines then yields the null set in [Theorem 2.5](StationaryHorizon/MainGeodesics.lean).
