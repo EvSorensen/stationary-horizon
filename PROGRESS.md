@@ -4,7 +4,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 
 | Result | Source | Status | Lean declaration |
 |---|---|---|---|
-| theorem 2.1 | thm:invariance_of_SH | Partial. Full càdlàg invariance proved at every variance-preserving scale under the stated coupling and quadrangle hypotheses. Identification with the landscape slice, attractiveness and uniqueness remain open | StationaryHorizon.SheetApproximation.stationary_cadlag |
+| theorem 2.1 | thm:invariance_of_SH | Partial. Full càdlàg invariance under sheet approximation and quadrangle hypotheses. Exact local agreement in probability for arbitrary finite tuples given invariance, B.2, slice continuity and the quadrangle inequality. The landscape instantiation, weak convergence and invariant-law uniqueness remain open. | StationaryHorizon.SheetApproximation.stationary_cadlag, StationaryHorizon.HorizonLaws.attractiveness |
 | theorem 2.5 | thm:DLSIG_main | Open | — |
 | theorem 2.10 | thm:Split_pts | Open | — |
 | lemma 3.1 | lem:KPZ_preserve_Y | Partial. Deterministic order and direction limits under attainment at integer directions | StationaryHorizon.OrderedFamily.output_mono, StationaryHorizon.OrderedFamily.output_limit |
@@ -129,6 +129,12 @@ The proof of B.6 treats both signs of the drift together. The two tails admit a 
 [LandscapeNoise.lean](StationaryHorizon/LandscapeNoise.lean) obtains the needed uniform error estimate from the deterministic inequality of B.2. [LinearExit.lean](StationaryHorizon/LinearExit.lean) treats both choices of fixed time endpoint. Continuity of measures from below gives the probability limit without an independence requirement on the input data.
 
 [ExitEnvelope.lean](StationaryHorizon/ExitEnvelope.lean) proves B.7 independently. In the displayed estimate after the derivative, the factor multiplying |x| should be the reciprocal of the square root. With R = √(a²+x²+s²+t²), the proof uses |x|/R ≤ 1. The resulting uniform derivative bound is 8C(t−s)^(−1/6). The B.6 argument above avoids differentiating the envelope.
+
+## Local agreement in Theorem 2.1
+
+[HorizonBasin.lean](StationaryHorizon/HorizonBasin.lean) applies the two-sided Brownian growth theorem to show that each fixed direction satisfies the initial condition hypotheses almost surely. [WindowComparison.lean](StationaryHorizon/WindowComparison.lean) uses the compact step property and continuity at each fixed direction. For any finite list of directions, almost surely each pair of sufficiently close bracketing directions has identical increments over the chosen interval.
+
+[Attractiveness.lean](StationaryHorizon/Attractiveness.lean) applies B.6 and the comparison from B.5 to trap both the given initial profile and its reference horizon between the same two evolutions. When the endpoint increments agree, all centered values agree throughout the interval. [ComparisonProbability.lean](StationaryHorizon/ComparisonProbability.lean) first fixes the bracket width so that the probability of endpoint agreement is high by invariance, then sends time to infinity. The time at which trapping begins can depend on the sample and the width. No independence between the initial profiles and the environment is used.
 
 ## Lemma B.5
 

@@ -399,3 +399,12 @@ import StationaryHorizon
 #print axioms StationaryHorizon.IsUC.finite_value
 #print axioms StationaryHorizon.Quadrangle.preserve_order
 #print axioms StationaryHorizon.GlobalParabolicBound.eventual_order
+#print axioms StationaryHorizon.HorizonLaws.comparison_profile
+#print axioms StationaryHorizon.stationary_comparison
+#print axioms StationaryHorizon.BetweenIncrements.centered
+#print axioms StationaryHorizon.directionRadius_pos
+#print axioms StationaryHorizon.measurableSet_sameEndpoints
+#print axioms StationaryHorizon.HorizonLaws.eventual_endpoints
+#print axioms StationaryHorizon.evolve_sheet
+#print axioms StationaryHorizon.HorizonLaws.eventual_trapping
+#print axioms StationaryHorizon.HorizonLaws.attractiveness

@@ -104,3 +104,7 @@ import StationaryHorizon.TailLimits
 import StationaryHorizon.Drift
 import StationaryHorizon.MetricCrossing
 import StationaryHorizon.ExitOrder
+import StationaryHorizon.HorizonBasin
+import StationaryHorizon.ComparisonProbability
+import StationaryHorizon.WindowComparison
+import StationaryHorizon.Attractiveness

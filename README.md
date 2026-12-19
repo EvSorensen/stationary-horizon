@@ -134,6 +134,10 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 [Evolution.lean](StationaryHorizon/Evolution.lean) proves continuity and attainment on the same event by maximizing a continuous score on the closed hypograph. [Growth.lean](StationaryHorizon/Growth.lean) bounds the height and localizes every maximizing point. [Drift.lean](StationaryHorizon/Drift.lean) proves that evolution preserves the drift conditions of Theorem 2.1.
 
+### Attractiveness
+
+[Attractiveness.lean](StationaryHorizon/Attractiveness.lean) proves the compact-interval equality in probability from invariance and the landscape estimates. The proof allows arbitrary dependence between the initial profiles, the horizon and the landscape, subject to the invariance hypothesis on the horizon evolution. The [proof notes](PROGRESS.md#local-agreement-in-theorem-21) describe how to choose the comparison directions and the observation time.
+
 ### Direction jumps and spatial agreement
 
 [ExpectedJumps.lean](StationaryHorizon/ExpectedJumps.lean) computes the expected number of jumps by differentiating the probability of a zero gap and counting changes on dyadic grids. [WindowSteps.lean](StationaryHorizon/WindowSteps.lean) and [WindowJumps.lean](StationaryHorizon/WindowJumps.lean) pass from increments to profiles restricted to compact intervals. [Separation.lean](StationaryHorizon/Separation.lean) identifies the interval where any two directions agree. [EdgeJumps.lean](StationaryHorizon/EdgeJumps.lean) finds jumps at both boundaries and proves density of the jump directions. See the [correspondence for D.5(ix)](PROGRESS.md#theorem-d5ix) for the left endpoint convention.
