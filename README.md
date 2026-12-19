@@ -146,6 +146,10 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 [PathConvergence.lean](StationaryHorizon/PathConvergence.lean) deduces weak convergence in the compact-open topology and identifies any stationary path law under these hypotheses. The [topology notes](PROGRESS.md#weak-convergence-in-theorem-21) explain the counterexample to the converse implication about hypograph convergence in Section 2.3.
 
+### Towards Busemann limits
+
+[Cone.lean](StationaryHorizon/Cone.lean) controls all maximizing intermediate points uniformly in the final time. [ConeLimit.lean](StationaryHorizon/ConeLimit.lean) reduces exact stabilization of increments on a spatial window to an [endpoint comparison](PROGRESS.md#uniform-control-of-intermediate-points).
+
 ### Landscape symmetries
 
 The [proofs for B.1](PROGRESS.md#lemma-b1) verify space-time shifts, skew stationarity, rescaling and simultaneous reversal of space and time as equalities of laws on the continuous function space. Separate spatial and temporal reflections remain open.

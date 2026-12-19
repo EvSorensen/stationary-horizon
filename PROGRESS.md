@@ -11,7 +11,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma 3.2 | goal46 | Open | — |
 | theorem 4.1 | thm:RV-SIG-thm | Open | — |
 | theorem 4.3 | thm:RV-Buse | Open | — |
-| theorem 5.1 | thm:DL_Buse_summ | Open | — |
+| theorem 5.1 | thm:DL_Buse_summ | Partial. For (vi), deterministic stabilization on a starting line from arbitrarily late equal endpoint increments. The probability statement and construction of the process remain open. | StationaryHorizon.GlobalParabolicBound.cone_estimate, cone_cut, cone_limit |
 | theorem 5.3 | thm:Buse_dist_intro | Open | — |
 | theorem 5.5 | thm:DLBusedc_description | Open | — |
 | theorem 5.9 | thm:DL_SIG_cons_intro | Open | — |
@@ -128,6 +128,14 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 [Update.lean](StationaryHorizon/Update.lean) defines a measurable update on Y using a single sheet. [StateUpdate.lean](StationaryHorizon/StateUpdate.lean) proves that it agrees with the centered KPZ formula on the regularity event simultaneously for all states. [Semigroup.lean](StationaryHorizon/Semigroup.lean) uses metric composition and attainment to cancel the centering at an intermediate time.
 
 [History.lean](StationaryHorizon/History.lean) expresses the states at any finite set of ordered observation times as a measurable function of the intervening landscape slabs. Independence of the next slab gives the Markov identity in [Markov.lean](StationaryHorizon/Markov.lean). The joint law of the history and next state is obtained by retaining the history and updating its last state with an independent Airy sheet scaled to the elapsed time.
+
+## Uniform control of intermediate points
+
+[ConeNoise.lean](StationaryHorizon/ConeNoise.lean) and [ConeEnergy.lean](StationaryHorizon/ConeEnergy.lean) compare the quadratic cost of leaving the straight line to the error from B.2. For a target of speed v at elapsed time u between 2T and 4T, a maximizing intermediate point of speed v+w at T incurs an excess cost of at least T w². The three errors together are bounded by a constant times T^(5/6)(1+|w|). Thus |w| is at most a constant times T^(−1/12).
+
+[Cone.lean](StationaryHorizon/Cone.lean) splits at elapsed time 2T and sums the speed errors geometrically. The estimate holds for every maximizing intermediate point, every u ≥ 2T and all starts and speeds in a fixed box. [ConeCut.lean](StationaryHorizon/ConeCut.lean) expresses the result in terms of slopes from the origin.
+
+[ConeLimit.lean](StationaryHorizon/ConeLimit.lean) reduces exact stabilization to equality of two increments at the endpoints of a spatial window for arbitrarily large T. Every sufficiently distant target in a narrower cone has its maximizing intermediate points between the two comparison endpoints at T. The quadrangle inequality traps all its increments between those of the two reference profiles. Equality at the ends of the window forces equality everywhere in it.
 
 ## Lemma B.1
 

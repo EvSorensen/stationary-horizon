@@ -513,3 +513,16 @@ import StationaryHorizon
 #print axioms StationaryHorizon.dilate_metric
 #print axioms StationaryHorizon.dilate_sheet
 #print axioms StationaryHorizon.dilate_law
+#print axioms StationaryHorizon.GlobalParabolicBound.box_noise
+#print axioms StationaryHorizon.cone_box
+#print axioms StationaryHorizon.cone_energy
+#print axioms StationaryHorizon.cone_speed
+#print axioms StationaryHorizon.GlobalParabolicBound.cone_step
+#print axioms StationaryHorizon.MetricComposition.triangle
+#print axioms StationaryHorizon.MetricComposition.along
+#print axioms StationaryHorizon.Along.split
+#print axioms StationaryHorizon.Along.speed_step
+#print axioms StationaryHorizon.GlobalParabolicBound.cone_estimate
+#print axioms StationaryHorizon.GlobalParabolicBound.cone_cut
+#print axioms StationaryHorizon.GlobalParabolicBound.cone_comparison
+#print axioms StationaryHorizon.GlobalParabolicBound.cone_limit

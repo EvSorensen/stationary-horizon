@@ -140,3 +140,9 @@ import StationaryHorizon.Move
 import StationaryHorizon.MoveLaw
 import StationaryHorizon.Dilate
 import StationaryHorizon.DilateLaw
+import StationaryHorizon.ConeNoise
+import StationaryHorizon.ConeEnergy
+import StationaryHorizon.Along
+import StationaryHorizon.Cone
+import StationaryHorizon.ConeCut
+import StationaryHorizon.ConeLimit
