@@ -146,6 +146,12 @@ For [Appendix C](PROGRESS.md#lattice-last-passage), [GridWeight.lean](Stationary
 
 [GridScan.lean](StationaryHorizon/GridScan.lean) visits finitely many sites ending at a fixed cut. Each visit preserves the joint product law on two entire rows and an independent sojourn time. The strong law in [GridMean.lean](StationaryHorizon/GridMean.lean) makes the initial contribution and all sufficiently distant candidates smaller than the final service time. This proves exact eventual agreement at every fixed site in [LatticeCut.lean](StationaryHorizon/LatticeCut.lean). [GridBurke.lean](StationaryHorizon/GridBurke.lean) passes to this limit, then moves the cut to the right to identify the full departure and residual service rows.
 
+### Quadrant coupling
+
+[GridLayer.lean](StationaryHorizon/GridLayer.lean) updates a boundary row using successive fresh bulk rows. The joint Burke law keeps the next input independent of all future rows. [GridRegular.lean](StationaryHorizon/GridRegular.lean) proves simultaneous attainment of the half-plane maxima and absence of ties between predecessor heights. For each site, the incoming vertical increment at the previous column and the horizontal increment into its column are independent, with atomless laws.
+
+For Lemma C.3, [GridStack.lean](StationaryHorizon/GridStack.lean) uses the Burke law at a fixed cut. One auxiliary coordinate per row is replaced by the actual vertical increment on the cut. All weights strictly to its right remain unchanged. [QuadrantInput.lean](StationaryHorizon/QuadrantInput.lean) passes to the limit and removes the unused auxiliary inputs. [GridAxes.lean](StationaryHorizon/GridAxes.lean) identifies the partial sums on both axes. [QuadrantCoupling.lean](StationaryHorizon/QuadrantCoupling.lean) compares actual lists of sites, tracing each maximizing path back from its endpoint to the first boundary site.
+
 ### Long-time exit points
 
 [MetricCrossing.lean](StationaryHorizon/MetricCrossing.lean) and [FoldedComparison.lean](StationaryHorizon/FoldedComparison.lean) check counterexamples to all three parts of [Lemma B.5](PROGRESS.md#lemma-b5). Continuous maximizing paths imply the quadrangle inequality. [ExitOrder.lean](StationaryHorizon/ExitOrder.lean) uses it to compare increments and order the outputs of profiles with distinct asymptotic speeds.

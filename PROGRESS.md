@@ -60,8 +60,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma B.14 | lem:geod_pp | Verified on one event for every triple of times and every compact set of endpoint positions. | StationaryHorizon.geometry_event, finite_slice, MeetingBound.approximants |
 | lemma C.1 | lem:output_of_queue | Verified at every cut. The product law also retains the residual services, and passing to the right limit gives two complete independent rows. | StationaryHorizon.exp_burke_cut, exp_burke_pair, exp_grid_stable, grid_scan_forget, grid_scan_law, grid_cell_law |
 | lemma C.2 | lem:D_and_LPP_bd | Verified pathwise for arbitrary real weights and boundary values with finite passage suprema. | StationaryHorizon.lattice_queue, GridFinite.variational, GridFinite.departures, GridFinite.sojourn |
-| lemma C.3 | lemma:LPP_coupling | Open | — |
-| lemma C.4 | lemma:quad_exit_pt | Open | — |
+| lemma C.3 | lemma:LPP_coupling | Verified. The projected boundaries and interior have the joint product law. The unique maximizing paths agree inside the quadrant, simultaneously for all origins on the boundary and all interior endpoints. | StationaryHorizon.quadrant_coupling, quadrant_input_law, quadrant_axes, grid_regular_ae, GridRegular.coupled, GridWalk.crop |
+| lemma C.4 | lemma:quad_exit_pt | Open for the corrected range. The uniform statement for all positive b is false even for (C.11), as verified at rate 1/2. | StationaryHorizon.vertical_not_uniform_cubic, vertical_lower_bound, tall_boundary_mass |
 | lemma C.5 | lemma:line_exit_pt | Open | — |
 | theorem C.6 | thm:conv_to_DL | Open | — |
 | theorem C.7 | thm:mu_invariant | Open | — |
@@ -206,6 +206,12 @@ The equivalence of topologies stated after (2.2) in [Section 2.3](https://arxiv.
 ## Lattice last passage
 
 [GridWeight.lean](StationaryHorizon/GridWeight.lean) describes a path by its last upward step and its remaining horizontal segment. Each visited bulk vertex contributes once. The set of path scores between given endpoints is finite, and taking the supremum over all boundary paths agrees with first maximizing between fixed endpoints. [LatticeQueue.lean](StationaryHorizon/LatticeQueue.lean) subtracts the arrival time from each candidate score in (202). This cancels the arbitrary additive constant in the potential. Extending paths by a final row gives one inequality for the supremum, and splitting paths at the same row gives the other. No choice of maximizing path is needed in C.2.
+
+## Lemma C.4
+
+[The printed quantifiers](https://arxiv.org/pdf/2203.13242#page=60) allow arbitrarily large b at fixed N. In (C.10) the resulting horizontal coordinate can be negative. In (C.11) the endpoint remains in the quadrant, but the claimed bound still fails. [QuadValue.lean](StationaryHorizon/QuadValue.lean) traces the maximizing predecessors to an axis. In [TallBoundary.lean](StationaryHorizon/TallBoundary.lean) take rate 1/2 in a rectangle of width m and height n. Require all horizontal and bulk weights to be between zero and four and each vertical boundary weight to exceed 4(m+n). This event has probability at least exp(−2n²−(3n+1)m). [VerticalLower.lean](StationaryHorizon/VerticalLower.lean) shows that every horizontal start then loses. At fixed N the width in (C.11) grows only linearly in b. [NoCubic.lean](StationaryHorizon/NoCubic.lean) checks the contradiction for every integer N ≥ 4 and every positive C with the floors intact.
+
+[Emrah, Janjigian and Seppäläinen, Proposition 3.3](https://arxiv.org/pdf/2105.09402#page=17) give bounds in terms of the distance from the characteristic parameter in a fixed cone of endpoint directions. The fixed-displacement limit in C.5 only needs the corresponding estimate for sufficiently large N depending on the displacement.
 
 ## Theorem C.6
 
