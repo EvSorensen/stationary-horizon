@@ -80,3 +80,12 @@ import StationaryHorizon.InputHalves
 import StationaryHorizon.HorizonGap
 import StationaryHorizon.JumpLocations
 import StationaryHorizon.StepFunctions
+import StationaryHorizon.HorizonChanges
+import StationaryHorizon.ExpectedJumps
+import StationaryHorizon.WindowSteps
+import StationaryHorizon.JumpStats
+import StationaryHorizon.WindowJumps
+import StationaryHorizon.SomeScale
+import StationaryHorizon.Separation
+import StationaryHorizon.JumpCover
+import StationaryHorizon.EdgeJumps

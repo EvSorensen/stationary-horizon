@@ -67,7 +67,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem C.7 | thm:mu_invariant | Open | — |
 | theorem C.8 | thm:exp_Buse_dist | Open | — |
 | theorem D.4 | thm:conv_to_SH | Open | — |
-| theorem D.5 | thm:SH10 | Partial. Items (i)–(iv) proved with a [correction to (iv)](#theorem-d5iv). In (vii) monotonicity and divergence hold simultaneously for all x < y. The jump structure and remaining items are open | StationaryHorizon.HorizonLaws.fixed_direction, StationaryHorizon.HorizonLaws.scaling, StationaryHorizon.HorizonLaws.spatial_stationarity, StationaryHorizon.HorizonLaws.gap_event, StationaryHorizon.HorizonLaws.gap_cdf, StationaryHorizon.printedIncrementCDF_negative, StationaryHorizon.HorizonLaws.all_increment_limits |
+| theorem D.5 | thm:SH10 | Verified with [corrected (iv)](#theorem-d5iv) and [strengthened (ix)](#theorem-d5ix). The statements in (vi)–(ix) hold simultaneously by finite intersection of their full-measure events. | StationaryHorizon.HorizonLaws.fixed_direction, scaling, spatial_stationarity, gap_event, gap_cdf, expected_jumps, all_finite_windows, all_window_steps, all_window_jump_counts, no_fixed_window_jump, expected_window_jumps, all_increment_limits, all_jump_counts, all_equality_intervals, all_edge_jumps, dense_jumps |
 | corollary D.6 | cor:SH_reflect | Open | — |
 
 ## Supporting results for the BLPP proof
@@ -113,7 +113,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | Existence of the stationary horizon with the prescribed finite-dimensional distributions | Verified via projective extension and càdlàg modification | StationaryHorizon.horizon_projective, StationaryHorizon.horizon_process_exists, StationaryHorizon.HorizonLaws.cadlag_modification, StationaryHorizon.cadlag_horizon_exists |
 | Uniqueness in law of the càdlàg realization, including on different probability spaces | Verified | StationaryHorizon.HorizonLaws.finite_unique, StationaryHorizon.HorizonLaws.unique |
 | Brownian path law under a constant drift up to time T | Verified from the one-coordinate chamber kernel | StationaryHorizon.segment_tilt, StationaryHorizon.drift_event |
-| D.5(v)–(vi), analytic rate and finite-range criterion | Verified for monotone right-continuous processes with the stated small-interval rate. The horizon application and identification of the count with the jump set remain open | StationaryHorizon.zeroGap_rate, StationaryHorizon.grid_stabilizes, StationaryHorizon.expected_totalChanges, StationaryHorizon.finite_range_of_change_rate |
+| D.5(v)–(vi), analytic rate and finite-range criterion | Verified, including the identification of the count with the jump set and the application to the stationary horizon | StationaryHorizon.zeroGap_rate, StationaryHorizon.grid_stabilizes, StationaryHorizon.expected_totalChanges, StationaryHorizon.finite_range_of_change_rate, StationaryHorizon.totalChanges_ncard, StationaryHorizon.HorizonLaws.expected_jumps |
 | Identification at every fixed direction of the rational right limit with the original profile | Verified | StationaryHorizon.HorizonLaws.right_law, StationaryHorizon.HorizonLaws.right_eq |
 | Marginal law reduction to pairwise Burke for independent inputs | Verified | StationaryHorizon.horizon_marginal |
 | Three-line interchange and deterministic intertwining for all finite tuples | Verified | StationaryHorizon.interchange, StationaryHorizon.intertwining |
@@ -153,3 +153,21 @@ For a monotone right-continuous process X, suppose the probability of different 
 [JumpRate.lean](StationaryHorizon/JumpRate.lean) verifies that this limit is 2√(t/π) for q(h) = 1 − F(0;h,t). For the interval [x,y], t = 2(y − x), which gives the constant in item (v).
 
 [JumpLocations.lean](StationaryHorizon/JumpLocations.lean) proves that each value of a nondecreasing right-continuous function after the first is attained first at a distinct rise. For finite range these rises are precisely the strict jumps from the left limit, and their number equals the limiting grid count. [StepFunctions.lean](StationaryHorizon/StepFunctions.lean) gives local constancy on both sides of any point of a càdlàg function with finite range on compact intervals.
+
+[HorizonChanges.lean](StationaryHorizon/HorizonChanges.lean) applies the criterion using spatial stationarity and the zero-gap probability in (iv). [ExpectedJumps.lean](StationaryHorizon/ExpectedJumps.lean) proves the expected cardinality on the open direction interval. The dyadic count includes its right endpoint, where (i) ensures there is almost surely no jump.
+
+## Theorem D.5(vi)–(vii)
+
+[WindowSteps.lean](StationaryHorizon/WindowSteps.lean) restricts the paths to each centered compact window. Ordered increments and pinning show that the endpoint increment determines the restricted profile within this family. Countably many integer windows and direction intervals therefore suffice to prove finiteness of the range on all compact intervals on one event. The left and right profiles are each attained throughout a one-sided neighborhood, uniformly on each spatial compact.
+
+[JumpStats.lean](StationaryHorizon/JumpStats.lean) and [WindowJumps.lean](StationaryHorizon/WindowJumps.lean) identify the jumps of the restricted path with those of its endpoint increment. This transfers (v) and yields local finiteness and countability. Divergence gives infinitely many jumps. The exceptional null set for the absence of a jump at a fixed direction can depend on that direction.
+
+## Theorem D.5(viii)
+
+[SomeScale.lean](StationaryHorizon/SomeScale.lean) converts a statement that holds eventually for a sequence of direction spacings on a fixed spatial window into existence of a spatial scale at a fixed direction spacing. Only equality in law at each scale is needed. [Separation.lean](StationaryHorizon/Separation.lean) applies this twice. Local constancy near direction zero gives agreement on a neighborhood of the origin. Divergence gives strict separation at some point on either side. Outer rational direction pairs transfer agreement to every real pair, and inner pairs transfer separation. The zero set of the continuous monotone difference is then a closed bounded interval containing zero in its interior.
+
+## Theorem D.5(ix)
+
+The left-hand equality in the preprint uses [−S₁,0] with S₁ < 0, so the interval is empty. [EdgeJumps.lean](StationaryHorizon/EdgeJumps.lean) proves the stronger assertion on [S₁,0]. Both witnessing directions lie in (α,β].
+
+By [JumpCover.lean](StationaryHorizon/JumpCover.lean), strict separation outside the interval forces a jump in the corresponding increment between α and β. Take a window extending one unit beyond an endpoint. There are only finitely many jump directions in this window, so one of them witnesses separation arbitrarily close to the endpoint. Monotonicity propagates this strict inequality to every point farther out on that side. The jump vanishes throughout the interval of agreement. Applying this to a smaller direction interval inside any given open interval proves density.
