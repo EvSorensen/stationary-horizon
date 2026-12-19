@@ -1,12 +1,18 @@
 # Stationary horizon
 
-Lean 4 formalization of [Busani, Seppäläinen and Sorensen](https://arxiv.org/abs/2203.13242) using Brownian last-passage percolation (BLPP). [PROGRESS.md](PROGRESS.md) maps the paper's results to Lean declarations and records corrections to the source.
+Lean 4 formalization of [*The stationary horizon and semi-infinite geodesics in the directed landscape*](https://arxiv.org/abs/2203.13242) by Busani, Seppäläinen and Sorensen.
+
+## How the proof differs from the paper
+
+**The paper uses convergence of exponential last-passage percolation (LPP) to the directed landscape.** In [Section 3](https://arxiv.org/pdf/2203.13242#page=11), the authors use stationary exponential queues and convergence of the rescaled exponential Busemann process to the stationary horizon to prove KPZ fixed point invariance in Theorem 2.1.
+
+**This formalization uses Brownian last-passage percolation (BLPP).** We follow the alternative proof and conventions of Chapter 3 of [Evan Sorensen’s thesis](https://arxiv.org/abs/2306.09584). The Brownian Burke property gives joint invariance for finitely many profiles under BLPP. We then localize the exit points and use convergence of BLPP to the directed landscape to pass invariance to the KPZ fixed point.
+
+In the thesis notation, the BLPP queues use $G^1$ and the KPZ fixed point uses $G^{\sqrt{2}}$. A profile $G^\sigma_\xi$ has Brownian variance rate $\sigma^2$ and drift $\sigma^2\xi$. Thus the limiting profile in direction $\xi$ has variance rate $2$ and drift $2\xi$.
+
+## Verification scope
 
 The main theorems are verified. The [theorem table](PROGRESS.md) covers **55 results in the BLPP scope**. These comprise 54 complete entries and the needed symmetries from B.1. The separate reflections in B.1(iii), the exponential LPP limits in Lemma 3.2 and Theorem D.4, and Appendix C are outside scope. The table records qualifications for [Lemma 8.4](PROGRESS.md#lemma-84), [Lemma B.5](PROGRESS.md#lemma-b5) and [Theorem D.5](PROGRESS.md#theorem-d5iv).
-
-## Proof route
-
-The stationary horizon couples two-sided Brownian profiles indexed by drift. The first main target is preservation of their joint law after KPZ evolution and recentering at zero. Following [Sorensen, Chapter 3](https://arxiv.org/abs/2306.09584), use Brownian queues, exact multi-type BLPP invariance, exit localization and convergence on compact sets. This avoids needing exponential initial-data convergence in the invariance argument. Later steps identify the global Busemann process and analyze the geodesics it determines.
 
 **Theorem 2.1** is verified in [Main.lean](StationaryHorizon/Main.lean) as `StationaryHorizon.stationary_horizon`. The proof covers invariance, attractiveness and uniqueness. [LandscapeBound.lean](StationaryHorizon/LandscapeBound.lean) derives the global estimate of Lemma B.2 from the directed landscape law. Theorems 5.1, 5.3 and 5.5 give the global Busemann construction, its law and the description of its discontinuities. Theorem 5.9 constructs semi-infinite geodesics. Section 6 and Theorems 7.1 and 7.3 give their ordering, uniqueness, coalescence and classification.
 
