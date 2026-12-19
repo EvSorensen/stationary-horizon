@@ -134,3 +134,9 @@ import StationaryHorizon.Markov
 import StationaryHorizon.LandscapeBound
 import StationaryHorizon.Main
 import StationaryHorizon.DirectionStationarity
+import StationaryHorizon.LandscapeTransport
+import StationaryHorizon.Flip
+import StationaryHorizon.Move
+import StationaryHorizon.MoveLaw
+import StationaryHorizon.Dilate
+import StationaryHorizon.DilateLaw

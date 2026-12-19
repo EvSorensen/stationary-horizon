@@ -45,7 +45,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma A.1 | lemma:max_monotonicity | Verified | StationaryHorizon.extremal_maximizers, StationaryHorizon.maximizer_order |
 | lemma A.2 | lem:ext_mont | Verified | StationaryHorizon.increment_gap |
 | lemma A.3 | lemma:convergence of maximizers from converging functions | Verified | StationaryHorizon.limit_maximizer |
-| lemma B.1 | lm:landscape_symm | Open | — |
+| lemma B.1 | lm:landscape_symm | Parts (i), (ii) and (iv) verified. For (iii), simultaneous space-time reversal verified. Separate reflections remain open. | StationaryHorizon.move_value, move_law, flip_value, flip_law, dilate_value, dilate_law |
 | lemma B.2 | lem:Landscape_global_bound | Verified with a measurable random constant and the Euclidean norm in the paper. | StationaryHorizon.landscape_parabolic_bound, parabolic_coordinates, landscape_bound_ae |
 | lemma B.3 | lem:DL_erg_coup | Open | — |
 | lemma B.4 | lm:horiz_shift_mix | Open | — |
@@ -128,6 +128,12 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 [Update.lean](StationaryHorizon/Update.lean) defines a measurable update on Y using a single sheet. [StateUpdate.lean](StationaryHorizon/StateUpdate.lean) proves that it agrees with the centered KPZ formula on the regularity event simultaneously for all states. [Semigroup.lean](StationaryHorizon/Semigroup.lean) uses metric composition and attainment to cancel the centering at an intermediate time.
 
 [History.lean](StationaryHorizon/History.lean) expresses the states at any finite set of ordered observation times as a measurable function of the intervening landscape slabs. Independence of the next slab gives the Markov identity in [Markov.lean](StationaryHorizon/Markov.lean). The joint law of the history and next state is obtained by retaining the history and updating its last state with an independent Airy sheet scaled to the elapsed time.
+
+## Lemma B.1
+
+[LandscapeTransport.lean](StationaryHorizon/LandscapeTransport.lean) checks the three defining properties of the transformed law. Slab marginals follow from sheet symmetries. Disjoint intervals have disjoint images, so their transformed slabs remain independent. Attained composition is transported on a single event. Uniqueness identifies the full landscape law.
+
+[MoveLaw.lean](StationaryHorizon/MoveLaw.lean) takes (x,s) to (x+a+cs,s+b), with the additive correction 2c(y−x)+c²(t−s). [DilateLaw.lean](StationaryHorizon/DilateLaw.lean) rescales space by 1/q², time by 1/q³ and heights by q for q positive. [Flip.lean](StationaryHorizon/Flip.lean) uses the sheet symmetry (x,y) ↦ (−y,−x). This only yields the composition of the two reflections in (iii).
 
 ## Lemma B.2 and Theorem 2.1
 
