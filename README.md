@@ -158,6 +158,8 @@ The last exponential in Theorem D.5(iv) needs the denominator 16x. The [derivati
 
 [RayAttraction.lean](StationaryHorizon/RayAttraction.lean) gives eventual exact agreement with the spatial limit for every admissible initial profile. [ReflectedRayLaw.lean](StationaryHorizon/ReflectedRayLaw.lean) identifies the finite-dimensional laws with the horizon in reflected coordinates.
 
+[RayHorizon.lean](StationaryHorizon/RayHorizon.lean) removes the reflection and constructs a measurable càdlàg version of the spatial limits with the stationary horizon law. [LineLimit.lean](StationaryHorizon/LineLimit.lean) transfers the result to each deterministic time and translates the cone estimate into absolute coordinates. The direction must be fixed before taking the full-measure event for exact stabilization.
+
 ### Landscape symmetries
 
 The [proofs for B.1](PROGRESS.md#lemma-b1) verify space-time shifts, skew stationarity, rescaling and simultaneous reversal of space and time as equalities of laws on the continuous function space. Separate spatial and temporal reflections remain open.

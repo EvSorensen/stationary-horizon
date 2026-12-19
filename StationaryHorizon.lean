@@ -163,3 +163,6 @@ import StationaryHorizon.BrownianPair
 import StationaryHorizon.RecoveryLaw
 import StationaryHorizon.ProfileReflection
 import StationaryHorizon.HorizonReflection
+import StationaryHorizon.CadlagReflection
+import StationaryHorizon.RayHorizon
+import StationaryHorizon.LineLimit

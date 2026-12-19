@@ -574,3 +574,12 @@ import StationaryHorizon
 #print axioms StationaryHorizon.HorizonLaws.reflect
 #print axioms StationaryHorizon.pin_reverse
 #print axioms StationaryHorizon.pin_reverse_twice
+#print axioms StationaryHorizon.HorizonLaws.reflection
+#print axioms StationaryHorizon.IsRayLimit.zero
+#print axioms StationaryHorizon.ray_horizon_laws
+#print axioms StationaryHorizon.ray_horizon
+#print axioms StationaryHorizon.cone_coordinate_change
+#print axioms StationaryHorizon.time_preserving
+#print axioms StationaryHorizon.time_value
+#print axioms StationaryHorizon.IsRayLimit.line
+#print axioms StationaryHorizon.ray_horizon_at

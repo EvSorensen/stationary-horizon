@@ -11,8 +11,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | lemma 3.2 | goal46 | Open | — |
 | theorem 4.1 | thm:RV-SIG-thm | Open | — |
 | theorem 4.3 | thm:RV-Buse | Open | — |
-| theorem 5.1 | thm:DL_Buse_summ | Partial. Exact cone stabilization and attraction from any admissible profile on the time-zero line for a fixed direction. Simultaneous space-time and direction results remain open. | StationaryHorizon.GlobalParabolicBound.cone_estimate, landscape_cone_limit, measurable_ray_limit, IsRayLimit.attraction |
-| theorem 5.3 | thm:Buse_dist_intro | Partial. Finite tuples of fixed-direction spatial limits identified in reflected coordinates. | StationaryHorizon.reflected_ray_law |
+| theorem 5.1 | thm:DL_Buse_summ | Partial. Exact cone stabilization on each deterministic time line for each fixed direction, and attraction from any admissible profile at time zero. Simultaneous space-time and direction results remain open. | StationaryHorizon.GlobalParabolicBound.cone_estimate, landscape_cone_limit, measurable_ray_limit, IsRayLimit.attraction, ray_horizon_at |
+| theorem 5.3 | thm:Buse_dist_intro | Partial. At each deterministic time the fixed-direction spatial limits admit a measurable càdlàg version with the stationary horizon law. The identification with the global signed process remains open. | StationaryHorizon.reflected_ray_law, ray_horizon_laws, ray_horizon, ray_horizon_at |
 | theorem 5.5 | thm:DLBusedc_description | Open | — |
 | theorem 5.9 | thm:DL_SIG_cons_intro | Open | — |
 | lemma 5.12 | lem:DL_horiz_Buse | Open | — |
@@ -68,7 +68,7 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 | theorem C.8 | thm:exp_Buse_dist | Open | — |
 | theorem D.4 | thm:conv_to_SH | Open | — |
 | theorem D.5 | thm:SH10 | Verified with [corrected (iv)](#theorem-d5iv) and [strengthened (ix)](#theorem-d5ix). The statements in (vi)–(ix) hold simultaneously by finite intersection of their full-measure events. | StationaryHorizon.HorizonLaws.fixed_direction, scaling, spatial_stationarity, gap_event, gap_cdf, expected_jumps, all_finite_windows, all_window_steps, all_window_jump_counts, no_fixed_window_jump, expected_window_jumps, all_increment_limits, all_jump_counts, all_equality_intervals, all_edge_jumps, dense_jumps |
-| corollary D.6 | cor:SH_reflect | Open | — |
+| corollary D.6 | cor:SH_reflect | Verified on the càdlàg path space, with the left limit at the negated direction. | StationaryHorizon.HorizonLaws.reflect, HorizonLaws.reflection |
 
 ## Supporting results for the BLPP proof
 
@@ -138,6 +138,8 @@ The numbering follows arXiv 2203.13242, including shared counters for definition
 [ConeLimit.lean](StationaryHorizon/ConeLimit.lean) reduces exact stabilization to equality of two increments at the endpoints of a spatial window for arbitrarily large T. Every sufficiently distant target in a narrower cone has its maximizing intermediate points between the two comparison endpoints at T. The quadrangle inequality traps all its increments between those of the two reference profiles. Equality at the ends of the window forces equality everywhere in it.
 
 ## Reflection of the stationary horizon
+
+[CadlagReflection.lean](StationaryHorizon/CadlagReflection.lean) takes a càdlàg modification of the reflected finite-dimensional process. Agreement on the rational directions extends by right continuity to the reflection of the original left limits on one full-measure event.
 
 [QueueInverse.lean](StationaryHorizon/QueueInverse.lean) reflects the two outputs of a queue and swaps their order. Running the queue again recovers the reflected inputs in reverse order. At the first future crossing of the old maximum, the reflected gap attains its maximum. This gives the inverse formula directly.
 
