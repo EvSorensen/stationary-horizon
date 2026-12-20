@@ -1,4 +1,8 @@
-import StationaryHorizon.SheetTransfer
+module
+
+public import StationaryHorizon.SheetTransfer
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory PathLaws PathLaws.Queues
 

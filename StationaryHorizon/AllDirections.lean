@@ -1,6 +1,10 @@
-import StationaryHorizon.SheetCadlag
-import StationaryHorizon.FamilyOrder
-import StationaryHorizon.TimeSlice
+module
+
+public import StationaryHorizon.SheetCadlag
+public import StationaryHorizon.FamilyOrder
+public import StationaryHorizon.TimeSlice
+
+@[expose] public section
 
 open Filter Set MeasureTheory ProbabilityTheory PathLaws PathLaws.DL PathLaws.Queues PathLaws.Cadlag
 

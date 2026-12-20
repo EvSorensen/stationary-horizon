@@ -1,5 +1,9 @@
-import StationaryHorizon.ProfileScaling
-import Mathlib.Topology.Order.Cadlag
+module
+
+public import StationaryHorizon.ProfileScaling
+public import Mathlib.Topology.Order.Cadlag
+
+@[expose] public section
 
 open MeasureTheory MeasureTheory.Measure ProbabilityTheory PathLaws PathLaws.Queues Filter Set
 open scoped Topology

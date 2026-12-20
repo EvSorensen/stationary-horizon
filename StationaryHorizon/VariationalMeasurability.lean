@@ -1,4 +1,8 @@
-import StationaryHorizon.SheetContinuity
+module
+
+public import StationaryHorizon.SheetContinuity
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory PathLaws PathLaws.Queues Set
 

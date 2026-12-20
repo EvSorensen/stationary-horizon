@@ -1,0 +1,6 @@
+{
+  "challenge_module": "HorizonChallenge",
+  "solution_module": "HorizonSolution",
+  "theorem_names": ["HorizonRegistry.stationary_horizon_invariance"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

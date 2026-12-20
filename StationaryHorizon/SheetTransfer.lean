@@ -1,5 +1,9 @@
-import StationaryHorizon.JointPath
-import StationaryHorizon.VariationalMeasurability
+module
+
+public import StationaryHorizon.JointPath
+public import StationaryHorizon.VariationalMeasurability
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory PathLaws PathLaws.Queues Set
 

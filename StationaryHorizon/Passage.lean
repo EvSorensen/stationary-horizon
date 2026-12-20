@@ -1,5 +1,9 @@
-import StationaryHorizon.Crossing
-import PathLaws.LastPassage.FiniteAdjacentRowSeam
+module
+
+public import StationaryHorizon.Crossing
+public import PathLaws.LastPassage.FiniteAdjacentRowSeam
+
+@[expose] public section
 
 open Set PathLaws.Queues PathLaws.DL
 

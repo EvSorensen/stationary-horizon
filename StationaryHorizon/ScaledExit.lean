@@ -1,6 +1,10 @@
-import StationaryHorizon.ScaledBLPP
-import StationaryHorizon.Localization
-import StationaryHorizon.Parabolic
+module
+
+public import StationaryHorizon.ScaledBLPP
+public import StationaryHorizon.Localization
+public import StationaryHorizon.Parabolic
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory PathLaws.Queues
 open scoped Topology ENNReal

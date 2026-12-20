@@ -1,6 +1,10 @@
-import StationaryHorizon.ProfileScaling
-import StationaryHorizon.BLPPInvariance
-import StationaryHorizon.Passage
+module
+
+public import StationaryHorizon.ProfileScaling
+public import StationaryHorizon.BLPPInvariance
+public import StationaryHorizon.Passage
+
+@[expose] public section
 
 open MeasureTheory MeasureTheory.Measure ProbabilityTheory PathLaws PathLaws.Queues
 

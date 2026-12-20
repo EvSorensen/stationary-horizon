@@ -1,6 +1,10 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
-import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
-import Mathlib.Probability.Independence.Process.Basic
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
+public import Mathlib.Probability.Independence.Process.Basic
+
+@[expose] public section
 
 /-! Closure of independence under almost sure pointwise limits, for use at
 a fixed cut in the two-sided Brownian queue. -/

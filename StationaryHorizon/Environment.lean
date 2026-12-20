@@ -1,4 +1,8 @@
-import StationaryHorizon.ScaledBLPP
+module
+
+public import StationaryHorizon.ScaledBLPP
+
+@[expose] public section
 
 open MeasureTheory MeasureTheory.Measure ProbabilityTheory PathLaws PathLaws.Queues PathLaws.DL
 

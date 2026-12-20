@@ -1,6 +1,10 @@
-import StationaryHorizon.Multiline
-import StationaryHorizon.Marginal
-import Mathlib.MeasureTheory.Constructions.Pi
+module
+
+public import StationaryHorizon.Multiline
+public import StationaryHorizon.Marginal
+public import Mathlib.MeasureTheory.Constructions.Pi
+
+@[expose] public section
 
 open MeasureTheory MeasureTheory.Measure ProbabilityTheory PathLaws.Queues
 

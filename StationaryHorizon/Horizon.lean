@@ -1,4 +1,8 @@
-import StationaryHorizon.Order
+module
+
+public import StationaryHorizon.Order
+
+@[expose] public section
 
 /-! The right-nested queue transform Φⁿ from Appendix D. -/
 

@@ -1,5 +1,9 @@
-import StationaryHorizon.Window
-import StationaryHorizon.SheetApproximation
+module
+
+public import StationaryHorizon.Window
+public import StationaryHorizon.SheetApproximation
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory PathLaws PathLaws.Queues PathLaws.DL Set
 open scoped Topology ENNReal

@@ -1,7 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
-import Mathlib.MeasureTheory.Measure.Real
-import Mathlib.Topology.ContinuousMap.Compact
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import Mathlib.MeasureTheory.Measure.Real
+public import Mathlib.Topology.ContinuousMap.Compact
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped Topology ENNReal

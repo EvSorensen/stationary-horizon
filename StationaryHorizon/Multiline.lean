@@ -1,4 +1,8 @@
-import StationaryHorizon.Interchange
+module
+
+public import StationaryHorizon.Interchange
+
+@[expose] public section
 
 /-! One step of the multi-line dynamics, with a fresh environment line B. -/
 

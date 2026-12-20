@@ -1,4 +1,8 @@
-import StationaryHorizon.Law
+module
+
+public import StationaryHorizon.Law
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory Set
 open scoped Topology ENNReal

@@ -1,5 +1,9 @@
-import StationaryHorizon.Horizon
-import KPZHorizon.FiniteLawAux
+module
+
+public import StationaryHorizon.Horizon
+public import KPZHorizon.FiniteLawAux
+
+@[expose] public section
 
 open MeasureTheory Filter Set PathLaws PathLaws.Queues
 

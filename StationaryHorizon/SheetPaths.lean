@@ -1,6 +1,10 @@
-import StationaryHorizon.SheetContinuity
-import StationaryHorizon.JointPath
-import StationaryHorizon.SheetStationarity
+module
+
+public import StationaryHorizon.SheetContinuity
+public import StationaryHorizon.JointPath
+public import StationaryHorizon.SheetStationarity
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory PathLaws PathLaws.Queues PathLaws.DL
 

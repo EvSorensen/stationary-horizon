@@ -1,4 +1,8 @@
-import StationaryHorizon.SheetTransfer
+module
+
+public import StationaryHorizon.SheetTransfer
+
+@[expose] public section
 
 open Filter Set PathLaws.Queues
 open scoped Topology

@@ -1,4 +1,8 @@
-import StationaryHorizon.BLPP
+module
+
+public import StationaryHorizon.BLPP
+
+@[expose] public section
 
 open Filter Set PathLaws.Queues
 

@@ -1,5 +1,9 @@
-import StationaryHorizon.SheetLaw
-import StationaryHorizon.SheetScaling
+module
+
+public import StationaryHorizon.SheetLaw
+public import StationaryHorizon.SheetScaling
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory PathLaws PathLaws.DL PathLaws.Queues
 

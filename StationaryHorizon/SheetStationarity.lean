@@ -1,5 +1,9 @@
-import StationaryHorizon.FiniteLimit
-import StationaryHorizon.SheetLimit
+module
+
+public import StationaryHorizon.FiniteLimit
+public import StationaryHorizon.SheetLimit
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory PathLaws PathLaws.Queues PathLaws.DL
 

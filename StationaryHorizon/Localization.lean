@@ -1,7 +1,11 @@
-import Mathlib.Probability.IdentDistrib
-import Mathlib.MeasureTheory.Measure.Continuity
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+module
+
+public import Mathlib.Probability.IdentDistrib
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter Set
 open scoped ENNReal Topology

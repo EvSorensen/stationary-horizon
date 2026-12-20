@@ -1,9 +1,22 @@
 name = "stationary-horizon"
-defaultTargets = ["StationaryHorizon"]
+defaultTargets = ["HorizonSolution"]
 
 [[require]]
 name = "KPZBoundary"
-path = "Upstream"
+git = "https://github.com/cjanjigi/KPZ.git"
+rev = "a53033792dac607210b2eeed332135701c603dbc"
+
+# DOV and KPZ share module names. See NOTICE for the pinned DOV sources.
+[[lean_lib]]
+name = "HorizonDOV"
+globs = ["HorizonDOV.+"]
 
 [[lean_lib]]
 name = "StationaryHorizon"
+globs = ["StationaryHorizon.+"]
+
+[[lean_lib]]
+name = "HorizonChallenge"
+
+[[lean_lib]]
+name = "HorizonSolution"

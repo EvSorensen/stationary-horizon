@@ -1,8 +1,12 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
-import Mathlib.MeasureTheory.Measure.Continuity
-import Mathlib.Analysis.SpecificLimits.Basic
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+public import Mathlib.MeasureTheory.Measure.Continuity
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 open Filter MeasureTheory Set
 open scoped ENNReal Topology

@@ -1,5 +1,9 @@
-import StationaryHorizon.Graph
-import StationaryHorizon.Law
+module
+
+public import StationaryHorizon.Graph
+public import StationaryHorizon.Law
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory Filter PathLaws.Queues
 open scoped Topology

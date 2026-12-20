@@ -1,6 +1,10 @@
-import StationaryHorizon.Transfer
-import StationaryHorizon.Cut
-import Mathlib.Basic.Real.Pointwise
+module
+
+public import StationaryHorizon.Transfer
+public import StationaryHorizon.Cut
+public import Mathlib.Basic.Real.Pointwise
+
+@[expose] public section
 
 /-! Positive vertical rescaling of the joint Burke property. The parameter
 multiplying heights is the standard deviation, not the variance rate. -/

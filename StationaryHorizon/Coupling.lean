@@ -1,5 +1,9 @@
-import StationaryHorizon.SheetError
-import PathLaws.Frozen.DL.Headline.AirySheetErrorsAsymptoticallySmall
+module
+
+public import StationaryHorizon.SheetError
+public import HorizonDOV.PathLaws.Frozen.DL.Headline.AirySheetErrorsAsymptoticallySmall
+
+@[expose] public section
 
 open Filter MeasureTheory PathLaws.DL.Draft
 

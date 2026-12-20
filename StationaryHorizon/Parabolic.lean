@@ -1,4 +1,8 @@
-import StationaryHorizon.Crossing
+module
+
+public import StationaryHorizon.Crossing
+
+@[expose] public section
 
 open Filter
 open scoped Topology

@@ -1,5 +1,9 @@
-import StationaryHorizon.Environment
-import StationaryHorizon.ScaledExit
+module
+
+public import StationaryHorizon.Environment
+public import StationaryHorizon.ScaledExit
+
+@[expose] public section
 
 open Filter MeasureTheory MeasureTheory.Measure ProbabilityTheory PathLaws PathLaws.Queues PathLaws.DL
 open scoped Topology ENNReal

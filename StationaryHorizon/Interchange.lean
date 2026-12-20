@@ -1,5 +1,9 @@
-import StationaryHorizon.Exchange
-import StationaryHorizon.Horizon
+module
+
+public import StationaryHorizon.Exchange
+public import StationaryHorizon.Horizon
+
+@[expose] public section
 
 /-! Interchange of adjacent queues by comparing upper bounds at fixed jump times. -/
 

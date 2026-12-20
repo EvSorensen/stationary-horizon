@@ -1,4 +1,8 @@
-import StationaryHorizon.SheetLimit
+module
+
+public import StationaryHorizon.SheetLimit
+
+@[expose] public section
 
 open Filter MeasureTheory PathLaws PathLaws.Queues Set
 open scoped Topology

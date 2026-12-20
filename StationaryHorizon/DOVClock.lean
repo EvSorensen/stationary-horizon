@@ -1,5 +1,9 @@
-import StationaryHorizon.ScaledBLPP
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import StationaryHorizon.ScaledBLPP
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 open Filter
 

@@ -1,5 +1,9 @@
-import StationaryHorizon.Horizon
-import Mathlib.Probability.IdentDistribIndep
+module
+
+public import StationaryHorizon.Horizon
+public import Mathlib.Probability.IdentDistribIndep
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory PathLaws.Queues
 

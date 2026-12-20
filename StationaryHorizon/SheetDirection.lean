@@ -1,5 +1,9 @@
-import StationaryHorizon.SheetOrder
-import Mathlib.Topology.Order.Cadlag
+module
+
+public import StationaryHorizon.SheetOrder
+public import Mathlib.Topology.Order.Cadlag
+
+@[expose] public section
 
 open Filter Set PathLaws.Queues
 open scoped Topology

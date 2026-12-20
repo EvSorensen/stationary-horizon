@@ -1,4 +1,8 @@
-import StationaryHorizon.Pinned
+module
+
+public import StationaryHorizon.Pinned
+
+@[expose] public section
 
 /-! Deterministic facts needed for iteration on ordered tuples of paths. -/
 

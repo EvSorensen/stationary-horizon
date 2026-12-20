@@ -1,5 +1,9 @@
-import StationaryHorizon.Invariance
-import StationaryHorizon.BLPP
+module
+
+public import StationaryHorizon.Invariance
+public import StationaryHorizon.BLPP
+
+@[expose] public section
 
 open MeasureTheory MeasureTheory.Measure ProbabilityTheory PathLaws PathLaws.Queues
 

@@ -1,4 +1,8 @@
-import StationaryHorizon.Queue
+module
+
+public import StationaryHorizon.Queue
+
+@[expose] public section
 
 /-! A two-line identity for the deterministic BLPP intertwining argument.
 Instead of optimizing over pairs simultaneously, fix the earlier jump and

@@ -1,6 +1,10 @@
-import StationaryHorizon.Brownian
-import StationaryHorizon.Product
-import KPZHorizon.FiniteLawAux
+module
+
+public import StationaryHorizon.Brownian
+public import StationaryHorizon.Product
+public import KPZHorizon.FiniteLawAux
+
+@[expose] public section
 
 open MeasureTheory MeasureTheory.Measure ProbabilityTheory PathLaws PathLaws.Queues
 

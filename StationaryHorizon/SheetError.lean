@@ -1,8 +1,12 @@
-import StationaryHorizon.Localization
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.MeasureTheory.Integral.Bochner.Basic
-import Mathlib.Topology.ContinuousMap.Compact
-import Mathlib.Topology.Instances.Real.Lemmas
+module
+
+public import StationaryHorizon.Localization
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+@[expose] public section
 
 open MeasureTheory Filter
 open scoped Topology

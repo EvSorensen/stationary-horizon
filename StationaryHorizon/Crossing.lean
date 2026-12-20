@@ -1,4 +1,8 @@
-import StationaryHorizon.Exit
+module
+
+public import StationaryHorizon.Exit
+
+@[expose] public section
 
 open Set PathLaws.Queues
 

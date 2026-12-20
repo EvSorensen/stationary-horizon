@@ -1,4 +1,8 @@
-import StationaryHorizon.Iteration
+module
+
+public import StationaryHorizon.Iteration
+
+@[expose] public section
 
 open MeasureTheory MeasureTheory.Measure ProbabilityTheory PathLaws PathLaws.Queues
 

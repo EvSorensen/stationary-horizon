@@ -1,6 +1,0 @@
-[submodule "Upstream/KPZ-directed-landscape"]
-	path = Upstream/KPZ-directed-landscape
-	url = https://github.com/scottnarmstrong/KPZ-directed-landscape.git
-[submodule "Upstream/KPZ"]
-	path = Upstream/KPZ
-	url = https://github.com/cjanjigi/KPZ.git

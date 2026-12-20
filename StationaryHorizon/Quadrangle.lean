@@ -1,4 +1,8 @@
-import StationaryHorizon.Coupling
+module
+
+public import StationaryHorizon.Coupling
+
+@[expose] public section
 
 open Filter MeasureTheory Set PathLaws.DL.Draft
 open scoped Topology

@@ -1,8 +1,12 @@
-import StationaryHorizon.Queue
-import PathLaws.Frozen.KH.Queues.QueueIntegralsOfDomain
-import PathLaws.Frozen.KH.Queues.IsQ
-import PathLaws.Frozen.KH.Queues.IsR
-import PathLaws.Frozen.KH.Queues.IsD
+module
+
+public import StationaryHorizon.Queue
+public import PathLaws.Frozen.KH.Queues.QueueIntegralsOfDomain
+public import PathLaws.Frozen.KH.Queues.IsQ
+public import PathLaws.Frozen.KH.Queues.IsR
+public import PathLaws.Frozen.KH.Queues.IsD
+
+@[expose] public section
 
 /-! Translate the guarded KPZ graphs into the dissertation conventions. -/
 

@@ -1,4 +1,8 @@
-import StationaryHorizon.Horizon
+module
+
+public import StationaryHorizon.Horizon
+
+@[expose] public section
 
 /-! Variational BLPP with a boundary profile. Index 0 denotes the first
 environment line above the boundary. A score in the successor set appends

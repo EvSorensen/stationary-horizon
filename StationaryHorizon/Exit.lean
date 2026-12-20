@@ -1,4 +1,8 @@
-import StationaryHorizon.LastJump
+module
+
+public import StationaryHorizon.LastJump
+
+@[expose] public section
 
 open Set PathLaws.Queues
 

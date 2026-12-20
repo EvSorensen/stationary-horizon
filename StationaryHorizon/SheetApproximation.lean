@@ -1,6 +1,10 @@
-import StationaryHorizon.Coupling
-import StationaryHorizon.EnvironmentExit
-import StationaryHorizon.SheetTail
+module
+
+public import StationaryHorizon.Coupling
+public import StationaryHorizon.EnvironmentExit
+public import StationaryHorizon.SheetTail
+
+@[expose] public section
 
 open Filter MeasureTheory ProbabilityTheory PathLaws PathLaws.Queues PathLaws.DL PathLaws.DL.Draft
 open scoped Topology ENNReal

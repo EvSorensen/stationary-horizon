@@ -1,5 +1,9 @@
-import StationaryHorizon.Scaling
-import PathLaws.Queues.Basic
+module
+
+public import StationaryHorizon.Scaling
+public import PathLaws.Queues.Basic
+
+@[expose] public section
 
 /-! A total measurable queue operator returning two pinned paths. -/
 

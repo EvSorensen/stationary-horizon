@@ -1,6 +1,10 @@
-import StationaryHorizon.Laplace
-import PathLaws.Frozen.KH.Queues.IncrementLe
-import Mathlib.Topology.Order.Compact
+module
+
+public import StationaryHorizon.Laplace
+public import PathLaws.Frozen.KH.Queues.IncrementLe
+public import Mathlib.Topology.Order.Compact
+
+@[expose] public section
 
 /-! The zero-temperature queue. The argument order follows the dissertation,
 with the higher drift first. -/

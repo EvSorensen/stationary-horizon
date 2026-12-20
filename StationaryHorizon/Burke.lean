@@ -1,7 +1,11 @@
-import StationaryHorizon.Positive
-import StationaryHorizon.Normalize
-import StationaryHorizon.Pinned
-import KPZHorizon.Inputs.BurkeCut
+module
+
+public import StationaryHorizon.Positive
+public import StationaryHorizon.Normalize
+public import StationaryHorizon.Pinned
+public import KPZHorizon.Inputs.BurkeCut
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory PathLaws PathLaws.Queues
 

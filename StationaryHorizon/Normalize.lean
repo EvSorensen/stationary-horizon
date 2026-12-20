@@ -1,5 +1,9 @@
-import StationaryHorizon.Scaling
-import PathLaws.Frozen.KH.BrownianTools.IsTwoSidedBrownianWithDrift
+module
+
+public import StationaryHorizon.Scaling
+public import PathLaws.Frozen.KH.BrownianTools.IsTwoSidedBrownianWithDrift
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory PathLaws PathLaws.Queues
 

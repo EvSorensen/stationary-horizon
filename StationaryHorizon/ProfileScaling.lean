@@ -1,5 +1,9 @@
-import StationaryHorizon.Affine
-import StationaryHorizon.Invariance
+module
+
+public import StationaryHorizon.Affine
+public import StationaryHorizon.Invariance
+
+@[expose] public section
 
 open MeasureTheory MeasureTheory.Measure ProbabilityTheory PathLaws PathLaws.Queues
 

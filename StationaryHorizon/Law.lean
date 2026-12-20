@@ -1,5 +1,9 @@
-import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
-import PathLaws.Measure.FiniteEvaluationExt
+module
+
+public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
+public import PathLaws.Measure.FiniteEvaluationExt
+
+@[expose] public section
 
 /-! Transfer an invariant law through pointwise almost sure convergence.
 Continuous sample paths allow us to work with finite evaluations only. -/

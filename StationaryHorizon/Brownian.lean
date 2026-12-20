@@ -1,6 +1,10 @@
-import StationaryHorizon.Burke
-import StationaryHorizon.Marginal
-import PathLaws.Brownian.DriftedLawsAux
+module
+
+public import StationaryHorizon.Burke
+public import StationaryHorizon.Marginal
+public import PathLaws.Brownian.DriftedLawsAux
+
+@[expose] public section
 
 open MeasureTheory ProbabilityTheory PathLaws PathLaws.Queues
 

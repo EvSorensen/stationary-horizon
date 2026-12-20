@@ -1,0 +1,97 @@
+version: "v0.4"
+project:
+  name: "Joint invariance of the stationary horizon under the KPZ fixed point"
+  description: >-
+    For any finite strictly increasing list of real directions, a common
+    independent KPZ fixed point evolution preserves the joint law of the
+    stationary horizon profiles after recentering at zero. The law is
+    constructed by applying nested Brownian queues to independent two-sided
+    Brownian motions with variance rate two and twice the direction as drift.
+    The proof constructs a continuous parabolic Airy sheet as a Brownian
+    last-passage scaling limit, proves attainment of the variational maxima
+    and establishes invariance on continuous path space at every positive time.
+  authors: ["Evan Sorensen"]
+  responsible_maintainers: ["Evan Sorensen"]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["math.PR"]
+  msc2020: ["60K35"]
+
+sources:
+  - title: "The stationary horizon and semi-infinite geodesics in the directed landscape"
+    authors: ["Ofer Busani", "Timo Seppäläinen", "Evan Sorensen"]
+    id: "https://doi.org/10.1214/23-AOP1655"
+    type: paper
+    location: "Theorem 2.1, joint invariance for finite direction lists"
+    relationship: formalizes
+    note: "Section 3 uses exponential last-passage percolation. The proof here uses Brownian last passage."
+  - title: "The stationary horizon as the central multi-type invariant measure in the KPZ universality class"
+    authors: ["Evan Sorensen"]
+    id: "https://arxiv.org/abs/2306.09584"
+    type: other
+    location: "Dissertation, Theorem 2.2.2 and Chapter 3"
+    relationship: adapts
+    note: "Source of the Brownian proof route and normalization."
+  - title: "The directed landscape"
+    authors: ["Duncan Dauvergne", "Janosch Ortmann", "Bálint Virág"]
+    id: "https://arxiv.org/abs/1812.00309"
+    type: paper
+    relationship: background
+    note: "Brownian last-passage convergence to the Airy sheet."
+
+related_formalizations:
+  - id: "https://github.com/EvSorensen/stationary-horizon/tree/c8e20464581bbff13a1d90b60e3c8cd81d0434d4"
+    relationship: adapts
+    note: "The proof modules come from the broader development. This version gives an independent Mathlib statement for the finite-direction result."
+  - id: "https://github.com/cjanjigi/KPZ/tree/a53033792dac607210b2eeed332135701c603dbc"
+    relationship: builds-on
+    note: "Chris Janjigian's positive-temperature joint and cut laws supply the input to the zero-temperature proof of Brownian Burke."
+  - id: "https://github.com/scottnarmstrong/KPZ-directed-landscape/tree/48c6307aa2e2bf69ff05e8c5f919656dcc924e3f/contrib/DirectedLandscapeDOV"
+    relationship: builds-on
+    note: "Chris Janjigian's autoformalization of Dauvergne, Ortmann and Virág in Scott Armstrong's repository supplies the Airy sheet coupling."
+
+status:
+  scope: >-
+    Finite-direction joint invariance and attainment, for each positive time.
+    The single sorry is the Comparator challenge placeholder. The solution
+    proves the theorem independently of the challenge.
+  sorry_count: 1
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: HorizonRegistry.stationary_horizon_invariance
+      file: HorizonSolution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: "AI agents generated and revised Lean statements, proofs, checks and documentation using Lean and Lake."
+  notes: >-
+    Evan Sorensen directed the mathematical scope, specified the Brownian
+    proof route, supplied references and clarified conventions. AI assistance
+    was substantial, including the proof code and the preparation of this entry.
+
+fidelity:
+  divergences: >-
+    The comparator target is restricted to finite lists of directions.
+    It identifies a common sheet by a coupled Brownian LPP limit and uses
+    time c^3 with c positive. It proves neither uniqueness of the invariant
+    law nor attraction, nor a statement simultaneous in all directions
+    or all times. The proof bypasses exponential LPP and Poisson LPP.
+review:
+  status: self-assessed
+  notes: "Local Lean checks and source comparison only. No independent human review or registry acceptance is claimed."
+alignment:
+  namespace: HorizonRegistry
+  statements:
+    - source: "Busani, Seppäläinen and Sorensen, Theorem 2.1 (finite-direction invariance)"
+      lean: HorizonRegistry.stationary_horizon_invariance
+      module: HorizonSolution
+      status: proved
+      note: "The law is on tuples of entire pinned paths. The n = 0 tuple is empty."
