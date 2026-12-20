@@ -54,7 +54,7 @@ Lean checked the Mathlib challenge separately. The 60 project modules and soluti
 
 ## Authorship and acknowledgment
 
-Evan Sorensen directed the mathematical scope and the choice of proof. OpenAI Codex agents generated and revised Lean statements, proofs, verification checks and documentation. This entry makes no claim of independent human review or Palomar acceptance.
+Evan Sorensen is an Assistant Professor of Mathematics at Indiana University Bloomington. He directed the mathematical scope and the choice of proof. OpenAI Codex agents generated and revised Lean statements, proofs, verification checks and documentation. This entry makes no claim of independent human review or Palomar acceptance.
 
 Evan Sorensen benefited from access to a GPT Pro 200 seat provided by Amol Aggarwal as part of OpenAI’s support for researchers affiliated with the Simons Foundation, and in particular in relation to the Targeted Simons Research Group on Universality of Integrable Systems.
 
